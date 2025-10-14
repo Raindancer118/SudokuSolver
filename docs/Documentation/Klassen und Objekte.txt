@@ -1,0 +1,37 @@
+- class Main
+    - Liste mit Regeln
+    - Initialisierung der Klassen / Objekte (Threading?)
+
+- class Field
+    - siehe Field
+
+- class Grid
+    - Managen von Field in Lists
+    - Solved?
+    - Sudoku-Nummer
+
+- class I/O
+    - In/Output-Stream
+
+- class Formatter
+    - Formatierung von In- und Output
+    - Sammlung von Informationen aus den Objekten
+    - I/O anstoßen
+
+- class Interacter
+    - Schickt Nachrichten
+    - Nimmt Eingaben entgegen
+    - Formatter anstoßen
+
+- class RulesLawyer
+    - Setzt Regeln um / checkt, ob die erfüllt sind
+
+- Interface iRule
+- class Rule
+- Enum type
+
+- class Stats
+    - int rulesCount
+    - int solvedPuzzles
+    - int notSolvedPuzzles
+    - int failedPuzzles

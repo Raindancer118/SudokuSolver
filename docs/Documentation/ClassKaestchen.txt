@@ -1,0 +1,20 @@
+public class Field {
+        String row
+        String column
+        ArrayList<int> candidates;
+        int value;
+
+        int getValue;
+        int setValue;
+
+        public kaestchen (String row, String column, int value) {
+            this.value = value;
+            if (value == 0) {
+                candidates = new ArrayList<int> {1-9};
+            }
+        }
+
+        ArrayList<int> getCandidates;
+
+        void removeCandidates (int toRemove);
+}

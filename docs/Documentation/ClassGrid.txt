@@ -1,0 +1,5 @@
+class Grid
+
+    Map grid = new map(X0,field)
+    int sudokuNr
+    enum type

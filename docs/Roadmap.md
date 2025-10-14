@@ -5,8 +5,25 @@ gantt
     section Planung
     Aufgabenklärung:a1,13-10-2025 19,0d
     Kickoff:a2,14-10-2025 18,0d
+    Klassendefinition:a3,14-10-2025 18,1d
+    section TestFirst
+    Tests schreiben:b1,15-10-2025 18,2d
+        
 ```
 
 # Tasklist:
 ### Planung
 - [ ] Aufgaben definieren
+- [ ] **Klassen/Methoden definieren** (*Def*)
+  - [ ] Field -> Tobi
+  - [ ] Grid -> Tobi
+  - [ ] Enum type -> Tobi
+  - [ ] I/O -> Tom S.
+  - [ ] Formatter -> Tom S.
+  - [ ] RulesLawyer -> Tom S.
+  - [ ] Interacter -> Tom H.
+  - [ ] Stats -> Tom H.
+  - [ ] Interface iRule -> Niklas
+  - [ ] Rule -> Niklas
+
+### TestFirst
