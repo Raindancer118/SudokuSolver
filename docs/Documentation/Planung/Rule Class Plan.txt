@@ -1,0 +1,16 @@
+/**
+ * Stellt einen spezialisierten Experten dar, dessen einzige Aufgabe es ist, eine
+ * ganz bestimmte, logische Lösungsstrategie auf das Sudoku-Gitter anzuwenden.
+ *
+ * Jede Regel-Klasse implementiert das 'IRule'-Interface und verpflichtet sich damit,
+ * eine 'apply'-Methode bereitzustellen. Innerhalb dieser Methode wird das Gitter
+ * analysiert, um das spezifische Muster der Regel zu finden (z.B. ein gelöstes
+ * Feld oder ein Zwillingspaar). Wenn das Muster gefunden wird, modifiziert die Regel
+ * das Gitter, indem sie Kandidaten entfernt. Die Anzahl der erfolgreichen Änderungen
+ * wird am Ende an den aufrufenden RulesLawyer zurückgemeldet.
+ */
+public class EineSpezifischeRegel implements IRule {
+    // ...
+    // Die Implementierung der 'apply'-Methode würde hier folgen.
+    // ...
+}

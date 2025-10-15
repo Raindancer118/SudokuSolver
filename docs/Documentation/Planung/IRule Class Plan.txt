@@ -1,0 +1,14 @@
+/**
+ * Definiert den Bauplan (Vertrag) für jede Sudoku-Lösungsstrategie.
+ * Ermöglicht es dem Solver, alle Regeln auf die gleiche Weise zu behandeln.
+ */
+public interface IRule {
+
+    /**
+     * Wendet die spezifische Logik dieser Regel auf das übergebene Sudoku-Gitter an.
+     *
+     * @param grid Das aktuelle Sudoku-Gitter, das modifiziert werden soll.
+     * @return Die Anzahl der vorgenommenen Änderungen (z. B. entfernte Kandidaten).
+     */
+    int apply(Grid grid);
+}
