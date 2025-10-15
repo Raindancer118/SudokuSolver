@@ -11,3 +11,13 @@ public class RulesLawyer() {
     public void solve (Grid grid) {
         // in dieser Methode wird über alle Rules in der rules-ArrayList iteriert und somit hoffentlich das Grid gelöst.
     }
+
+    public int checkIfSolved (Grid grid) {
+        int status = 0;
+        // Diese Methode überprüft, ob das Sudoku gelöst ist.
+        // Je nach Status werden Statuscodes zurückgegeben:
+        // 0 = nicht gelöst
+        // 1 = gelöst
+        // 2 = fehlerhaft
+        return status;
+    }
