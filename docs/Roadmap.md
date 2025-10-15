@@ -15,14 +15,16 @@ gantt
 ### Planung
 - [ ] Aufgaben definieren
 - [ ] **Klassen/Methoden definieren** (*Def*)
-  - [ ] Field -> Tobi
-  - [ ] Grid -> Tobi
+  - [X] Field -> Tobi
+  - [X] Grid -> Tobi
   - [ ] Enum type -> Tobi
-  - [ ] I/O -> Tom S.
-  - [ ] Formatter -> Tom S.
+  - [X] I/O -> Tom S.
+  - [X] Formatter -> Tom S.
   - [ ] RulesLawyer -> Tom S.
   - [ ] Interacter -> Tom H.
   - [ ] Stats -> Tom H.
+    - [ ] String ergebnisse als Exemplarvariable
+    - [ ] getResults oder so, damit die Ergebnisse ausgegeben werden können
   - [ ] Interface iRule -> Niklas
   - [ ] Rule -> Niklas
 
