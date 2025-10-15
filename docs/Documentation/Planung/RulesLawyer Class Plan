@@ -1,0 +1,13 @@
+// Diese Klasse löst im Endeffekt wirklich das Sudoku. Sie nimmt die Regeln entgegen, und wendet jede einzelne Regel auf das gegebene Grid an.
+// Dabei muss nicht jedes Mal ein neuer RulesLawyer erstellt werden, wenn ein neues Grid bearbeitet werden soll.
+
+public class RulesLawyer() {
+    ArrayList<iRule> rules; // Interface als Datentyp, um alle Rules verarbeiten zu können.
+
+    public RulesLawyer (ArrayList<iRule> rules) {
+        this.rules = rules; // wird benötigt, um über alle Regeln zu iterieren. Die ArrayList wird dabei in Main.java angelegt.
+    }
+
+    public void solve (Grid grid) {
+        // in dieser Methode wird über alle Rules in der rules-ArrayList iteriert und somit hoffentlich das Grid gelöst.
+    }

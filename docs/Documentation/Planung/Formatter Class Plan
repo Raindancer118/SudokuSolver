@@ -1,0 +1,39 @@
+
+
+public class Formatter {
+
+    private Grid grid;
+    private String input;
+
+    public Formatter (Grid grid) {
+        this.grid = grid;
+
+    }
+
+    // - - - - - - - - - - - - - - - - - - - - - - - - -
+    // Methods for Output Formatting
+    // - - - - - - - - - - - - - - - - - - - - - - - - -
+    public void writeOutput (Stats stats) {
+        String results = stats.getResults
+        String failed = "Fehlgeschlagen: " + stats.getFailed();
+        String solved = "Gelöst: " + stats.getSolved();
+        String notSolved = "Nicht gelöst: " + stats.getNotSolved();
+        // Im weiteren Verlauf der Methode wird die Ausgabe an IO weitergegeben und dort ausgegeben.
+    }
+
+
+    // - - - - - - - - - - - - - - - - - - - - - - - - -
+    // Methods for Input Formatting
+    // - - - - - - - - - - - - - - - - - - - - - - - - -
+    public String getInput (String FilePath) {
+        this.input = input;
+        return Sudoku;
+    }
+
+    public String getNumber () {
+        return number;
+    }
+
+    public String getSudoku () {
+        return sudoku;
+    }

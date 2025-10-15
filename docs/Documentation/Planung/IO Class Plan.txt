@@ -1,0 +1,23 @@
+// Diese Klasse wird Dateien einlesen und schreiben.
+// Die Methode, die die Daten schreibt, empfängt diese von der Formatter-Klasse.
+// Die Methode, die die Daten einliest, gibt diese ebenfalls weiter an die Formatter-Klasse.
+// Dort werden diese verarbeitet.
+
+public class IO {
+
+    public IO {
+        // Der Konstruktor erstellt ein neues IO Objekt
+    }
+
+    public void writeFile(String Data, String FilePath) {
+        // Methode zum Schreiben von Daten in eine Datei
+        // Data: Die zu schreibenden Daten als String
+        // FilePath: Der Pfad zur Datei, in die geschrieben werden soll
+    }
+
+    public String readFile(String FilePath) {
+        // Methode zum Lesen von Daten aus einer Datei
+        // FilePath: Der Pfad zur Datei, aus der gelesen werden soll
+        // Rückgabe: Die gelesenen Daten als String.
+    }
+}
