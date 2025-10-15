@@ -5,28 +5,30 @@ this.sudokuNr = sudokuNr;
 }
     // zum Erorrhandling um zuviele felder zu vermeiden.
     private int FieldCount;
-
-    private Map Fields = new map(Position,Field);
+    private Fields[][] = new Fields[9][9];
     private boolean solved;
 
-    // Ursprüngliche besprochene Idee:
-    int sudokuNr
-    //Neue Idee da es einfacher ist und wir das sudoku insgesamt auch als string behandeln. Darüber hinaus werden keine rechnungen gemacht sondern nur durchgereicht bzw. zwischengespiechert somit wird kein int benötigt.
     String sudokuNr
 
-    // ist glaube ist durch stats Klasse nicht mehr nötig durch die Klasse stats. War ursprünglich glaube ich für Lösungsstatus gedacht.
-    enum type
+    private GridStatus status;
+
+    public getStatus(GridStatus status);
+
+
+    //Statuscodes:
+    // 0 = nicht gelöst
+    // 1 = gelöst
+    // 2 = fehlerhaft 
+    public setStatus(int Statuscode);
 
     public boolean Solved();
     public ArrayList<Field> getRow(String Row);
     public ArrayList<Field> getColumn (String Column);
     // die Boxen sind boxen von 9 feldern aus dem sudoku. Sie sind von links nach rechts und oben nach unten nummeriert.
     public ArrayList<Field> getNineBox (Int BoxNumber);
-    public void addField(Field field):
-
-
-
-
+    public void addField(Field field);
+    public Field getField();
+    public String toString();
 
 
 }

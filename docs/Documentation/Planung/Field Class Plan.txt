@@ -2,19 +2,15 @@ Hinweis:
 Es wird davon ausgegangen das es immer mindestens einen candidate gibt. In dem Fall das nur einer Existiert stimmt dieser mit Value überein.
 public class Field {
 
-       // Ursprüngliche besprochene Idee:
        private String row // Eine Zahl von 1-9
        private String column // Ein Buchstabe von A-I
-       //Neue Idee da es einfacher ist eine Variabel für Position zu haben. Darüberhinaus passt es besser zu der Grid Map passt und so einheitlich ist.
-       private Position; // Kombination aus einer Zahl und einem Buchstaben
 
        private ArrayList<int> candidates; // Eine Liste der Möglichen Values dieses Felds
        private int value; // Der Wert des Felds wobei 0 für kein wert steht
 
-       private int getValue;
-       private int setValue;
+       public int getValue();
 
-        public kaestchen (String row, String column, int value) {
+        public Field (int row, int column, int value) {
             this.value = value;
             this.row = row;
             this.column = column;
@@ -30,5 +26,7 @@ public class Field {
         //gibt eine unmodifiableList der Kandidaten aus. Dies wird gemacht um eine Datenkapselung bereit zustellen. Die methode ist nur zum ansehen der candidates gedacht
         public ArrayList<int> showCandidates();
 
+
+	// Entfernt einen Candidate und überbprüft die Candidaten anzahl und setzt bei einem Value 
        public void removeCandidates (int toRemove);
 }
