@@ -1,0 +1,32 @@
+//Klasse Interacter:
+  //Verantwortlich für Benutzereingaben und Programmsteuerung
+  //Platzhaltermethoden für startInteractiveLoop, handleCommand, processSolveCommand und printStats
+  //Abhängigkeiten zu Formatter und Stats eingebunden
+
+
+public class Interacter {
+
+    // Dependencies (injektierbar)
+    private Formatter formatter
+    private Stats stats
+    private BufferedReader consoleIn
+    private PrintStream consoleOut
+
+    // Laufzeitflag
+    private boolean running = false
+
+    // Konstruktor
+    public Interacter(Formatter formatter, Stats stats, InputStream in, PrintStream out)
+
+    // Startet interaktive Schleife (blockierend)
+    public void startInteractiveLoop()
+
+    // Parst und führt ein Kommando aus (z.B. "solve", "stats", "exit")
+    public void handleCommand(String cmdLine)
+
+    // Delegiert das Lösen einer Datei an Formatter und aktualisiert Stats
+    public void processSolveCommand(String inputPath, String outputPath)
+
+    // Gibt die aktuelle Statistik auf consoleOut aus
+    public void printStats()
+

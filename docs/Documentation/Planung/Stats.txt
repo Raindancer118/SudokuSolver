@@ -1,0 +1,53 @@
+// Klasse Stats:
+  //Verantwortlich für Zählen und Verwalten der Statistikdaten (Regelanwendungen, gelöste/nicht gelöste/fehlerhafte Rätsel)
+  //Platzhaltermethoden für recordSolvedPuzzle, recordNotSolvedPuzzle, recordFailedPuzzle, addRuleCount
+  //Getter-Methoden und formatSummary vorbereitet
+
+public class Stats {
+    private int rulesCount = 0;
+    private int solvedPuzzles = 0;
+    private int notSolvedPuzzles = 0;
+    private int failedPuzzles = 0;
+
+    // Konstruktor
+    public Stats()
+
+    // Erhöht Gesamtanzahl Regelanwendungen um n
+   public void addRuleCount(int n) {
+        if (n > 0) {
+            rulesCount += n;
+        }
+    }
+
+    // Markiert ein Rätsel als gelöst (inkrementiert solvedPuzzles)
+    public void recordSolvedPuzzle()
+
+    //Markiert ein Rätsel als nicht gelöst (inkrementiert notSolvedPuzzles)
+    public void recordNotSolvedPuzzle()
+
+    //Markiert ein Rätsel als fehlerhaft (inkrementiert failedPuzzles)
+    public void recordFailedPuzzle()
+
+    //Liefert die Gesamtanzahl der Regelanwendungen.
+    public int getRulesCount() {
+        return rulesCount;
+    }
+
+    //Liefert die Anzahl gelöster Rätsel.
+    public int getSolvedPuzzles() {
+        return solvedPuzzles;
+    }
+
+    //Liefert die Anzahl nicht gelöster Rätsel.
+    public int getNotSolvedPuzzles() {
+        return notSolvedPuzzles;
+    }
+
+    //Liefert die Anzahl fehlerhafter Rätsel.
+    public int getFailedPuzzles() {
+        return failedPuzzles;
+    }
+
+    // Formatiert die Zusammenfassung als String (Aufgabenformat)
+    public String formatSummary()
+}
