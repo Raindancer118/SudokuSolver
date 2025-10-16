@@ -14,12 +14,12 @@ classDiagram
       -Grid grid
       -String input
       +writeOutput(Stats)
-      -getInput(String) : String
+      -getInput(String)  String
     }
 
     class IO {
       +writeFile(String, String)
-      +readFile(String) : String
+      +readFile(String)  String
     }
 
     class Grid {
@@ -28,9 +28,9 @@ classDiagram
       -boolean solved
       -String sudokuNr
       -GridStatus status
-      +getRow(String) : ArrayList~Field~
-      +getColumn(String) : ArrayList~Field~
-      +getNineBox(int) : ArrayList~Field~
+      +getRow(String)  ArrayList~Field~
+      +getColumn(String)  ArrayList~Field~
+      +getNineBox(int)  ArrayList~Field~
       +addField(Field)
     }
 
@@ -39,24 +39,29 @@ classDiagram
       -String column
       -ArrayList~int~ candidates
       -int value
-      +getValue() : int
-      +showCandidates() : ArrayList~int~
+      +getValue()  int
+      +showCandidates()  ArrayList~int~
       +removeCandidates(int)
     }
 
     class RulesLawyer {
       -ArrayList~IRule~ rules
       +solve(Grid)
-      -checkIfSolved(Grid) : int
+      -checkIfSolved(Grid)  int
     }
 
     class IRule {
       <<interface>>
-      +apply(Grid) int
+      +apply(Grid grid)  int
     }
     
-    class EineSpezifischeRegel {
-      +apply(Grid) int
+    class BasicEliminationRule {
+      +apply(Grid grid)  int
+    }
+    
+    class TwinPairRule {
+        +apply(Grid grid)  int
+        +findTwinPairsInGroup(List<Field> group)  int
     }
 
     class Stats {
@@ -68,7 +73,7 @@ classDiagram
       +recordSolvedPuzzle()
       +recordNotSolvedPuzzle()
       +recordFailedPuzzle()
-      +formatSummary() : String
+      +formatSummary()  String
     }
 
     Interacter --> Formatter : nutzt
@@ -78,6 +83,22 @@ classDiagram
     Formatter --> Stats : nutzt
     RulesLawyer --> Grid : löst
     RulesLawyer "1" o-- "1..*" IRule : wendet an
-    IRule <|-- EineSpezifischeRegel : implementiert
+    IRule <|-- BasicEliminationRule : implementiert
+    IRule <|-- TwinPairRule : implementiert
     Grid "1" *-- "81" Field : besteht aus
+    BasicEliminationRule ..> Grid : nutzt
+    BasicEliminationRule ..> Field : nutzt
+    TwinPairRule ..> Grid : nutzt
+    TwinPairRule ..> Field : nutzt
+    
+    note for IRule "Erweiterbarkeit durch das Strategy Pattern
+    Die Klassen BasicEliminationRule und TwinPairRule sind beispielhafte Implementierungen der IRule-Schnittstelle.
+    Diese Architektur folgt dem Strategy Pattern, welches die Kernanforderung an die Erweiterbarkeit des Systems sicherstellt.
+    Das Hinzufügen einer neuen Lösungsregel, beispielsweise einer HiddenSingleRule, erfolgt nach demselben einfachen Muster:
+    1. Eine neue Klasse (HiddenSingleRule) wird erstellt.
+    2. Diese Klasse implementiert das IRule-Interface.
+    3. Die apply(Grid grid)-Methode wird mit der spezifischen Logik der neuen Regel implementiert.
+    Durch diesen Aufbau kann eine neue Regel hinzugefügt werden, ohne dass bestehender Code in anderen Klassen 
+    (wie dem RuleLawyer oder dem Grid)geändert werden muss. Die neue Regel wird lediglich bei der Initialisierung des Programms 
+    zur Liste der aktiven Regeln hinzugefügt. Dies gewährleistet die geforderte hohe Wart- und Erweiterbarkeit der Software."
 ```
