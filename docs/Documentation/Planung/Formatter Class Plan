@@ -25,7 +25,7 @@ public class Formatter {
     // - - - - - - - - - - - - - - - - - - - - - - - - -
     // Methods for Input Formatting
     // - - - - - - - - - - - - - - - - - - - - - - - - -
-    public String getInput (String FilePath) {
+    private String getInput (String filePath) {
         this.input = input;
         return Sudoku;
     }

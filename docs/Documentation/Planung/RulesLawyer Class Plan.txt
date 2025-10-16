@@ -2,7 +2,7 @@
 // Dabei muss nicht jedes Mal ein neuer RulesLawyer erstellt werden, wenn ein neues Grid bearbeitet werden soll.
 
 public class RulesLawyer() {
-    ArrayList<iRule> rules; // Interface als Datentyp, um alle Rules verarbeiten zu können.
+    private ArrayList<iRule> rules; // Interface als Datentyp, um alle Rules verarbeiten zu können.
 
     public RulesLawyer (ArrayList<iRule> rules) {
         this.rules = rules; // wird benötigt, um über alle Regeln zu iterieren. Die ArrayList wird dabei in Main.java angelegt.
@@ -12,7 +12,7 @@ public class RulesLawyer() {
         // in dieser Methode wird über alle Rules in der rules-ArrayList iteriert und somit hoffentlich das Grid gelöst.
     }
 
-    public int checkIfSolved (Grid grid) {
+    private int checkIfSolved (Grid grid) {
         int status = 0;
         // Diese Methode überprüft, ob das Sudoku gelöst ist.
         // Je nach Status werden Statuscodes zurückgegeben:

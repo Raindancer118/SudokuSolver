@@ -6,7 +6,7 @@ gantt
     Aufgabenklärung:a1,13-10-2025 19,0d
     Kickoff:a2,14-10-2025 18,0d
     Klassendefinition:a3,14-10-2025 18,1d
-    UML:a4,15-10-2025 18,16h
+    UML:a4,15-10-2025 18,1d
     section TestFirst
     Tests schreiben:b1,after a4,2d
         
