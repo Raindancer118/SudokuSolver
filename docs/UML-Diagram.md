@@ -97,27 +97,30 @@ classDiagram
     BasicEliminationRule ..> Field : nutzt
     TwinPairRule ..> Grid : nutzt
     TwinPairRule ..> Field : nutzt
-    
-    note for IRule "Erweiterbarkeit durch das Strategy Pattern
-    Die Klassen BasicEliminationRule und TwinPairRule sind beispielhafte Implementierungen der IRule-Schnittstelle.
-    Diese Architektur folgt dem Strategy Pattern, welches die Kernanforderung an die Erweiterbarkeit des Systems sicherstellt.
-    Das Hinzufügen einer neuen Lösungsregel, beispielsweise einer HiddenSingleRule, erfolgt nach demselben einfachen Muster:
-    1. Eine neue Klasse (HiddenSingleRule) wird erstellt.
-    2. Diese Klasse implementiert das IRule-Interface.
-    3. Die apply(Grid grid)-Methode wird mit der spezifischen Logik der neuen Regel implementiert.
-    Durch diesen Aufbau kann eine neue Regel hinzugefügt werden, ohne dass bestehender Code in anderen Klassen 
-    (wie dem RuleLawyer oder dem Grid)geändert werden muss. Die neue Regel wird lediglich bei der Initialisierung des Programms 
-    zur Liste der aktiven Regeln hinzugefügt. Dies gewährleistet die geforderte hohe Wart- und Erweiterbarkeit der Software."
     Grid --> GridStatus : hat einen
 
-style Interacter fill:#2c3e50, stroke:#000
-style Formatter fill:#2c3e50, stroke:#000
-style IO fill:#2c3e50, stroke:#000
-style Grid fill:#2c3e50, stroke:#000
-style Field fill:#2c3e50, stroke:#000
-style RulesLawyer fill:#2c3e50, stroke:#000
-style EineSpezifischeRegel fill:#2c3e50, stroke:#000
-style Stats fill:#2c3e50, stroke:#000
-style IRule fill:#1e8449, stroke:#000
-style GridStatus fill:#6c3483, stroke:#000
+
+    note for IRule "Erweiterbarkeit durch das Strategy Pattern
+        Die Klassen BasicEliminationRule und TwinPairRule sind beispielhafte Implementierungen der IRule-Schnittstelle.
+        Diese Architektur folgt dem Strategy Pattern, welches die Kernanforderung an die Erweiterbarkeit des Systems sicherstellt.
+        Das Hinzufügen einer neuen Lösungsregel, beispielsweise einer HiddenSingleRule, erfolgt nach demselben einfachen Muster:
+        1. Eine neue Klasse (HiddenSingleRule) wird erstellt.
+        2. Diese Klasse implementiert das IRule-Interface.
+        3. Die apply(Grid grid)-Methode wird mit der spezifischen Logik der neuen Regel implementiert.
+        Durch diesen Aufbau kann eine neue Regel hinzugefügt werden, ohne dass bestehender Code in anderen Klassen 
+        (wie dem RuleLawyer oder dem Grid)geändert werden muss. Die neue Regel wird lediglich bei der Initialisierung des Programms 
+        zur Liste der aktiven Regeln hinzugefügt. Dies gewährleistet die geforderte hohe Wart- und Erweiterbarkeit der Software."
+
+    style Interacter fill:#2c3e50, stroke:#000
+    style Formatter fill:#2c3e50, stroke:#000
+    style IO fill:#2c3e50, stroke:#000
+    style Grid fill:#2c3e50, stroke:#000
+    style Field fill:#2c3e50, stroke:#000
+    style RulesLawyer fill:#2c3e50, stroke:#000
+    style EineSpezifischeRegel fill:#2c3e50, stroke:#000
+    style Stats fill:#2c3e50, stroke:#000
+    style IRule fill:#1e8449, stroke:#000
+    style GridStatus fill:#6c3483, stroke:#000
+    style BasicEliminationRule fill:#2c3e50, stroke:#000
+    style TwinPairRule fill:#2c3e50, stroke:#000
 ```

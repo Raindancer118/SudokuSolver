@@ -14,8 +14,8 @@ gantt
 
 # Tasklist:
 ### Planung
-- [ ] Aufgaben definieren
-- [ ] **Klassen/Methoden definieren** (*Def*)
+- [X] Aufgaben definieren
+- [X] **Klassen/Methoden definieren** (*Def*)
   - [X] Field -> Tobi
   - [X] Grid -> Tobi
   - [X] Enum type -> Tobi
