@@ -18,15 +18,25 @@ gantt
 - [ ] **Klassen/Methoden definieren** (*Def*)
   - [X] Field -> Tobi
   - [X] Grid -> Tobi
-  - [ ] Enum type -> Tobi
+  - [X] Enum type -> Tobi
   - [X] I/O -> Tom S.
   - [X] Formatter -> Tom S.
   - [X] RulesLawyer -> Tom S.
-  - [ ] Interacter -> Tom H.
-  - [ ] Stats -> Tom H.
-    - [ ] String ergebnisse als Exemplarvariable
-    - [ ] getResults oder so, damit die Ergebnisse ausgegeben werden können
-  - [ ] Interface iRule -> Niklas
-  - [ ] Rule -> Niklas
+  - [X] Interacter -> Tom H.
+  - [X] Stats -> Tom H.
+    - [X] String ergebnisse als Exemplarvariable
+    - [X] getResults oder so, damit die Ergebnisse ausgegeben werden können
+  - [X] Interface iRule -> Niklas
+  - [X] Rule -> Niklas
 
 ### TestFirst
+##### Write
+- [ ] FieldTest -> Tobi
+- [ ] GridTest -> Tobi
+- [ ] IOTest -> Tom S.
+- [ ] FormatterTest -> Tom S.
+- [ ] RulesLawyerTest -> Tom S.
+- [ ] InteracterTest -> Tom H.
+- [ ] StatsTest -> Tom H.
+- [ ] Interface iRuleTest -> Niklas
+- [ ] RuleTest -> Niklas
