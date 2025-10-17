@@ -1,4 +1,5 @@
 ```mermaid
+%%{init: {  "themeVariables": {"width": 2200px}}%%
 gantt
     title Projekt-Zeitplan: Sudoku Solver
     dateFormat  YYYY-MM-DD HH:mm
