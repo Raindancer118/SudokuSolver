@@ -11,13 +11,14 @@ gantt
         UML-Entwurf :design, after def, 36h
 
     section Entwicklungs- & Testphase
-        Test-Case Entwicklung :tests, after design, 3d
-        Implementierung der Kernlogik :impl, after tests, 5d
-        Integration & Bugfixing :bugs, after impl, 3d
+        Test-Case Entwicklung :tests, after design, 2d
+        Implementierung der Kernlogik :impl, after tests, 3d
+        Adding Rules:rules, after impl, 2d
+        Integration & Bugfixing :bugs, after rules, 3d
         Feature Complete :milestone, fc, after bugs, 0d
 
     section Abschlussphase
-        Finalisierung der Code-Doku :doc, after impl, 4d
+        Finalisierung der Code-Doku :doc, after bugs, 4d
         Erstellung der Anleitungen :guides, after fc, 1d
         Code Review & Refactoring :review, after guides, 1d
         Finale Abgabe :crit, milestone, 2025-11-02 10:00, 0d
