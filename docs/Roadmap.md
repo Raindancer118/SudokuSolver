@@ -1,15 +1,25 @@
 ```mermaid
 gantt
-    title Roadmap
-    dateFormat  DD-MM-YYYY HH
-    section Planung
-    Aufgabenklärung:a1,13-10-2025 19,0d
-    Kickoff:a2,14-10-2025 18,0d
-    Klassendefinition:a3,14-10-2025 18,1d
-    UML:a4,15-10-2025 18,1d
-    section TestFirst
-    Tests schreiben:b1,after a4,2d
-        
+    title Projekt-Zeitplan: Sudoku Solver
+    dateFormat  YYYY-MM-DD HH:mm
+    axisFormat %d.%m.%Y
+
+    section Initialisierungsphase
+        Projekt-Kickoff :done, milestone,Projekt-Kickoff, 2025-10-14 18:00, 0d
+        Klassendesign:def, after Projekt-Kickoff, 1d
+        UML-Entwurf :design, after def, 36h
+
+    section Entwicklungs- & Testphase
+        Test-Case Entwicklung :tests, after design, 3d
+        Implementierung der Kernlogik :impl, after tests, 5d
+        Integration & Bugfixing :bugs, after impl, 3d
+        Feature Complete :milestone, fc, after bugs, 0d
+
+    section Abschlussphase
+        Finalisierung der Code-Doku :doc, after impl, 4d
+        Erstellung der Anleitungen :guides, after fc, 1d
+        Code Review & Refactoring :review, after guides, 1d
+        Finale Abgabe :crit, milestone, 2025-11-02 10:00, 0d
 ```
 
 # Tasklist:
@@ -29,8 +39,8 @@ gantt
   - [X] Interface iRule -> Niklas
   - [X] Rule -> Niklas
 
-### TestFirst
-##### Write
+### Entwicklungs- & Testphase (EnTe)
+##### tests
 - [ ] FieldTest -> Tobi
 - [ ] GridTest -> Tobi
 - [ ] IOTest -> Tom S.
