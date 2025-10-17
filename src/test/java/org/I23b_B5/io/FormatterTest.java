@@ -18,8 +18,10 @@ public class FormatterTest {
 
     private final Path testIn = Path.of("test.in");
     private final Path testOut = Path.of("test.out");
+    private final Path testWrongSudokuPath = Path.of("wrong.in");
     private final String testInText = "0001030000000000195000008000060800060000400800001000020000060000280000419005000000070";
     private final String testOutText = "0001030000000000195000008000060800060000400800001000020000060000280000419005000000070";
+    private final String wrongSudokuContent = "00010300000000001950000080000608000600004008000010000200000600002800004190050000000700000";
 
     @Mock
     private IO mIO;
@@ -33,9 +35,11 @@ public class FormatterTest {
             Logger.debug("Deleting old existing files");
             Files.deleteIfExists(this.testIn);
             Files.deleteIfExists(this.testOut);
+            Files.deleteIfExists(this.testWrongSudokuPath);
             Logger.debug("Creating new test files for formatter test");
             Files.writeString(this.testIn, testInText);
             Files.writeString(this.testOut, testOutText);
+            Files.writeString(testWrongSudokuPath, wrongSudokuContent);
             Logger.debug("Test files created");
         } catch (Exception e) {
             Logger.error(e.getMessage());
@@ -57,15 +61,13 @@ public class FormatterTest {
 
     @Test
     public void testWrongSudokuFormat() {
-        Path testWrongSudokuPath = Path.of("wrong.in");
-        String wrongSudokuContent = "00010300000000001950000080000608000600004008000010000200000600002800004190050000000700000";
-        when(mIO.readFile(testWrongSudokuPath)).thenReturn(wrongSudokuContent);
+        when(mIO.readFile(this.testWrongSudokuPath)).thenReturn(this.wrongSudokuContent);
         try {
-            Files.writeString(testWrongSudokuPath, wrongSudokuContent);
+            Files.writeString(this.testWrongSudokuPath, this.wrongSudokuContent);
         } catch (Exception e) {
             Logger.error(e.getMessage());
         }
-        mFormatter.getInput(testWrongSudokuPath);
+        mFormatter.getInput(this.testWrongSudokuPath);
         assert mFormatter.getSudoku() == null;
         assert mFormatter.getNumber() == null;
     }
