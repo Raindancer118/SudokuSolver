@@ -16,10 +16,10 @@ import static org.mockito.Mockito.when;
 @ExtendWith({MockitoExtension.class})
 public class FormatterTest {
 
-    private Path testIn = Path.of("test.in");
-    private Path testOut = Path.of("test.out");
-    private String testInText = "0001030000000000195000008000060800060000400800001000020000060000280000419005000000070";
-    private String testOutText = "0001030000000000195000008000060800060000400800001000020000060000280000419005000000070";
+    private final Path testIn = Path.of("test.in");
+    private final Path testOut = Path.of("test.out");
+    private final String testInText = "0001030000000000195000008000060800060000400800001000020000060000280000419005000000070";
+    private final String testOutText = "0001030000000000195000008000060800060000400800001000020000060000280000419005000000070";
 
     @Mock
     private IO mIO;
@@ -49,10 +49,24 @@ public class FormatterTest {
 
     @Test
     public void testImportFormatting() {
-        Path testPath = Path.of("test.in");
-        when(mIO.readFile(testPath)).thenReturn(testInText);
+        when(mIO.readFile(testIn)).thenReturn(testInText);
         mFormatter.getInput(this.testIn);
         assert mFormatter.getSudoku().equals("030000000000195000008000060800060000400800001000020000060000280000419005000000070");
         assert mFormatter.getNumber().equals("0001");
+    }
+
+    @Test
+    public void testWrongSudokuFormat() {
+        Path testWrongSudokuPath = Path.of("wrong.in");
+        String wrongSudokuContent = "00010300000000001950000080000608000600004008000010000200000600002800004190050000000700000";
+        when(mIO.readFile(testWrongSudokuPath)).thenReturn(wrongSudokuContent);
+        try {
+            Files.writeString(testWrongSudokuPath, wrongSudokuContent);
+        } catch (Exception e) {
+            Logger.error(e.getMessage());
+        }
+        mFormatter.getInput(testWrongSudokuPath);
+        assert mFormatter.getSudoku() == null;
+        assert mFormatter.getNumber() == null;
     }
 }
