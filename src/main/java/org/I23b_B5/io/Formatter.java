@@ -1,13 +1,15 @@
 package org.I23b_B5.io;
 
 import org.I23b_B5.cli.Logger;
+import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 
 import java.nio.file.Path;
 
 public class Formatter {
     private String number;
     private String sudoku;
-    private IO io;
+    private final IO io;
 
     public Formatter (IO io) {
         Logger.debug("------ Formatter-Constructor (IO io) ------");
@@ -19,8 +21,8 @@ public class Formatter {
         this.io = new IO();
     }
 
-    public void writeOutput (String filename) {
-
+    public void writeOutput (String filename, Grid grid, Stats stats) {
+        Logger.debug("------ Formatter: writeOutput("+filename+", Grid grid, Stats stats) ------");
     }
 
     public void getInput (Path path) {
