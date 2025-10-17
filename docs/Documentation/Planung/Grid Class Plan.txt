@@ -30,6 +30,8 @@ this.sudokuNr = sudokuNr;
     public Field getField();
     public String toString();
 
+    Prüft ob das Grid gelöst wurde somit nullen noch enthält. Setzt dann solve und gibt das ergebniss als boolean zurück.
+    public Boolean Solved();
 
 }
 

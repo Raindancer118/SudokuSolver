@@ -32,6 +32,7 @@ classDiagram
       +getColumn(String)  ArrayList~Field~
       +getNineBox(int)  ArrayList~Field~
       +addField(Field)
+      +checkSolved() Boolean
     }
 
     class Field {
