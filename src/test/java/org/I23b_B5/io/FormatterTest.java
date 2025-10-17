@@ -77,6 +77,8 @@ public class FormatterTest {
                 "1 fehlerhaft",
                 "500 Regelanwendungen"
         );
+        String expectedString = String.join("\n", expectedLines);
+        Logger.debug("Expecting: \n" + expectedString + "\n ------------------------------");
 
         // Mocking Grid and Stats methods
         Logger.debug("FormatterTest: Mocking needed Methods.");
@@ -98,7 +100,7 @@ public class FormatterTest {
         Path capturedPath = pathCaptor.getValue();
         Logger.debug("FormatterTest: Captured data: " + capturedData);
         Logger.debug("FormatterTest: Captured path: " + capturedPath.toString());
-        assertEquals(expectedLines,capturedData);
+        assertEquals(expectedString,capturedData);
         assertEquals(testOut,capturedPath.toString());
     }
 

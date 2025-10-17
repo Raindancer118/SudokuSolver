@@ -9,7 +9,7 @@ import java.nio.file.Path;
 public class Formatter {
     private String number;
     private String sudoku;
-    private final IO io;
+    private IO io; // This warning is not a warning; IntelliJ does not get that this variable can be set via the constructor.
 
     public Formatter (IO io) {
         Logger.debug("------ Formatter-Constructor (IO io) ------");
