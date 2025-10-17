@@ -36,17 +36,17 @@ public class FormatterTest {
     // ------------------------------------------------
     @BeforeEach
     public void prepareFiles() {
-        Logger.debug("------ Preparing test files ------");
+        Logger.debug("------ FormatterTest: Preparing test files ------");
         try {
-            Logger.debug("Deleting old existing files");
+            Logger.debug("FormatterTest: Deleting old existing files");
             Files.deleteIfExists(this.testIn);
             Files.deleteIfExists(this.testOut);
             Files.deleteIfExists(this.testWrongSudokuPath);
-            Logger.debug("Creating new test files for formatter test");
+            Logger.debug("FormatterTest: Creating new test files for formatter test");
             Files.writeString(this.testIn, testInText);
             Files.writeString(this.testOut, testOutText);
             Files.writeString(testWrongSudokuPath, wrongSudokuContent);
-            Logger.debug("Test files created");
+            Logger.debug("FormatterTest: Test files created");
         } catch (Exception e) {
             Logger.error(e.getMessage());
         }
@@ -57,27 +57,23 @@ public class FormatterTest {
     // ------------------------------------------------
     @Test
     public void testExportFormatting() {
-
     }
 
     @Test
     public void testImportFormatting() {
-        Logger.debug("------ testImportFormatting ------");
+        Logger.debug("------ FormatterTest: testImportFormatting ------");
         when(mIO.readFile(testIn)).thenReturn(testInText);
         mFormatter.getInput(this.testIn);
+        Logger.debug("FormatterTest: Comparing formatted output with expected output.");
         assert mFormatter.getSudoku().equals("030000000000195000008000060800060000400800001000020000060000280000419005000000070");
         assert mFormatter.getNumber().equals("0001");
     }
 
     @Test
     public void testWrongSudokuFormat() {
-        Logger.debug("------ testWrongSudokuFormat ------");
+        Logger.debug("------ FormatterTest: testWrongSudokuFormat ------");
         when(mIO.readFile(this.testWrongSudokuPath)).thenReturn(this.wrongSudokuContent);
-        try {
-            Files.writeString(this.testWrongSudokuPath, this.wrongSudokuContent);
-        } catch (Exception e) {
-            Logger.error(e.getMessage());
-        }
+        Logger.debug("FormatterTest: Reading content from file.");
         mFormatter.getInput(this.testWrongSudokuPath);
         assert mFormatter.getSudoku() == null;
         assert mFormatter.getNumber() == null;
