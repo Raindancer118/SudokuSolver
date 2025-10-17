@@ -83,4 +83,28 @@ public class BasicEliminationRuleTest {
         verify(emptyField2, never()).removeCandidate(anyInt());
         assertEquals(0, changes, "Wenn keine gelösten Felder existieren, darf es keine Änderungen geben.");
     }
+
+    // Ein Kandidat soll entfernt werden, ist aber
+    // im Nachbarfeld gar nicht mehr vorhanden.
+    @Test
+    void apply_WhenCandidateAlreadyRemoved_ShouldReportZeroChanges() {
+        //ARRANGE
+        when(solvedField.getCandidates()).thenReturn(Set.of(7));
+        when(solvedField.getValue()).thenReturn(7);
+        when(emptyField1.getCandidates()).thenReturn(Set.of(1, 3, 6)); //Enthält nicht die sieben.
+
+        when(mockGrid.getField(0, 0)).thenReturn(solvedField);
+        when(mockGrid.getField(0, 1)).thenReturn(emptyField1);
+        when(mockGrid.getRow(0)).thenReturn(List.of(solvedField, emptyField1));
+
+        // Simulieren, dass removeCandidate "false" zurückgibt.
+        when(emptyField1.removeCandidate(7)).thenReturn(false);
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(emptyField1).removeCandidate(7);
+        assertEquals(0, changes, "Die Anzahl muss null sein");
+    }
 }
