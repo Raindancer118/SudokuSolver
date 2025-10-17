@@ -66,4 +66,21 @@ public class BasicEliminationRuleTest {
         verify(emptyField2, atLeastOnce()).removeCandidate(3); //Prüft, ob in Feld 2 die 3 entfernt wurde.
         assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
     }
+
+    // Test des negativen Falls: Es gibt keine gelösten Felder.
+    // Die Regel muss das erkennen und darf nichts tun.
+    @Test
+    void apply_WhenNoSolvedFieldsExist_ShouldDoNothing() {
+        //ARRANGE: Sorge dafür, dass jedes Feld, das vom Grid zurückgegeben wird, ungelöst ist.
+        when(emptyField1.getCandidates()).thenReturn(Set.of(1, 2));
+        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(emptyField1);
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(emptyField1, never()).removeCandidate(anyInt());
+        verify(emptyField2, never()).removeCandidate(anyInt());
+        assertEquals(0, changes, "Wenn keine gelösten Felder existieren, darf es keine Änderungen geben.");
+    }
 }
