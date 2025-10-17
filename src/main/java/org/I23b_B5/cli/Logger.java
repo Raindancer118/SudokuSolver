@@ -22,4 +22,8 @@ public class Logger {
         if (!debugMode) return;
         System.out.println("[DEBUG] " + message);
     }
+
+    public static void setDebugMode(boolean debugMode) {
+        Logger.debugMode = debugMode;
+    }
 }
