@@ -1,7 +1,5 @@
 package org.I23b_B5.io;
 
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Files;
@@ -27,6 +25,7 @@ public class IO {
             content = Files.readString(path);
             Logger.debug("Read: " + content);
         } catch (Exception e) {
+            Logger.error("Failed to read data: " + e.getMessage());
         }
         return content;
     }
