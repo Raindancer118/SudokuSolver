@@ -10,9 +10,10 @@ import java.io.PrintStream;
 
 public class LoggerTest {
 
+    // Setting up the logger before tests by enabling debug mode.
     @BeforeEach
     public void setUp() {
-        Logger.setDebugMode(true); // Ensure debug mode is on for tests
+        Logger.setDebugMode(true);
     }
 
     @Test
@@ -20,9 +21,9 @@ public class LoggerTest {
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));
 
-        Logger.log("This is an info message.");
+        Logger.log("This is a standard log message.");
 
-        assertTrue(outContent.toString().contains("[INFO] This is a standard log message."));
+        assertTrue(outContent.toString().contains("[LOG] This is a standard log message."));
     }
 
     @Test
