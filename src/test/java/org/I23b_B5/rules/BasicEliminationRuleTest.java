@@ -107,4 +107,34 @@ public class BasicEliminationRuleTest {
         verify(emptyField1).removeCandidate(7);
         assertEquals(0, changes, "Die Anzahl muss null sein");
     }
+
+    // Mehrere Felder in einer Gruppe sind gelöst und beide Werte müssen entfernt werden.
+    @Test
+    void apply_WhenMultipleSolvedFieldsInGroup_ShouldProcessAll() {
+        //ARRANGE
+        when(solvedField.getCandidates()).thenReturn(Set.of(3));
+        when(solvedField.getValue()).thenReturn(3);
+
+        when(solvedField2.getCandidates()).thenReturn(Set.of(5));
+        when(solvedField2.getValue()).thenReturn(5);
+
+        when(emptyField1.getCandidates()).thenReturn(new HashSet<>(Set.of(1, 3, 5)));
+
+        // Simulieren des Grids.
+        when(mockGrid.getField(0, 0)).thenReturn(solvedField);
+        when(mockGrid.getField(0, 1)).thenReturn(solvedField2);
+        when(mockGrid.getField(0, 2)).thenReturn(emptyField1);
+        when(mockGrid.getRow(0)).thenReturn(List.of(solvedField, solvedField2, emptyField1));
+
+        // Erfolgreiches entfernen Simulieren.
+        when(emptyField1.removeCandidate(3)).thenReturn(true);
+        when(emptyField1.removeCandidate(5)).thenReturn(true);
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(emptyField1).removeCandidate(3);
+        verify(emptyField1).removeCandidate(5);
+    }
 }
