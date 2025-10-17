@@ -15,7 +15,9 @@ import static org.mockito.Mockito.when;
 
 @ExtendWith({MockitoExtension.class})
 public class FormatterTest {
-
+    // ------------------------------------------------
+    // Instance variables
+    // ------------------------------------------------
     private final Path testIn = Path.of("test.in");
     private final Path testOut = Path.of("test.out");
     private final Path testWrongSudokuPath = Path.of("wrong.in");
@@ -29,6 +31,9 @@ public class FormatterTest {
     @InjectMocks
     private Formatter mFormatter;
 
+    // ------------------------------------------------
+    // Initialization Method
+    // ------------------------------------------------
     @BeforeEach
     public void prepareFiles() {
         try {
@@ -46,6 +51,9 @@ public class FormatterTest {
         }
     }
 
+    // ------------------------------------------------
+    // Test Methods
+    // ------------------------------------------------
     @Test
     public void testExportFormatting() {
 
