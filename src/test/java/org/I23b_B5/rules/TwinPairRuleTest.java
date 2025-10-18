@@ -78,4 +78,28 @@ public class TwinPairRuleTest {
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
+    // Test für den negativen Fall: Es gibt keine Felder mit genau zwei Kandidaten.
+    // Die Regel darf nichts tun.
+    @Test
+    void apply_WhenNoFieldsWithTwoCandidates_ShouldDoNothing() {
+        //ARRANGE
+        // Definieren der Felder mit einem oder 3+ Kandidaten
+        when(irrelevantField.getCandidates()).thenReturn(Set.of(1));
+        when(otherField1.getCandidates()).thenReturn(Set.of(2, 3, 4));
+        when(otherField2.getCandidates()).thenReturn(Set.of(5, 6, 7, 8));
+
+        // Grid Simulieren
+        when(mockGrid.getRow(anyInt())).thenReturn(List.of(irrelevantField, otherField1, otherField2));
+        when(mockGrid.getColumn(anyInt())).thenReturn(List.of());
+        when(mockGrid.getBlock(anyInt(), anyInt())).thenReturn(List.of());
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(irrelevantField, never()).removeCandidate(anyInt());
+        verify(otherField1, never()).removeCandidate(anyInt());
+        verify(otherField2, never()).removeCandidate(anyInt());
+        assertEquals(0, changes, "Keine Änderung erwartet, wenn keine Felder mit genau zwei Kandidaten existieren.");
+    }
 }
