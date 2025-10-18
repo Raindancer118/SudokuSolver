@@ -124,4 +124,31 @@ public class TwinPairRuleTest {
         verify(otherField1, never()).removeCandidate(anyInt());
         assertEquals(0, changes, "Keine Änderung erwartet, wenn keine Felder mit genau zwei gleichen Kandidaten existieren.");
     }
+
+    // Test für den Grenzfall: Ein Paar wird gefunden, aber die Kandidaten sind
+    // bei den anderen Feldern bereits entfernt.
+    @Test
+    void apply_WhenPairExistsButCandidatesAlreadyRemoved_ShouldReportZeroChanges() {
+        // ARRANGE
+        // Definieren des paares.
+        when(pairField1.getCandidates()).thenReturn(Set.of(3, 5));
+        when(pairField2.getCandidates()).thenReturn(Set.of(3, 5));
+        // anderes Feld hat die Kandidaten nicht.
+        when(otherField1.getCandidates()).thenReturn(Set.of(1, 4, 8));
+
+        // Grid Verhalten Simulieren.
+        when(mockGrid.getRow(0)).thenReturn(List.of(pairField1, pairField2, otherField1));
+
+        // Simulieren removeCandidate "false".
+        when(otherField1.removeCandidate(3)).thenReturn(false);
+        when(otherField1.removeCandidate(5)).thenReturn(false);
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(otherField1).removeCandidate(3);
+        verify(otherField1).removeCandidate(5);
+        assertEquals(0, changes, "Keine änderung darf gemeldet werden");
+    }
 }
