@@ -1,0 +1,81 @@
+package org.I23b_B5.rules;
+
+import org.I23b_B5.model.Field;
+import org.I23b_B5.model.Grid;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.*;
+
+
+@ExtendWith(MockitoExtension.class)
+public class TwinPairRuleTest {
+
+    @Mock
+    private Grid mockGrid;
+
+    // Simulieren der Felder
+    @Mock
+    private Field pairField1, pairField2, otherField1, otherField2, irrelevantField;
+
+    // Zu testende Klasse
+    @InjectMocks
+    private TwinPairRule rule;
+
+    // Test für den positiven Fall: Zwei Felder bilden ein "Twin Pair",
+    // und die Regel entfernt die Kandidaten des Paares korrekt aus anderen Feldern der Gruppe.
+    @Test
+    void apply_WhenNakedPairExists_ShouldRemoveCandidatesFromOtherFields() {
+        //ARRANGE
+        // Definieren der Felder die das paar Bilden.
+        when(pairField1.getCandidates()).thenReturn(Set.of(3, 5));
+        when(pairField2.getCandidates()).thenReturn(Set.of(3, 5));
+
+        // Definieren der sonstigen Felder der Gruppe.
+        // Enthält einen der Kandidaten.
+        when(otherField1.getCandidates()).thenReturn(new HashSet<>(Set.of(1, 3, 6)));
+        //Enthält beide Kandidaten.
+        when(otherField2.getCandidates()).thenReturn(new HashSet<>(Set.of(3, 5, 8)));
+        // Enthält keinen der Kandidaten.
+        when(irrelevantField.getCandidates()).thenReturn(Set.of(1, 2, 9));
+
+        // Grid Verhalten Simulieren.
+        when(mockGrid.getRow(0)).thenReturn(List.of(pairField1, pairField2, otherField1, otherField2, irrelevantField));
+        // Für Spalten und Blöcke wird nichts gefunden.
+        when(mockGrid.getColumn(anyInt())).thenReturn(List.of());
+        when(mockGrid.getBlock(anyInt(), anyInt())).thenReturn(List.of());
+
+        // Simulieren des erfolgreichen entfernens.
+        when(otherField1.removeCandidate(3)).thenReturn(true);
+        when(otherField1.removeCandidate(5)).thenReturn(false);
+        when(otherField2.removeCandidate(3)).thenReturn(true);
+        when(otherField2.removeCandidate(5)).thenReturn(true);
+        when(irrelevantField.removeCandidate(3)).thenReturn(false);
+        when(irrelevantField.removeCandidate(5)).thenReturn(false);
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(otherField1).removeCandidate(3);
+        verify(otherField1).removeCandidate(5);
+        verify(otherField2).removeCandidate(3);
+        verify(otherField2).removeCandidate(5);
+        verify(irrelevantField).removeCandidate(3);
+        verify(irrelevantField).removeCandidate(5);
+        verify(pairField1, never()).removeCandidate(anyInt());
+        verify(pairField2, never()).removeCandidate(anyInt());
+
+        assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
+    }
+
+}
