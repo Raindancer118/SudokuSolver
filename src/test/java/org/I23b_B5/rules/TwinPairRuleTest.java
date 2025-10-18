@@ -102,4 +102,26 @@ public class TwinPairRuleTest {
         verify(otherField2, never()).removeCandidate(anyInt());
         assertEquals(0, changes, "Keine Änderung erwartet, wenn keine Felder mit genau zwei Kandidaten existieren.");
     }
+
+    //Test für den negativen Fall: Es gibt Felder mit zwei Kandidaten, aber keine davon bilden ein Paar.
+    @Test
+    void apply_WhenTwoCandidateFieldsExistButNoPair_ShouldDoNothing() {
+        //ARRANGE
+        // Definieren der Felder mit zwei Kandidaten die unterschiedlich sind.
+        when(pairField1.getCandidates()).thenReturn(Set.of(1, 2));
+        when(pairField2.getCandidates()).thenReturn(Set.of(3, 4));
+        when(otherField1.getCandidates()).thenReturn(Set.of(1, 2, 3, 4, 5));
+
+        // Grid Simulieren
+        when(mockGrid.getRow(0)).thenReturn(List.of(pairField1, pairField2, otherField1));
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(pairField1, never()).removeCandidate(anyInt());
+        verify(pairField2, never()).removeCandidate(anyInt());
+        verify(otherField1, never()).removeCandidate(anyInt());
+        assertEquals(0, changes, "Keine Änderung erwartet, wenn keine Felder mit genau zwei gleichen Kandidaten existieren.");
+    }
 }
