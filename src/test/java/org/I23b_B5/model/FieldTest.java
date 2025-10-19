@@ -41,7 +41,7 @@ public class FieldTest {
     @Test
     void removeCandidatesTest_WithoutValue() {
         fieldToTest =  new Field(1,1,0);
-        Field.removeCandidate(9);
+        fieldToTest.removeCandidate(9);
         ArrayList<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(1,2,3,4,5,6,7,8));
         Collection<Integer> expectedCandidatesView = Collections.unmodifiableList(expectedCandidates);
         assertEquals(expectedCandidatesView, fieldToTest.showCandidates());
@@ -51,7 +51,7 @@ public class FieldTest {
     @Test
     void removeCandidatesTest_WithValue() {
         fieldToTest =  new Field(1,1,4);
-        Field.removeCandidate(4);
+        fieldToTest.removeCandidate(4);
         ArrayList<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(4));
         Collection<Integer> expectedCandidatesView = Collections.unmodifiableList(expectedCandidates);
         assertEquals(expectedCandidatesView, fieldToTest.showCandidates());
@@ -61,8 +61,8 @@ public class FieldTest {
     @Test
     void removeCandidatesTest_falseValue() {
         fieldToTest =  new Field(1,1,0);
-        Field.removeCandidate(9);
-        Field.removeCandidate(9);
+        fieldToTest.removeCandidate(9);
+        fieldToTest.removeCandidate(9);
         ArrayList<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(1,2,3,4,5,6,7,8));
         Collection<Integer> expectedCandidatesView = Collections.unmodifiableList(expectedCandidates);
         assertEquals(expectedCandidatesView, fieldToTest.showCandidates());
@@ -91,14 +91,14 @@ public class FieldTest {
     @Test
     void automaticSetValueTest() {
         fieldToTest =  new Field(1,1,0);
-        Field.removeCandidate(9);
-        Field.removeCandidate(8);
-        Field.removeCandidate(7);
-        Field.removeCandidate(6);
-        Field.removeCandidate(5);
-        Field.removeCandidate(4);
-        Field.removeCandidate(3);
-        Field.removeCandidate(2);
+        fieldToTest.removeCandidate(9);
+        fieldToTest.removeCandidate(8);
+        fieldToTest.removeCandidate(7);
+        fieldToTest.removeCandidate(6);
+        fieldToTest.removeCandidate(5);
+        fieldToTest.removeCandidate(4);
+        fieldToTest.removeCandidate(3);
+        fieldToTest.removeCandidate(2);
         assertEquals(1, fieldToTest.getValue());
     }
     //Test getRow Method

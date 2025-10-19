@@ -60,15 +60,15 @@ public class GridTest {
         public void getRowTest() {
     Field[] Row = gridToTest.getRow(0);
 
-    assertEquals(0, Row[0].getValue);
-    assertEquals(3, Row[1].getValue);
-    assertEquals(0, Row[2].getValue);
-    assertEquals(0, Row[3].getValue);
-    assertEquals(5, Row[4].getValue);
-    assertEquals(0, Row[5].getValue);
-    assertEquals(0, Row[6].getValue);
-    assertEquals(0, Row[7].getValue);
-    assertEquals(0, Row[8].getValue);
+    assertEquals(0, Row[0].getValue());
+    assertEquals(3, Row[1].getValue());
+    assertEquals(0, Row[2].getValue());
+    assertEquals(0, Row[3].getValue());
+    assertEquals(5, Row[4].getValue());
+    assertEquals(0, Row[5].getValue());
+    assertEquals(0, Row[6].getValue());
+    assertEquals(0, Row[7].getValue());
+    assertEquals(0, Row[8].getValue());
 
 }
 
@@ -77,15 +77,15 @@ public class GridTest {
     public void getColumnTest() {
         Field[] Column = gridToTest.getColumn(0);
 
-        assertEquals(0, Column[0].getValue);
-        assertEquals(0, Column[1].getValue);
-        assertEquals(0, Column[2].getValue);
-        assertEquals(8, Column[3].getValue);
-        assertEquals(4, Column[4].getValue);
-        assertEquals(0, Column[5].getValue);
-        assertEquals(0, Column[6].getValue);
-        assertEquals(0, Column[7].getValue);
-        assertEquals(0, Column[8].getValue);
+        assertEquals(0, Column[0].getValue());
+        assertEquals(0, Column[1].getValue());
+        assertEquals(0, Column[2].getValue());
+        assertEquals(8, Column[3].getValue());
+        assertEquals(4, Column[4].getValue());
+        assertEquals(0, Column[5].getValue());
+        assertEquals(0, Column[6].getValue());
+        assertEquals(0, Column[7].getValue());
+        assertEquals(0, Column[8].getValue());
 
     }
 
@@ -94,15 +94,15 @@ public class GridTest {
     public void getNineBoxTest() {
         Field[] NineBox = gridToTest.getNineBox(0);
 
-        assertEquals(0, NineBox[0].getValue);
-        assertEquals(3, NineBox[1].getValue);
-        assertEquals(0, NineBox[2].getValue);
-        assertEquals(0, NineBox[3].getValue);
-        assertEquals(0, NineBox[4].getValue);
-        assertEquals(0, NineBox[5].getValue);
-        assertEquals(0, NineBox[6].getValue);
-        assertEquals(0, NineBox[7].getValue);
-        assertEquals(8, NineBox[8].getValue);
+        assertEquals(0, NineBox[0].getValue());
+        assertEquals(3, NineBox[1].getValue());
+        assertEquals(0, NineBox[2].getValue());
+        assertEquals(0, NineBox[3].getValue());
+        assertEquals(0, NineBox[4].getValue());
+        assertEquals(0, NineBox[5].getValue());
+        assertEquals(0, NineBox[6].getValue());
+        assertEquals(0, NineBox[7].getValue());
+        assertEquals(8, NineBox[8].getValue());
 
     }
 

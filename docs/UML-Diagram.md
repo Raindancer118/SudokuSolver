@@ -37,8 +37,8 @@ classDiagram
     }
 
     class Field {
-      -String row
-      -String column
+      -int row
+      -int column
       -ArrayList~int~ candidates
       -int value
       +constructor (int, int, int)
