@@ -5,8 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+
 
 
 public class GridTest {
@@ -17,15 +16,16 @@ public class GridTest {
     @BeforeEach
     public void setup() {
         //               SudokuNr.  Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
-        //                     0001 001000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000
-        gridToTest = new Grid("0001 001000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 000000000 ");
+        String Sudoku =       "0001 030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
+        Sudoku = Sudoku.replace(" ", "");
+        gridToTest = new Grid(Sudoku);
     }
 
     //Test Method that converts to Grid to String
     @Test
     public void toStringTest() {
 
-        String expectedGrid = "0001000000000000000000000000000000000000000000000000000000000000000000000000000000001";
+        String expectedGrid = "0001030050000000195000008000060800060000400800001000020000060000280000419005000000070";
         assertEquals(expectedGrid, gridToTest.toString());
     }
 
@@ -34,6 +34,7 @@ public class GridTest {
     @Test
     public void getFieldTest() {
         assertEquals(Field.class, gridToTest.getField(0, 0).getClass());
+        assertEquals(0, gridToTest.getField(0, 0).getValue());
     }
 
 
@@ -54,10 +55,56 @@ public class GridTest {
             assertEquals(Field.class, getNineBoxOutput[i].getClass());
         }
     }
+// Tests if getRowReturns the Rights fields
+@Test
+        public void getRowTest() {
+    Field[] Row = gridToTest.getRow(0);
 
+    assertEquals(0, Row[0].getValue);
+    assertEquals(3, Row[1].getValue);
+    assertEquals(0, Row[2].getValue);
+    assertEquals(0, Row[3].getValue);
+    assertEquals(5, Row[4].getValue);
+    assertEquals(0, Row[5].getValue);
+    assertEquals(0, Row[6].getValue);
+    assertEquals(0, Row[7].getValue);
+    assertEquals(0, Row[8].getValue);
 
+}
 
+    // Tests if getColumnReturns the Rights fields
+    @Test
+    public void getColumnTest() {
+        Field[] Column = gridToTest.getColumn(0);
 
+        assertEquals(0, Column[0].getValue);
+        assertEquals(0, Column[1].getValue);
+        assertEquals(0, Column[2].getValue);
+        assertEquals(8, Column[3].getValue);
+        assertEquals(4, Column[4].getValue);
+        assertEquals(0, Column[5].getValue);
+        assertEquals(0, Column[6].getValue);
+        assertEquals(0, Column[7].getValue);
+        assertEquals(0, Column[8].getValue);
+
+    }
+
+    // Tests if getNineBoxReturns the Rights fields
+    @Test
+    public void getNineBoxTest() {
+        Field[] NineBox = gridToTest.getNineBox(0);
+
+        assertEquals(0, NineBox[0].getValue);
+        assertEquals(3, NineBox[1].getValue);
+        assertEquals(0, NineBox[2].getValue);
+        assertEquals(0, NineBox[3].getValue);
+        assertEquals(0, NineBox[4].getValue);
+        assertEquals(0, NineBox[5].getValue);
+        assertEquals(0, NineBox[6].getValue);
+        assertEquals(0, NineBox[7].getValue);
+        assertEquals(8, NineBox[8].getValue);
+
+    }
 
     //Test Method that checks for 0 in the grid
     // Expect outcome: False

@@ -22,7 +22,6 @@ public class FieldTest {
         ArrayList<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(1,2,3,4,5,6,7,8,9));
         Collection<Integer> expectedCandidatesView = Collections.unmodifiableList(expectedCandidates);
         assertEquals(expectedCandidatesView, fieldToTest.showCandidates());
-
     }
     //Tests whether showCandidates when Initiated with Value Returns the Correct Candidates in the Correct Format.
     //Expect outcome: Value (4) as a unmodifiableList
@@ -102,7 +101,19 @@ public class FieldTest {
         Field.removeCandidate(2);
         assertEquals(1, fieldToTest.getValue());
     }
+    //Test getRow Method
+    @Test
+    void getRowTest() {
+        fieldToTest =  new Field(1,1,0);
+        assertEquals(1, fieldToTest.getRow());
+    }
 
+    //Test getColumn Method
+    @Test
+    void getColumnTest() {
+        fieldToTest =  new Field(1,1,0);
+        assertEquals(1, fieldToTest.getColumn());
+    }
 
 
 

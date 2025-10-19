@@ -29,11 +29,10 @@ classDiagram
       -String sudokuNr
       -GridStatus status
       +constructor (String)
-      +constructor (String)
       +getField(int, int) Field
-      +getRow(String)  ArrayList~Field~
-      +getColumn(String)  ArrayList~Field~
-      +getNineBox(int)  ArrayList~Field~
+      +getRow(String)  Array~Field~
+      +getColumn(String)  Array~Field~
+      +getNineBox(int)  Array~Field~
       +checkSolved() Boolean
     }
 
