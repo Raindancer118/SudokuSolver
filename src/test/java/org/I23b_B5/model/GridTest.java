@@ -41,9 +41,9 @@ public class GridTest {
     // Test if getRow, getColumn, getNineBox output an array with 9 Field elements
     @Test
     public void getMultiOutTest() {
-        Field[]  getRowOutput = gridToTest.getRow();
-        Field[]  getColumnOutput = gridToTest.getColumn();
-        Field[]  getNineBoxOutput = gridToTest.getNineBox();
+        Field[]  getRowOutput = gridToTest.getRow(0);
+        Field[]  getColumnOutput = gridToTest.getColumn(0);
+        Field[]  getNineBoxOutput = gridToTest.getNineBox(0);
 
         assertEquals(9, getRowOutput.length);
         assertEquals(9, getColumnOutput.length);
