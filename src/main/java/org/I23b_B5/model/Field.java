@@ -45,8 +45,17 @@ public class Field {
     }
 
     public boolean removeCandidate(int candidate) {
+        if(candidates.contains(candidate) && candidate != value){
+            candidates.remove(Integer.valueOf(candidate));
+            if (candidates.size() == 1) {
+                this.value = candidates.get(0);
+            }
+            return true;
+        }
+        else{
+            return false;
+        }
 
-        return false;
     }
 
 }
