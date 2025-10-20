@@ -1,6 +1,5 @@
 package org.I23b_B5.model;
 
-
 import java.util.Set;
 
 public class Field {

@@ -51,5 +51,3 @@ public class BasicEliminationRule implements IRule {
         return changesMade;
     }
 }
-
-
