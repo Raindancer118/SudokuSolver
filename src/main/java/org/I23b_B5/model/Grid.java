@@ -1,6 +1,8 @@
 package org.I23b_B5.model;
 
 
+import java.util.List;
+
 public class Grid {
     private int Fields[][];
     private boolean solved;
