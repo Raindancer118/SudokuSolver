@@ -1,0 +1,29 @@
+default:
+  image: maven:3.8-openjdk-17
+
+stages:
+  - build
+  - test
+
+cache:
+  key: maven-repo
+  paths:
+    - .m2/repository/
+
+build_job:
+  stage: build
+  script:
+    - echo "Build-Phase: Kompiliere den Code..."
+    - ./mvnw clean compile
+  artifacts:
+    paths:
+      - target/
+    expire_in: 1 hour
+
+test_job:
+  stage: test
+  script:
+    - echo "Test-Phase: Führe Unit-Tests aus..."
+    - ./mvnw test
+  dependencies:
+    - build_job
