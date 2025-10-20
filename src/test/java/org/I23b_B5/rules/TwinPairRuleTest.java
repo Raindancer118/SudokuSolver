@@ -2,6 +2,7 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -9,7 +10,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -30,6 +30,18 @@ public class TwinPairRuleTest {
     // Zu testende Klasse
     @InjectMocks
     private TwinPairRule rule;
+
+    // Diese Methode wird vor jedem Test ausgeführt
+    @BeforeEach
+    void setUp() {
+        // Standardverhalten: Leere Gruppen zurückgeben, um NullPointerExceptions zu vermeiden.
+        // Die Regel iteriert über alle Zeilen, Spalten und Boxen, also müssen wir ein Standardverhalten festlegen.
+        when(mockGrid.getRow(anyInt())).thenReturn(new Field[0]);
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[0]);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[0]);
+        // Die Regel ruft auch calculateBox auf, also brauchen wir auch hierfür ein Standardverhalten.
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+    }
 
     // Test für den positiven Fall: Zwei Felder bilden ein "Twin Pair",
     // und die Regel entfernt die Kandidaten des Paares korrekt aus anderen Feldern der Gruppe.
