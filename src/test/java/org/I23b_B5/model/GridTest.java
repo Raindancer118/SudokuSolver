@@ -113,6 +113,19 @@ public class GridTest {
             assertFalse(gridToTest.checkSolved());
         }
 
+        @Test
+        public void calculateBox(){
+
+        int returnBox = gridToTest.calucaleBox(0,0);
+        assertEquals(0,returnBox);
+        returnBox = gridToTest.calucaleBox(8,8);
+        assertEquals(8,returnBox);
+        returnBox = gridToTest.calucaleBox(3,3);
+        assertEquals(4,returnBox);
+        returnBox = gridToTest.calucaleBox(3,6);
+        assertEquals(5,returnBox);
+        }
+
 
 
 

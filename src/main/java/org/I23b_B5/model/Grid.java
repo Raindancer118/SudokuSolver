@@ -19,11 +19,11 @@ public class Grid {
     return null;
     }
 
-    public Field[] getColumn(int row){
+    public Field[] getColumn(int column){
 return null;
     }
 
-    public Field[] getNineBox(int row){
+    public Field[] getNineBox(int boxNumber){
 return null;
     }
 
@@ -31,7 +31,8 @@ return null;
 return null;
     }
 
-    public int calculateBox(int row, int col) {
-        return 0;
+    public int calculateBox(int row, int column){
+    return 0;
     }
+
 }
