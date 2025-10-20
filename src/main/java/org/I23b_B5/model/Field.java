@@ -14,16 +14,19 @@ public class Field {
       }
 
       public int getRow() {
-
+return 10;
       }
 
     public int getColumn() {
+        return 10;
 
     }
     public int getValue() {
+        return 10;
 
     }
     public ArrayList<Integer> showCandidates() {
+        return null;
 
     }
 

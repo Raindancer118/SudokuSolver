@@ -12,23 +12,23 @@ public class Grid {
     }
 
     public Field getField(int row, int column){
-
+    return null;
     }
 
     public Field[] getRow(int row){
-
+    return null;
     }
 
     public Field[] getColumn(int row){
-
+return null;
     }
 
     public Field[] getNineBox(int row){
-
+return null;
     }
 
     public Boolean checkSolved(){
-
+return null;
     }
 
 }
