@@ -19,16 +19,20 @@ public class Grid {
     return null;
     }
 
-    public Field[] getColumn(int row){
+    public Field[] getColumn(int column){
 return null;
     }
 
-    public Field[] getNineBox(int row){
+    public Field[] getNineBox(int boxNumber){
 return null;
     }
 
     public Boolean checkSolved(){
 return null;
+    }
+
+    public int calucaleBox(int row, int column){
+    return 0;
     }
 
 }
