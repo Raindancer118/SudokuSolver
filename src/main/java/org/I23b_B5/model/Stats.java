@@ -17,4 +17,8 @@ public class Stats {
     public int getFailedPuzzles() {
         return 0;
     }
+
+    public String[] getSudokus() {
+        return new String[0];
+    }
 }
