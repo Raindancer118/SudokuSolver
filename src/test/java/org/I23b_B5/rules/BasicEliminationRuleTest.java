@@ -45,10 +45,11 @@ public class BasicEliminationRuleTest {
         when(emptyField2.getCandidates()).thenReturn(new HashSet<>(Set.of(3, 5, 8)));
 
         // Simulieren des Grid-Verhaltens.
+        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(mock(Field.class));
         when(mockGrid.getField(3, 3)).thenReturn(solvedField);
         when(mockGrid.getField(3, 4)).thenReturn(emptyField1);
         when(mockGrid.getField(4, 3)).thenReturn(emptyField2);
-        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(mock(Field.class));
+
         when(mockGrid.getRow(3)).thenReturn(List.of(solvedField, emptyField1));
         when(mockGrid.getColumn(3)).thenReturn(List.of(solvedField, emptyField2));
         when(mockGrid.getBlock(3, 3)).thenReturn(List.of(solvedField, emptyField1, emptyField2));
@@ -72,15 +73,15 @@ public class BasicEliminationRuleTest {
     @Test
     void apply_WhenNoSolvedFieldsExist_ShouldDoNothing() {
         //ARRANGE: Sorge dafür, dass jedes Feld, das vom Grid zurückgegeben wird, ungelöst ist.
-        when(emptyField1.getCandidates()).thenReturn(Set.of(1, 2));
-        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(emptyField1);
+        Field unSolvedField = mock(Field.class);
+        when(unSolvedField.getCandidates()).thenReturn(Set.of(1, 2));
+        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(unSolvedField);
 
         //ACT
         int changes = rule.apply(mockGrid);
 
         //ASSERT
-        verify(emptyField1, never()).removeCandidate(anyInt());
-        verify(emptyField2, never()).removeCandidate(anyInt());
+        verify(unSolvedField, never()).removeCandidate(anyInt());
         assertEquals(0, changes, "Wenn keine gelösten Felder existieren, darf es keine Änderungen geben.");
     }
 
@@ -93,6 +94,7 @@ public class BasicEliminationRuleTest {
         when(solvedField.getValue()).thenReturn(7);
         when(emptyField1.getCandidates()).thenReturn(Set.of(1, 3, 6)); //Enthält nicht die sieben.
 
+        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(mock(Field.class));
         when(mockGrid.getField(0, 0)).thenReturn(solvedField);
         when(mockGrid.getField(0, 1)).thenReturn(emptyField1);
         when(mockGrid.getRow(0)).thenReturn(List.of(solvedField, emptyField1));
@@ -121,6 +123,7 @@ public class BasicEliminationRuleTest {
         when(emptyField1.getCandidates()).thenReturn(new HashSet<>(Set.of(1, 3, 5)));
 
         // Simulieren des Grids.
+        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(mock(Field.class));
         when(mockGrid.getField(0, 0)).thenReturn(solvedField);
         when(mockGrid.getField(0, 1)).thenReturn(solvedField2);
         when(mockGrid.getField(0, 2)).thenReturn(emptyField1);
@@ -136,5 +139,6 @@ public class BasicEliminationRuleTest {
         //ASSERT
         verify(emptyField1).removeCandidate(3);
         verify(emptyField1).removeCandidate(5);
+        assertEquals(2, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 }
