@@ -1,4 +1,6 @@
 package org.I23b_B5.cli;
+import org.I23b_B5.io.Formatter;
+import org.I23b_B5.model.Stats;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
