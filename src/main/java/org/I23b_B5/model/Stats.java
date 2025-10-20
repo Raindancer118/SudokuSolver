@@ -1,5 +1,8 @@
 package org.I23b_B5.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Stats {
 
     public int getRulesCount() {
@@ -18,7 +21,8 @@ public class Stats {
         return 0;
     }
 
-    public String[] getSudokus() {
-        return new String[0];
+    public List<String> getSudokus() {
+        List<String> sudokus = new ArrayList<String>();
+        return sudokus;
     }
 }
