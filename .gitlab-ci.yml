@@ -20,12 +20,7 @@ build_job:
   stage: build
   script:
     - echo "Build-Phase: Kompiliere den Code…"
-    - |
-      if [ -x ./mvnw ]; then
-        ./mvnw -B -U -DskipTests verify
-      else
-        mvn -B -U -DskipTests verify
-      fi
+    - if [ -x ./mvnw ]; then ./mvnw -B -U -DskipTests verify; else mvn -B -U -DskipTests verify; fi
   artifacts:
     paths:
       - target/
@@ -36,9 +31,4 @@ test_job:
   needs: ["build_job"]
   script:
     - echo "Test-Phase: Führe Unit-Tests aus…"
-    - |
-      if [ -x ./mvnw ]; then
-        ./mvnw -B test
-      else
-        mvn -B test
-      fi
+    - if [ -x ./mvnw ]; then ./mvnw -B test; else mvn -B test; fi
