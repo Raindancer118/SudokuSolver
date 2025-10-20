@@ -43,7 +43,7 @@ public class GridTest {
     public void getMultiOutTest() {
         Field[]  getRowOutput = gridToTest.getRow(0);
         Field[]  getColumnOutput = gridToTest.getColumn(0);
-        Field[]  getNineBoxOutput = gridToTest.getNineBox(0, 0);
+        Field[]  getNineBoxOutput = gridToTest.getNineBox(0);
 
         assertEquals(9, getRowOutput.length);
         assertEquals(9, getColumnOutput.length);
@@ -92,7 +92,7 @@ public class GridTest {
     // Tests if getNineBoxReturns the Rights fields
     @Test
     public void getNineBoxTest() {
-        Field[] NineBox = gridToTest.getNineBox(0, 0);
+        Field[] NineBox = gridToTest.getNineBox(0);
 
         assertEquals(0, NineBox[0].getValue());
         assertEquals(3, NineBox[1].getValue());

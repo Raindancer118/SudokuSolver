@@ -31,4 +31,7 @@ return null;
 return null;
     }
 
+    public int calculateBox(int row, int col) {
+        return 0;
+    }
 }

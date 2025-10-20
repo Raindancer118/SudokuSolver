@@ -52,7 +52,7 @@ public class TwinPairRuleTest {
         when(mockGrid.getRow(0)).thenReturn(new Field[]{pairField1, pairField2, otherField1, otherField2, irrelevantField});
         // Für Spalten und Blöcke wird nichts gefunden.
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.getNineBox(anyInt(), anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
         // Simulieren des erfolgreichen entfernens.
         when(otherField1.removeCandidate(3)).thenReturn(true);
@@ -91,7 +91,7 @@ public class TwinPairRuleTest {
         // Grid Simulieren
         when(mockGrid.getRow(anyInt())).thenReturn(new Field[]{irrelevantField, otherField1, otherField2});
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.getNineBox(anyInt(), anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
         //ACT
         int changes = rule.apply(mockGrid);

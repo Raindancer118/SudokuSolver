@@ -51,7 +51,8 @@ public class BasicEliminationRuleTest {
 
         when(mockGrid.getRow(3)).thenReturn(new Field[]{solvedField, emptyField1});
         when(mockGrid.getColumn(3)).thenReturn(new Field[]{solvedField, emptyField2});
-        when(mockGrid.getNineBox(3, 3)).thenReturn(new Field[]{solvedField, emptyField1, emptyField2});
+        when(mockGrid.calculateBox(3, 3)).thenReturn(4);
+        when(mockGrid.getNineBox(4)).thenReturn(new Field[]{solvedField, emptyField1, emptyField2});
 
         // Simulieren, dass das Entfernen der Kandidaten erfolgreich ist.
         when(emptyField1.removeCandidate(3)).thenReturn(true, false);
@@ -97,6 +98,9 @@ public class BasicEliminationRuleTest {
         when(mockGrid.getField(0, 0)).thenReturn(solvedField);
         when(mockGrid.getField(0, 1)).thenReturn(emptyField1);
         when(mockGrid.getRow(0)).thenReturn(new Field[]{solvedField, emptyField1});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
         // Simulieren, dass removeCandidate "false" zurückgibt.
         when(emptyField1.removeCandidate(7)).thenReturn(false);
@@ -127,6 +131,9 @@ public class BasicEliminationRuleTest {
         when(mockGrid.getField(0, 1)).thenReturn(solvedField2);
         when(mockGrid.getField(0, 2)).thenReturn(emptyField1);
         when(mockGrid.getRow(0)).thenReturn(new Field[]{solvedField, solvedField2, emptyField1});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
         // Erfolgreiches entfernen Simulieren.
         when(emptyField1.removeCandidate(3)).thenReturn(true);
         when(emptyField1.removeCandidate(5)).thenReturn(true);
