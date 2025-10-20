@@ -15,6 +15,7 @@ public class GridTest {
     // First 4 are the SudokuNr.
     @BeforeEach
     public void setup() {
+
         //               SudokuNr.  Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
         String Sudoku =       "0001 030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
         Sudoku = Sudoku.replace(" ", "");
@@ -24,7 +25,6 @@ public class GridTest {
     //Test Method that converts to Grid to String
     @Test
     public void toStringTest() {
-
         String expectedGrid = "0001030050000000195000008000060800060000400800001000020000060000280000419005000000070";
         assertEquals(expectedGrid, gridToTest.toString());
     }
@@ -35,6 +35,8 @@ public class GridTest {
     public void getFieldTest() {
         assertEquals(Field.class, gridToTest.getField(0, 0).getClass());
         assertEquals(0, gridToTest.getField(0, 0).getValue());
+        assertEquals(Field.class, gridToTest.getField(0, 1).getClass());
+        assertEquals(3, gridToTest.getField(0, 1).getValue());
     }
 
 
