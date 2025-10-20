@@ -48,7 +48,17 @@ return null;
     }
 
     public Boolean checkSolved(){
-return null;
+        for(int i = 0; i < 9; i++){
+            for(int j = 0; j < 9; j++){
+                Field currentField = sudokuFelder[i][j];
+                if(currentField.getValue() == 0){
+                    solved = false;
+                    return false;
+                }
+            }
+        }
+        solved = true;
+        return true;
     }
 
     public int calculateBox(int row, int column){
