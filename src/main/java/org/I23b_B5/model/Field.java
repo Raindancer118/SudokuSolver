@@ -3,6 +3,8 @@ package org.I23b_B5.model;
 import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
 public class Field {
      private int row;
@@ -25,19 +27,20 @@ public class Field {
       }
 
       public int getRow() {
-return 10;
+        return row;
       }
 
     public int getColumn() {
-        return 10;
+        return column;
 
     }
     public int getValue() {
-        return 10;
+        return value;
 
     }
-    public ArrayList<Integer> showCandidates() {
-        return candidates;
+    public List<Integer> showCandidates() {
+        List<Integer> ReadOnlyCandidates = Collections.unmodifiableList(candidates);
+        return ReadOnlyCandidates;
 
     }
 
