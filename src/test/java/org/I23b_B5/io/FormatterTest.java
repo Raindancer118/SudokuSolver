@@ -79,14 +79,19 @@ public class FormatterTest {
         );
         String expectedString = String.join("\n", expectedLines);
         Logger.debug("Expecting: \n" + expectedString + "\n ------------------------------");
+        List<String> actualLines = List.of(
+                "0001123456789123456789123456789123456789123456789123456789123456789123456789123456789 gelöst",
+                "0002123456789123456789123456789123456789123456789123456789123456789123456789123456789 nicht gelöst",
+                "000312345678912345678912345678912345678912345678912345678912345678912345678912345678X fehlerhaft"
+        );
 
         // Mocking Grid and Stats methods
         Logger.debug("FormatterTest: Mocking needed Methods.");
-        when(mGrid.toString()).thenReturn(testOutText);
-        when(mStats.getRulesCount()).thenReturn(150);
-        when(mStats.getSolvedPuzzles()).thenReturn(3);
+        when(mStats.getSudokus()).thenReturn(actualLines);
+        when(mStats.getRulesCount()).thenReturn(500);
+        when(mStats.getSolvedPuzzles()).thenReturn(1);
         when(mStats.getNotSolvedPuzzles()).thenReturn(1);
-        when(mStats.getFailedPuzzles()).thenReturn(0);
+        when(mStats.getFailedPuzzles()).thenReturn(1);
 
         // Initializing ArgumentCaptors to capture IO writeFile parameters
         Logger.debug("FormatterTest: Initializing ArgumentCaptors.");

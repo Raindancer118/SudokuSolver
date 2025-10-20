@@ -23,6 +23,19 @@ public class Formatter {
 
     public void writeOutput (String filename, Grid grid, Stats stats) {
         Logger.debug("------ Formatter: writeOutput("+filename+", Grid grid, Stats stats) ------");
+        String sudokus = "";
+        for (String sudokuString : stats.getSudokus()) {
+            Logger.debug("Formatter: Sudoku from stats: " + sudokuString);
+            sudokus = sudokus + sudokuString + "\n";
+        }
+        String solved = stats.getSolvedPuzzles() + " gelöst";
+        String notSolved = stats.getNotSolvedPuzzles() + " nicht gelöst";
+        String wrong = stats.getFailedPuzzles() + " fehlerhaft";
+        int total = stats.getFailedPuzzles() + stats.getNotSolvedPuzzles() + stats.getSolvedPuzzles();
+        String rules = stats.getRulesCount() + " Regelanwendungen";
+        String output = sudokus + total + " Sudokus\n" + solved + "\n" + notSolved + "\n" + wrong + "\n" + rules;
+        Logger.debug("Formatter: Writing the following to file:\n" + output);
+        io.writeFile(output, Path.of(filename));
     }
 
     public void getInput (Path path) {
