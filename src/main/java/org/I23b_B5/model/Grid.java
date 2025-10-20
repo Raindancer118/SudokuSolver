@@ -27,11 +27,20 @@ public class Grid {
     }
 
     public Field[] getRow(int row){
-    return null;
+        Field[] outputRow = new Field[9];
+        for (int i = 0; i < 9; i++) {
+            outputRow[i] = sudokuFelder[row][i];
+        }
+        return outputRow;
     }
 
     public Field[] getColumn(int column){
-return null;
+
+        Field[] outputColumn = new Field[9];
+        for (int i = 0; i < 9; i++) {
+            outputColumn[i] = sudokuFelder[i][column];
+        }
+        return outputColumn;
     }
 
     public Field[] getNineBox(int boxNumber){
