@@ -11,10 +11,15 @@ classDiagram
     }
 
     class Formatter {
+      -String number
+      -String sudoku
+      -IO io
       -Grid grid
-      -String input
+      -Stats stats
       +writeOutput(Stats)
-      -getInput(String)  String
+      +getInput(Path)
+      +getNumber()  String
+      +getSudoku()  String
     }
 
     class IO {
@@ -127,5 +132,4 @@ classDiagram
     style IRule fill:#1e8449, stroke:#000
     style GridStatus fill:#6c3483, stroke:#000
     style BasicEliminationRule fill:#2c3e50, stroke:#000
-    style TwinPairRule fill:#2c3e50, stroke:#000
-```
+    style TwinPairRule fill:#2c3e50, stroke:#000```
