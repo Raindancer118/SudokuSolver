@@ -34,7 +34,7 @@ public class TwinPairRuleTest {
     // Test für den positiven Fall: Zwei Felder bilden ein "Twin Pair",
     // und die Regel entfernt die Kandidaten des Paares korrekt aus anderen Feldern der Gruppe.
     @Test
-    void apply_WhenNakedPairExists_ShouldRemoveCandidatesFromOtherFields() {
+    void apply_WhenTwinPairExists_ShouldRemoveCandidatesFromOtherFields() {
         //ARRANGE
         // Definieren der Felder die das paar Bilden.
         when(pairField1.getCandidates()).thenReturn(Set.of(3, 5));
