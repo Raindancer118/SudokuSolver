@@ -30,8 +30,9 @@ return 10;
 
     }
 
-    public void removeCandidate(int candidate) {
+    public boolean removeCandidate(int candidate) {
 
+        return false;
     }
 
 }

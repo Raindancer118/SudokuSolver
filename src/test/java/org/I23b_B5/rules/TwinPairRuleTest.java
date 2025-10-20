@@ -8,7 +8,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -37,22 +37,22 @@ public class TwinPairRuleTest {
     void apply_WhenTwinPairExists_ShouldRemoveCandidatesFromOtherFields() {
         //ARRANGE
         // Definieren der Felder die das paar Bilden.
-        when(pairField1.getCandidates()).thenReturn(Set.of(3, 5));
-        when(pairField2.getCandidates()).thenReturn(Set.of(3, 5));
+        when(pairField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 5)));
+        when(pairField2.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 5)));
 
         // Definieren der sonstigen Felder der Gruppe.
         // Enthält einen der Kandidaten.
-        when(otherField1.getCandidates()).thenReturn(new HashSet<>(Set.of(1, 3, 6)));
+        when(otherField1.showCandidates()).thenReturn(new ArrayList<> (Set.of(1, 3, 6)));
         //Enthält beide Kandidaten.
-        when(otherField2.getCandidates()).thenReturn(new HashSet<>(Set.of(3, 5, 8)));
+        when(otherField2.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 5, 8)));
         // Enthält keinen der Kandidaten.
-        when(irrelevantField.getCandidates()).thenReturn(Set.of(1, 2, 9));
+        when(irrelevantField.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 9)));
 
         // Grid Verhalten Simulieren.
-        when(mockGrid.getRow(0)).thenReturn(List.of(pairField1, pairField2, otherField1, otherField2, irrelevantField));
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{pairField1, pairField2, otherField1, otherField2, irrelevantField});
         // Für Spalten und Blöcke wird nichts gefunden.
-        when(mockGrid.getColumn(anyInt())).thenReturn(List.of());
-        when(mockGrid.getBlock(anyInt(), anyInt())).thenReturn(List.of());
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.getNineBox(anyInt(), anyInt())).thenReturn(new Field[]{});
 
         // Simulieren des erfolgreichen entfernens.
         when(otherField1.removeCandidate(3)).thenReturn(true);
@@ -84,14 +84,14 @@ public class TwinPairRuleTest {
     void apply_WhenNoFieldsWithTwoCandidates_ShouldDoNothing() {
         //ARRANGE
         // Definieren der Felder mit einem oder 3+ Kandidaten
-        when(irrelevantField.getCandidates()).thenReturn(Set.of(1));
-        when(otherField1.getCandidates()).thenReturn(Set.of(2, 3, 4));
-        when(otherField2.getCandidates()).thenReturn(Set.of(5, 6, 7, 8));
+        when(irrelevantField.showCandidates()).thenReturn(new ArrayList<>(Set.of(1)));
+        when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(2, 3, 4)));
+        when(otherField2.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 6, 7, 8)));
 
         // Grid Simulieren
-        when(mockGrid.getRow(anyInt())).thenReturn(List.of(irrelevantField, otherField1, otherField2));
-        when(mockGrid.getColumn(anyInt())).thenReturn(List.of());
-        when(mockGrid.getBlock(anyInt(), anyInt())).thenReturn(List.of());
+        when(mockGrid.getRow(anyInt())).thenReturn(new Field[]{irrelevantField, otherField1, otherField2});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.getNineBox(anyInt(), anyInt())).thenReturn(new Field[]{});
 
         //ACT
         int changes = rule.apply(mockGrid);
@@ -108,12 +108,12 @@ public class TwinPairRuleTest {
     void apply_WhenTwoCandidateFieldsExistButNoPair_ShouldDoNothing() {
         //ARRANGE
         // Definieren der Felder mit zwei Kandidaten die unterschiedlich sind.
-        when(pairField1.getCandidates()).thenReturn(Set.of(1, 2));
-        when(pairField2.getCandidates()).thenReturn(Set.of(3, 4));
-        when(otherField1.getCandidates()).thenReturn(Set.of(1, 2, 3, 4, 5));
+        when(pairField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
+        when(pairField2.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 4)));
+        when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 3, 4, 5)));
 
         // Grid Simulieren
-        when(mockGrid.getRow(0)).thenReturn(List.of(pairField1, pairField2, otherField1));
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{pairField1, pairField2, otherField1});
 
         //ACT
         int changes = rule.apply(mockGrid);
@@ -131,13 +131,13 @@ public class TwinPairRuleTest {
     void apply_WhenPairExistsButCandidatesAlreadyRemoved_ShouldReportZeroChanges() {
         // ARRANGE
         // Definieren des paares.
-        when(pairField1.getCandidates()).thenReturn(Set.of(3, 5));
-        when(pairField2.getCandidates()).thenReturn(Set.of(3, 5));
+        when(pairField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 5)));
+        when(pairField2.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 5)));
         // anderes Feld hat die Kandidaten nicht.
-        when(otherField1.getCandidates()).thenReturn(Set.of(1, 4, 8));
+        when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 4, 8)));
 
         // Grid Verhalten Simulieren.
-        when(mockGrid.getRow(0)).thenReturn(List.of(pairField1, pairField2, otherField1));
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{pairField1, pairField2, otherField1});
 
         // Simulieren removeCandidate "false".
         when(otherField1.removeCandidate(3)).thenReturn(false);

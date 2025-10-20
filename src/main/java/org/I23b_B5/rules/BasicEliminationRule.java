@@ -15,7 +15,7 @@ public class BasicEliminationRule implements IRule {
                 Field currentField = grid.getField(row, col);
 
                 // Prüfen, ob Feld gelöst.
-                if (currentField != null && currentField.getCandidates().size() == 1 && currentField.getValue() != 0) {
+                if (currentField != null && currentField.showCandidates().size() == 1 && currentField.getValue() != 0) {
                     //Wert des feldes holen.
                     int valueToRemove = currentField.getValue();
 
@@ -38,7 +38,8 @@ public class BasicEliminationRule implements IRule {
                         }
                     }
                     // Im selben Block.
-                    for (Field fieldInBlock : grid.getBlock(row, col)) {
+                    int blockIndex = grid.calculateBox(row, col);
+                    for (Field fieldInBlock : grid.getNineBox(blockIndex)) {
                         if (fieldInBlock != currentField) {
                             if (fieldInBlock.removeCandidate(valueToRemove)) {
                                 changesMade++;

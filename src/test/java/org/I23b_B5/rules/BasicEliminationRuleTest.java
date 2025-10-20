@@ -9,9 +9,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.HashSet;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
@@ -37,12 +36,12 @@ public class BasicEliminationRuleTest {
     void apply_WhenSolvedFieldExists_ShouldRemoveCandidateFromPeers() {
         //ARRANGE
         // Definieren des gelösten Feldes und der Kandidatenliste
-        when(solvedField.getCandidates()).thenReturn(Set.of(3));
+        when(solvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(3)));
         when(solvedField.getValue()).thenReturn(3);
 
         // Definieren der leeren Felder wo der Kandidat entfernt werden soll.
-        when(emptyField1.getCandidates()).thenReturn(new HashSet<>(Set.of(1, 3, 7)));
-        when(emptyField2.getCandidates()).thenReturn(new HashSet<>(Set.of(3, 5, 8)));
+        when(emptyField1.showCandidates()).thenReturn(new ArrayList<>(List.of(1, 3, 7)));
+        when(emptyField2.showCandidates()).thenReturn(new ArrayList<>(List.of(3, 5, 8)));
 
         // Simulieren des Grid-Verhaltens.
         when(mockGrid.getField(anyInt(), anyInt())).thenReturn(mock(Field.class));
@@ -50,9 +49,9 @@ public class BasicEliminationRuleTest {
         when(mockGrid.getField(3, 4)).thenReturn(emptyField1);
         when(mockGrid.getField(4, 3)).thenReturn(emptyField2);
 
-        when(mockGrid.getRow(3)).thenReturn(List.of(solvedField, emptyField1));
-        when(mockGrid.getColumn(3)).thenReturn(List.of(solvedField, emptyField2));
-        when(mockGrid.getBlock(3, 3)).thenReturn(List.of(solvedField, emptyField1, emptyField2));
+        when(mockGrid.getRow(3)).thenReturn(new Field[]{solvedField, emptyField1});
+        when(mockGrid.getColumn(3)).thenReturn(new Field[]{solvedField, emptyField2});
+        when(mockGrid.getNineBox(3, 3)).thenReturn(new Field[]{solvedField, emptyField1, emptyField2});
 
         // Simulieren, dass das Entfernen der Kandidaten erfolgreich ist.
         when(emptyField1.removeCandidate(3)).thenReturn(true, false);
@@ -74,7 +73,7 @@ public class BasicEliminationRuleTest {
     void apply_WhenNoSolvedFieldsExist_ShouldDoNothing() {
         //ARRANGE: Sorge dafür, dass jedes Feld, das vom Grid zurückgegeben wird, ungelöst ist.
         Field unSolvedField = mock(Field.class);
-        when(unSolvedField.getCandidates()).thenReturn(Set.of(1, 2));
+        when(unSolvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(1, 2)));
         when(mockGrid.getField(anyInt(), anyInt())).thenReturn(unSolvedField);
 
         //ACT
@@ -90,14 +89,14 @@ public class BasicEliminationRuleTest {
     @Test
     void apply_WhenCandidateAlreadyRemoved_ShouldReportZeroChanges() {
         //ARRANGE
-        when(solvedField.getCandidates()).thenReturn(Set.of(7));
+        when(solvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(7)));
         when(solvedField.getValue()).thenReturn(7);
-        when(emptyField1.getCandidates()).thenReturn(Set.of(1, 3, 6)); //Enthält nicht die sieben.
+        when(emptyField1.showCandidates()).thenReturn(new ArrayList<>(List.of(1, 3, 6))); //Enthält nicht die sieben.
 
         when(mockGrid.getField(anyInt(), anyInt())).thenReturn(mock(Field.class));
         when(mockGrid.getField(0, 0)).thenReturn(solvedField);
         when(mockGrid.getField(0, 1)).thenReturn(emptyField1);
-        when(mockGrid.getRow(0)).thenReturn(List.of(solvedField, emptyField1));
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{solvedField, emptyField1});
 
         // Simulieren, dass removeCandidate "false" zurückgibt.
         when(emptyField1.removeCandidate(7)).thenReturn(false);
@@ -114,21 +113,20 @@ public class BasicEliminationRuleTest {
     @Test
     void apply_WhenMultipleSolvedFieldsInGroup_ShouldProcessAll() {
         //ARRANGE
-        when(solvedField.getCandidates()).thenReturn(Set.of(3));
+        when(solvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(3)));
         when(solvedField.getValue()).thenReturn(3);
 
-        when(solvedField2.getCandidates()).thenReturn(Set.of(5));
+        when(solvedField2.showCandidates()).thenReturn(new ArrayList<>(List.of(5)));
         when(solvedField2.getValue()).thenReturn(5);
 
-        when(emptyField1.getCandidates()).thenReturn(new HashSet<>(Set.of(1, 3, 5)));
+        when(emptyField1.showCandidates()).thenReturn(new ArrayList<>(List.of(1, 3, 5)));
 
         // Simulieren des Grids.
         when(mockGrid.getField(anyInt(), anyInt())).thenReturn(mock(Field.class));
         when(mockGrid.getField(0, 0)).thenReturn(solvedField);
         when(mockGrid.getField(0, 1)).thenReturn(solvedField2);
         when(mockGrid.getField(0, 2)).thenReturn(emptyField1);
-        when(mockGrid.getRow(0)).thenReturn(List.of(solvedField, solvedField2, emptyField1));
-
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{solvedField, solvedField2, emptyField1});
         // Erfolgreiches entfernen Simulieren.
         when(emptyField1.removeCandidate(3)).thenReturn(true);
         when(emptyField1.removeCandidate(5)).thenReturn(true);

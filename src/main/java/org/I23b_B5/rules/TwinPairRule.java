@@ -14,21 +14,21 @@ public class TwinPairRule implements IRule {
         // Iteriere durch alle Gruppen (Reihen, Spalten, Blöcke), um die Stubs zu verwenden
         for (int i = 0; i < 9; i++) {
             // Reihen prüfen
-            List<Field> row = grid.getRow(i);
+            Field[] row = grid.getRow(i);
             if (row != null) {
                 for (Field field : row) {
                     if (field != null) {
-                        field.getCandidates();
+                        field.showCandidates();
                     }
                 }
             }
 
             // Spalten prüfen
-            List<Field> column = grid.getColumn(i);
+            Field[] column = grid.getColumn(i);
             if (column != null) {
                 for (Field field : column) {
                     if (field != null) {
-                        field.getCandidates();
+                        field.showCandidates();
                     }
                 }
             }
@@ -37,11 +37,11 @@ public class TwinPairRule implements IRule {
         // Blöcke prüfen
         for (int row = 0; row < 9; row += 3) {
             for (int col = 0; col < 9; col += 3) {
-                List<Field> block = grid.getBlock(row, col);
+                Field[] block = grid.getNineBox(row, col);
                 if (block != null) {
                     for (Field field : block) {
                         if (field != null) {
-                            field.getCandidates();
+                            field.showCandidates();
                         }
                     }
                 }
