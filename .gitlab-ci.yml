@@ -1,8 +1,9 @@
+variables:
+  MAVEN_USER_HOME: "$CI_PROJECT_DIR/.m2"
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
 default:
   image: maven:3.8-openjdk-17
-  variables:
-    MAVEN_USER_HOME: "$CI_PROJECT_DIR/.m2"
-    MAVEN_OPTS: "-Dmaven.repo.local=$MAVEN_USER_HOME/repository"
   cache:
     key: "maven-$CI_COMMIT_REF_SLUG"
     paths:
