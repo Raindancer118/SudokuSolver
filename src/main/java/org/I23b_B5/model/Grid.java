@@ -2,17 +2,28 @@ package org.I23b_B5.model;
 
 
 public class Grid {
-    private int Fields[][];
+    private Field[][] sudokuFelder;
     private boolean solved;
     private String sudokuNr;
     private GridStatus status;
 
     public Grid(String sudoku) {
+        this.sudokuFelder = new Field[9][9];
+        this.sudokuNr = sudoku.substring(0, 4);
+        String sudokuString =  sudoku.substring(4);
+
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                String currentNumber = sudokuString.substring((i+j),(i+j+1));
+                int currentValue = Integer.parseInt(currentNumber);
+                sudokuFelder[i][j] = new Field(i, j, currentValue);
+            }
+        }
 
     }
 
     public Field getField(int row, int column){
-    return null;
+    return  sudokuFelder[row][column];
     }
 
     public Field[] getRow(int row){
