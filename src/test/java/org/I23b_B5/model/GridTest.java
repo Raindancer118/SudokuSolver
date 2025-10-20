@@ -116,13 +116,13 @@ public class GridTest {
         @Test
         public void calculateBox(){
 
-        int returnBox = gridToTest.calucaleBox(0,0);
+        int returnBox = gridToTest.calculateBox(0,0);
         assertEquals(0,returnBox);
-        returnBox = gridToTest.calucaleBox(8,8);
+        returnBox = gridToTest.calculateBox(8,8);
         assertEquals(8,returnBox);
-        returnBox = gridToTest.calucaleBox(3,3);
+        returnBox = gridToTest.calculateBox(3,3);
         assertEquals(4,returnBox);
-        returnBox = gridToTest.calucaleBox(3,6);
+        returnBox = gridToTest.calculateBox(3,6);
         assertEquals(5,returnBox);
         }
 
