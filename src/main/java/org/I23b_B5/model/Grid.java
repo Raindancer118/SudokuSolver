@@ -9,11 +9,12 @@ public class Grid {
     private String sudokuNr;
     private String status;
 
-    public Grid(String sudoku) {
-
+    public Grid(String sudokuNr,String sudoku) {
+        this.sudokuNr = sudokuNr;
+        String sudokuString = sudoku;
         this.sudokuFelder = new Field[9][9];
-        this.sudokuNr = sudoku.substring(0, 4);
-        String sudokuString =  sudoku.substring(4);
+        //this.sudokuNr = sudoku.substring(0, 4);
+        //String sudokuString =  sudoku.substring(4);
         if (sudokuString.length() != 81) {
             throw new IllegalArgumentException("Sudoku muss 81 Zahlen haben");
         }

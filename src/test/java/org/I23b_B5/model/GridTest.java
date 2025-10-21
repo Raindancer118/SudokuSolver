@@ -13,20 +13,26 @@ public class GridTest {
     // First 4 are the SudokuNr.
     @BeforeEach
     public void setup() {
-        //               SudokuNr.  Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
-        String Sudoku =       "0001 030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
+           //               SudokuNr.  Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
+       // String Sudoku =       "0001 030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
+
+
+        //                 Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
+         String Sudoku ="030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
+        String sudokuNr = "0001";
         Sudoku = Sudoku.replace(" ", "");
-        gridToTest = new Grid(Sudoku);
+        gridToTest = new Grid(sudokuNr,Sudoku);
     }
 
     @Test
     public void shortStringTest(){
-        //               SudokuNr.  Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7
-        String Sudoku =       "0001 030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005";
+        //                     Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7
+        String Sudoku =       "030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005";
         Sudoku = Sudoku.replace(" ", "");
         final String finalSudoku = Sudoku;
+        String sudokuNr = "0001";
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            new Grid(finalSudoku);
+            new Grid(sudokuNr, finalSudoku);
         });
 
         String expectedMessage = "Sudoku muss 81 Zahlen haben";
