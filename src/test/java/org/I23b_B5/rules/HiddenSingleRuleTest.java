@@ -105,13 +105,11 @@ public class HiddenSingleRuleTest {
         when(field1.getValue()).thenReturn(3);
         when(field2.getValue()).thenReturn(0);
         when(field3.getValue()).thenReturn(0);
-        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(3)));
         when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
         when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
 
-
-        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2});
         when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3});
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
         when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
         when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
@@ -123,6 +121,7 @@ public class HiddenSingleRuleTest {
         //ASSERT
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
+        verify(field3, never()).removeCandidate(anyInt());
 
         assertEquals(0, changes, "Keine Änderung erwartet sofern das Zielfeld bereits gelöst ist.");
     }
