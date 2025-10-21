@@ -91,4 +91,28 @@ public class SingleHiddenRuleTest {
 
         assertEquals(0, changes, "Wenn kein HiddenSingle existieren, darf es keine Änderungen geben.");
     }
+
+    // Test für Grenzfall: HiddenSingle ist gefunden, aber Wert ist im anderen Feld nicht mehr verfügbar.
+    @Test
+    void apply_WhenHiddenSingleFoundButFieldAlreadySolved_ShouldDoNothing(){
+        //ARRANGE
+        when(field1.getValue()).thenReturn(3);
+        when(field2.getValue()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(3)));
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
+
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+
+        assertEquals(0, changes, "Keine Änderung erwartet sofern das Zielfeld bereits gelöst ist.");
+    }
 }
