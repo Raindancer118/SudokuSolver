@@ -88,7 +88,12 @@ public class Grid {
     }
 
     public int calculateBox(int row, int column){
-    return 0;
+        int boxRow = row / 3;
+        int boxColumn = column / 3;
+        int boxNumber = boxRow *3 + boxColumn;
+        return boxNumber;
+
+
     }
 
     @Override
