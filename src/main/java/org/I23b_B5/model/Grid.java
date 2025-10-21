@@ -1,6 +1,8 @@
 package org.I23b_B5.model;
 
 
+import org.I23b_B5.cli.Logger;
+
 public class Grid {
     private Field[][] sudokuFelder;
     private boolean solved;
@@ -18,9 +20,11 @@ public class Grid {
 
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
-                String currentNumber = sudokuString.substring((i+j),(i+j+1));
+                int stringIndex = (i*9) + j ;
+                String currentNumber = sudokuString.substring(stringIndex,stringIndex+1);
                 int currentValue = Integer.parseInt(currentNumber);
                 sudokuFelder[i][j] = new Field(i, j, currentValue);
+                Logger.debug(stringIndex + " " + currentValue);
             }
         }
 
