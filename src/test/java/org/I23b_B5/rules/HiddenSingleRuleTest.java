@@ -50,8 +50,6 @@ public class HiddenSingleRuleTest {
         // Erfolgreiches entfernen simulieren.
         when(field1.removeCandidate(1)).thenReturn(true);
         when(field1.removeCandidate(2)).thenReturn(true);
-        when(field2.removeCandidate(anyInt())).thenReturn(false);
-        when(field3.removeCandidate(anyInt())).thenReturn(false);
 
         //ACT
         int changes = rule.apply(mockGrid);
