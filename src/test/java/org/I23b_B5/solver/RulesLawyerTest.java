@@ -20,7 +20,13 @@ public class RulesLawyerTest {
     private final Grid mGrid = RulesLawyerTestUtil.mockGrid();
 
     @Mock
-    private Stats mStats;
+    private Stats mStats = new Stats() {
+        @Override
+        public void saveSudoku(String sudokuString) {
+            // if you read this, you can read.
+            // Anyway, we do nothing here.
+        }
+    };
 
     @Mock
     private IRule mRule = new IRule() {
