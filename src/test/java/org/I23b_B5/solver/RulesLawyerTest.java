@@ -3,6 +3,7 @@ package org.I23b_B5.solver;
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Grid;
 import org.I23b_B5.model.Stats;
+import org.I23b_B5.rules.BasicEliminationRule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -27,7 +28,7 @@ public class RulesLawyerTest {
     private Stats mStats = new Stats();
 
     @Mock
-    private IRule mRule = new IRule() {;
+    private IRule mRule = new IRule() {
         @Override
         public int apply(Grid grid) {
             return 0;
@@ -39,7 +40,7 @@ public class RulesLawyerTest {
     }};
 
     @InjectMocks
-    private RulesLawyer mRulesLawyer = new RulesLawyer(rules, mGrid);
+    private RulesLawyer mRulesLawyer = new RulesLawyer(rules, mGrid, mStats);
 
     @BeforeEach
     public void setUp() {
@@ -50,10 +51,9 @@ public class RulesLawyerTest {
     public void testSolving() {
         // Argument Captor for String:
         ArgumentCaptor<String> captor = ArgumentCaptor.forClass(String.class);
+        when(mGrid.toString()).thenReturn(solvedString);
+        when(mRule.apply(mGrid)).thenReturn(0);
         mRulesLawyer.solve();
-        when(mRule.apply(mGrid)).thenReturn(5);
-        when(mRule.apply(mGrid)).thenReturn(0);
-        when(mRule.apply(mGrid)).thenReturn(0);
         // Capturing argument for Stats.saveSudoku method
         verify(mStats).saveSudoku(captor.capture());
         Logger.debug("RulesLawyerTest: testSolving: Captured sudoku string: " + captor.getValue());
