@@ -30,7 +30,7 @@ public class SingleHiddenRuleTest {
     // Test für den positiven Fall: Ein Feld hat mehrere Kandidaten, ein Kandidat kann
     // aber nirgendwo anders in der Zeile, der Spalte oder dem Block sein.
     @Test
-    void apply_WhenHiddenSingleExist_ShouldSetValue(){
+    void apply_WhenHiddenSingleExist_ShouldRemoveOthers(){
         //ARRANGE
         // Verhalten der Fields definieren.
         when(field1.getValue()).thenReturn(0);
@@ -62,5 +62,33 @@ public class SingleHiddenRuleTest {
         verify(field2, never()).removeCandidate(anyInt());
 
         assertEquals(2, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
+    }
+
+    // Test für negativen Fall: Es gibt kein HiddenSingle
+    // alle Kandidaten kommen nicht oder mehrfach vor.
+    @Test
+    void apply_WhenNoHiddenSingleExist_ShouldDoNothing(){
+        //ARRANGE
+        when(field1.getValue()).thenReturn(0);
+        when(field2.getValue()).thenReturn(0);
+        when(field3.getValue()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 4)));
+
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(field3, never()).removeCandidate(anyInt());
+
+        assertEquals(0, changes, "Wenn kein HiddenSingle existieren, darf es keine Änderungen geben.");
     }
 }
