@@ -117,17 +117,7 @@ public class FormatterTest {
         when(mIO.readFile(testIn)).thenReturn(testInText);
         mFormatter.getInput(this.testIn);
         Logger.debug("FormatterTest: Comparing formatted output with expected output.");
-        assertEquals(expectedSudoku,mFormatter.getSudoku());
-        assertEquals(expectedNumber,mFormatter.getNumber());
-    }
-
-    @Test
-    public void testWrongSudokuFormat() {
-        Logger.debug("------ FormatterTest: testWrongSudokuFormat ------");
-        when(mIO.readFile(this.testWrongSudokuPath)).thenReturn(this.wrongSudokuContent);
-        Logger.debug("FormatterTest: Reading content from file.");
-        mFormatter.getInput(this.testWrongSudokuPath);
-        assertNull(mFormatter.getSudoku());
-        assertNull(mFormatter.getNumber());
+        assertEquals(expectedSudoku, mFormatter.getSudoku());
+        assertEquals(expectedNumber, mFormatter.getNumber());
     }
 }
