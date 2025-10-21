@@ -7,7 +7,7 @@ public class Grid {
     private Field[][] sudokuFelder;
     private boolean solved;
     private String sudokuNr;
-    private GridStatus status;
+    private String status;
 
     public Grid(String sudoku) {
 
@@ -79,13 +79,32 @@ public class Grid {
                 Field currentField = sudokuFelder[i][j];
                 if(currentField.getValue() == 0){
                     solved = false;
+                    status = "nicht gelöst";
                     return false;
                 }
             }
         }
+        status = "gelöst";
         solved = true;
         return true;
     }
+
+    public void setStatus(int statusCode){
+
+        switch(statusCode){
+            case 0:
+                status = "nicht gelöst";
+            case 1:
+                status = "gelöst";
+            case 2:
+                status = "fehlerhaft";
+
+        }
+
+
+    }
+
+
 
     public int calculateBox(int row, int column){
         int boxRow = row / 3;
