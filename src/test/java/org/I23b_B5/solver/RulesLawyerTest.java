@@ -3,10 +3,12 @@ package org.I23b_B5.solver;
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Grid;
 import org.I23b_B5.model.Stats;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
 
 import java.util.ArrayList;
 
@@ -39,11 +41,10 @@ public class RulesLawyerTest {
     @InjectMocks
     private RulesLawyer mRulesLawyer = new RulesLawyer(rules, mGrid);
 
-    private void initializeGrid() {
-        // Setting up a whole Grid with fields so that testSolving can use it.
-        mGrid = new Grid("0002","120406089406089103089103056204060801060801030801030507305070902070902040902040608");
+    @BeforeEach
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
     }
-
 
     @Test
     public void testSolving() {
