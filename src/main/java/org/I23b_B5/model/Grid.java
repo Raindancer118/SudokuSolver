@@ -8,9 +8,13 @@ public class Grid {
     private GridStatus status;
 
     public Grid(String sudoku) {
+
         this.sudokuFelder = new Field[9][9];
         this.sudokuNr = sudoku.substring(0, 4);
         String sudokuString =  sudoku.substring(4);
+        if (sudokuString.length() != 81) {
+            throw new IllegalArgumentException("Sudoku muss 81 Zahlen haben");
+        }
 
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
@@ -44,7 +48,17 @@ public class Grid {
     }
 
     public Field[] getNineBox(int boxNumber){
-return null;
+    int calucalteCache = boxNumber * 3;
+    int modResult = calucalteCache % 9;
+    int divResult = calucalteCache / 9;
+    int startIndex  = (divResult * 27) + modResult;
+
+    Field firstField =
+
+
+
+
+
     }
 
     public Boolean checkSolved(){
