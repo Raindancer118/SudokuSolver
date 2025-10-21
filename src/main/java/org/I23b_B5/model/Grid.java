@@ -99,10 +99,13 @@ public class Grid {
         switch (statusCode) {
             case 0:
                 status = "nicht gelöst";
+                break;
             case 1:
                 status = "gelöst";
+                break;
             case 2:
                 status = "fehlerhaft";
+                break;
 
         }
 
