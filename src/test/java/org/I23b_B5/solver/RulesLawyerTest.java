@@ -47,7 +47,6 @@ public class RulesLawyerTest {
         // Argument Captor for String:
         ArgumentCaptor<String> captor = ArgumentCaptor.forClass(String.class);
         String solvedString = "0002123456789456789123789123456234567891567891234891234567345678912678912345912345678 gelöst";
-        when(mGrid.toString()).thenReturn(solvedString);
         when(mRule.apply(mGrid)).thenReturn(0);
         mRulesLawyer.solve();
         // Capturing argument for Stats.saveSudoku method
