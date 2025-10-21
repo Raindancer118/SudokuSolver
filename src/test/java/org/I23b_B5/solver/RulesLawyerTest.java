@@ -20,32 +20,20 @@ public class RulesLawyerTest {
     private final Grid mGrid = RulesLawyerTestUtil.mockGrid();
 
     @Mock
-    private Stats mStats = new Stats() {
-        @Override
-        public void saveSudoku(String sudokuString) {
-            // if you read this, you can read.
-            // Anyway, we do nothing here.
-        }
-    };
+    private Stats mStats;
 
     @Mock
-    private IRule mRule = new IRule() {
-        @Override
-        public int apply(Grid grid) {
-            return 0;
-        }
-    };
+    private IRule mRule;
 
-    private final ArrayList<IRule> rules = new ArrayList<>() {{
-        add(mRule);
-    }};
-
-    @InjectMocks
-    private RulesLawyer mRulesLawyer = new RulesLawyer(rules, mGrid, mStats);
+    private ArrayList<IRule> rules;
+    private RulesLawyer mRulesLawyer;
 
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
+        rules = new ArrayList<>();
+        rules.add(mRule);
+        mRulesLawyer = new RulesLawyer(rules, mGrid, mStats);
     }
 
     @Test
