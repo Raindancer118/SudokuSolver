@@ -59,13 +59,13 @@ public class TwinPairRule implements IRule {
                 Field field1 = potentialPairFields.get(i);
                 Field field2 = potentialPairFields.get(j);
 
-                ArrayList<Integer> candidates1 = field1.showCandidates();
-                ArrayList<Integer> candidates2 = field2.showCandidates();
+                List<Integer> candidates1 = field1.showCandidates();
+                List<Integer> candidates2 = field2.showCandidates();
 
                 // Prüfe, ob beide Felder exakt das gleiche Set von zwei Kandidaten haben.
                 if (candidates1.equals(candidates2)) {
                     // Ein Twin Pair gefunden!
-                    ArrayList<Integer> pairValues = candidates1; // Enthält die beiden Kandidaten (z. B. {2, 7})
+                    List<Integer> pairValues = candidates1; // Enthält die beiden Kandidaten (z. B. {2, 7})
 
                     // 4. Eliminiere die Kandidaten des Paares aus allen anderen Feldern in der Gruppe.
                     for (Field fieldToClean : group) {
