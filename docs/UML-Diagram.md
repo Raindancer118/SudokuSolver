@@ -11,10 +11,15 @@ classDiagram
     }
 
     class Formatter {
+      -String number
+      -String sudoku
+      -IO io
       -Grid grid
-      -String input
+      -Stats stats
       +writeOutput(Stats)
-      -getInput(String)  String
+      +getInput(Path)
+      +getNumber()  String
+      +getSudoku()  String
     }
 
     class IO {
@@ -28,18 +33,23 @@ classDiagram
       -boolean solved
       -String sudokuNr
       -GridStatus status
-      +getRow(String)  ArrayList~Field~
-      +getColumn(String)  ArrayList~Field~
-      +getNineBox(int)  ArrayList~Field~
-      +addField(Field)
+      +constructor (String)
+      +getField(int, int) Field
+      +getRow(String)  Array~Field~
+      +getColumn(String)  Array~Field~
+      +getNineBox(int)  Array~Field~
       +checkSolved() Boolean
+      +calculateBox(int, int) int
     }
 
     class Field {
-      -String row
-      -String column
+      -int row
+      -int column
       -ArrayList~int~ candidates
       -int value
+      +constructor (int, int, int)
+      +getRow() int
+      +getColumn() int
       +getValue()  int
       +showCandidates()  ArrayList~int~
       +removeCandidates(int)
@@ -123,5 +133,4 @@ classDiagram
     style IRule fill:#1e8449, stroke:#000
     style GridStatus fill:#6c3483, stroke:#000
     style BasicEliminationRule fill:#2c3e50, stroke:#000
-    style TwinPairRule fill:#2c3e50, stroke:#000
-```
+    style TwinPairRule fill:#2c3e50, stroke:#000```
