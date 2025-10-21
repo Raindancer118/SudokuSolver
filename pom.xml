@@ -76,9 +76,9 @@
                                     </limits>
                                 </rule>
                             </rules>
-                        </configuration>
-                    </execution>
-                    <execution>
+                        </configuration><![CDATA[
+                    ]]></execution><![CDATA[
+                    ]]><execution>
                         <id>report</id>
                         <phase>test</phase>
                         <goals>

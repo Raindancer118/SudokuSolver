@@ -43,9 +43,7 @@ public class Interacter {
             processSolveCommand(inputPath, outputPath);
         } else if ("exit".equals(command)) {
             this.running = false; // Implementierung, die testHandleCommand_Exit() erfüllt
-        } else {
-            consoleOut.println("Unbekanntes oder ungültiges Kommando: " + command);
-        }
+        } else consoleOut.println("Unbekanntes oder ungültiges Kommando: " + command);
     }
 
     public void processSolveCommand(String inputPath, String outputPath) {
