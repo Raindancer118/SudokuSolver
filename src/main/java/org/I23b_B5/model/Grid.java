@@ -74,7 +74,7 @@ public class Grid {
         }
 
 
-        return outputNineBox;
+    return outputNineBox;
     }
 
     public Boolean checkSolved() {
@@ -103,8 +103,10 @@ public class Grid {
                 status = "gelöst";
             case 2:
                 status = "fehlerhaft";
+
         }
-        Logger.debug("Grid: Status gesetzt auf " + status);
+
+
     }
 
 
@@ -112,7 +114,7 @@ public class Grid {
         Logger.debug("------ Grid: calculateBox(Row: " + row + ", Column: " + column + ") ------");
         int boxRow = row / 3;
         int boxColumn = column / 3;
-        int boxNumber = boxRow * 3 + boxColumn;
+        int boxNumber = boxRow *3 + boxColumn;
         return boxNumber;
 
 
