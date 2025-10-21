@@ -91,8 +91,16 @@ public class Grid {
     return 0;
     }
 
-
+    @Override
     public String toString(){
-        return null;
+
+        String outputString = sudokuNr;
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                outputString = outputString + sudokuFelder[i][j].getValue();
+            }
+        }
+
+        return outputString;
     }
 }
