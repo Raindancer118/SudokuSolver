@@ -13,21 +13,21 @@ public class GridTest {
     // First 4 are the SudokuNr.
     @BeforeEach
     public void setup() {
-           //               SudokuNr.  Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
-       // String Sudoku =       "0001 030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
+        //               SudokuNr.  Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
+        // String Sudoku =       "0001 030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
 
 
         //                 Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
-         String Sudoku ="030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
+        String Sudoku = "030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
         String sudokuNr = "0001";
         Sudoku = Sudoku.replace(" ", "");
-        gridToTest = new Grid(sudokuNr,Sudoku);
+        gridToTest = new Grid(sudokuNr, Sudoku);
     }
 
     @Test
-    public void shortStringTest(){
+    public void shortStringTest() {
         //                     Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7
-        String Sudoku =       "030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005";
+        String Sudoku = "030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005";
         Sudoku = Sudoku.replace(" ", "");
         final String finalSudoku = Sudoku;
         String sudokuNr = "0001";
@@ -63,9 +63,9 @@ public class GridTest {
     // Test if getRow, getColumn, getNineBox output an array with 9 Field elements
     @Test
     public void getMultiOutTest() {
-        Field[]  getRowOutput = gridToTest.getRow(0);
-        Field[]  getColumnOutput = gridToTest.getColumn(0);
-        Field[]  getNineBoxOutput = gridToTest.getNineBox(0);
+        Field[] getRowOutput = gridToTest.getRow(0);
+        Field[] getColumnOutput = gridToTest.getColumn(0);
+        Field[] getNineBoxOutput = gridToTest.getNineBox(0);
 
         assertEquals(9, getRowOutput.length);
         assertEquals(9, getColumnOutput.length);
@@ -77,22 +77,23 @@ public class GridTest {
             assertEquals(Field.class, getNineBoxOutput[i].getClass());
         }
     }
-// Tests if getRowReturns the Rights fields
-@Test
-        public void getRowTest() {
-    Field[] Row = gridToTest.getRow(0);
 
-    assertEquals(0, Row[0].getValue());
-    assertEquals(3, Row[1].getValue());
-    assertEquals(0, Row[2].getValue());
-    assertEquals(0, Row[3].getValue());
-    assertEquals(5, Row[4].getValue());
-    assertEquals(0, Row[5].getValue());
-    assertEquals(0, Row[6].getValue());
-    assertEquals(0, Row[7].getValue());
-    assertEquals(0, Row[8].getValue());
+    // Tests if getRowReturns the Rights fields
+    @Test
+    public void getRowTest() {
+        Field[] Row = gridToTest.getRow(0);
 
-}
+        assertEquals(0, Row[0].getValue());
+        assertEquals(3, Row[1].getValue());
+        assertEquals(0, Row[2].getValue());
+        assertEquals(0, Row[3].getValue());
+        assertEquals(5, Row[4].getValue());
+        assertEquals(0, Row[5].getValue());
+        assertEquals(0, Row[6].getValue());
+        assertEquals(0, Row[7].getValue());
+        assertEquals(0, Row[8].getValue());
+
+    }
 
     // Tests if getColumnReturns the Rights fields
     @Test
@@ -130,26 +131,23 @@ public class GridTest {
 
     //Test Method that checks for 0 in the grid
     // Expect outcome: False
-        @Test
-        public void checkSolvedTest(){
-            assertFalse(gridToTest.checkSolved());
-        }
+    @Test
+    public void checkSolvedTest() {
+        assertFalse(gridToTest.checkSolved());
+    }
 
-        @Test
-        public void calculateBox(){
+    @Test
+    public void calculateBox() {
 
-        int returnBox = gridToTest.calculateBox(0,0);
-        assertEquals(0,returnBox);
-        returnBox = gridToTest.calculateBox(8,8);
-        assertEquals(8,returnBox);
-        returnBox = gridToTest.calculateBox(3,3);
-        assertEquals(4,returnBox);
-        returnBox = gridToTest.calculateBox(3,6);
-        assertEquals(5,returnBox);
-        }
-
-
-
+        int returnBox = gridToTest.calculateBox(0, 0);
+        assertEquals(0, returnBox);
+        returnBox = gridToTest.calculateBox(8, 8);
+        assertEquals(8, returnBox);
+        returnBox = gridToTest.calculateBox(3, 3);
+        assertEquals(4, returnBox);
+        returnBox = gridToTest.calculateBox(3, 6);
+        assertEquals(5, returnBox);
+    }
 
 
 }
