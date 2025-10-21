@@ -7,13 +7,45 @@ import org.I23b_B5.solver.IRule;
 public class BasicEliminationRule implements IRule {
     @Override
     public int apply(Grid grid) {
-        int changesMade = 0;
+        int changesMade = 0;  //Zähler der änderungen.
+
+        // Durch jedes Feld Iterieren.
         for (int row = 0; row < 9; row++) {
             for (int col = 0; col < 9; col++) {
                 Field currentField = grid.getField(row, col);
-                if (currentField != null) {
-                    // Rufen Sie getCandidates() auf, um die Stubs aus dem Test zu verwenden.
-                    currentField.getCandidates();
+
+                // Prüfen, ob Feld gelöst.
+                if (currentField != null && currentField.showCandidates().size() == 1 && currentField.getValue() != 0) {
+                    //Wert des feldes holen.
+                    int valueToRemove = currentField.getValue();
+
+                    // Kandidaten entfernen.
+
+                    // In derselben Zeile.
+                    for (Field fieldInRow : grid.getRow(row)) {
+                        if (fieldInRow != currentField) {
+                            if (fieldInRow.removeCandidate(valueToRemove)) {
+                                changesMade++;
+                            }
+                        }
+                    }
+                    // In derselben Spalte.
+                    for (Field fieldInCol : grid.getColumn(col)) {
+                        if (fieldInCol != currentField) {
+                            if (fieldInCol.removeCandidate(valueToRemove)) {
+                                changesMade++;
+                            }
+                        }
+                    }
+                    // Im selben Block.
+                    int blockIndex = grid.calculateBox(row, col);
+                    for (Field fieldInBlock : grid.getNineBox(blockIndex)) {
+                        if (fieldInBlock != currentField) {
+                            if (fieldInBlock.removeCandidate(valueToRemove)) {
+                                changesMade++;
+                            }
+                        }
+                    }
                 }
             }
         }

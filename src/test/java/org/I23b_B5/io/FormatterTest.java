@@ -87,7 +87,7 @@ public class FormatterTest {
 
         // Mocking Grid and Stats methods
         Logger.debug("FormatterTest: Mocking needed Methods.");
-        when(mStats.getSudokus()).thenReturn(actualLines);
+        when(mStats.getSudokus()) .thenReturn(actualLines);
         when(mStats.getRulesCount()).thenReturn(500);
         when(mStats.getSolvedPuzzles()).thenReturn(1);
         when(mStats.getNotSolvedPuzzles()).thenReturn(1);

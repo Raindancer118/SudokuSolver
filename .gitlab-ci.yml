@@ -1,0 +1,36 @@
+image: maven:3.8-openjdk-17
+
+variables:
+  MAVEN_USER_HOME: "$CI_PROJECT_DIR/.m2"
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
+
+cache:
+  key: "maven-$CI_COMMIT_REF_SLUG"
+  paths:
+    - .m2/repository/
+  policy: pull-push
+
+stages:
+  - build
+  - test
+
+build_job:
+  stage: build
+  before_script:
+    - 'if [ -f mvnw ]; then chmod +x mvnw; fi'
+  script:
+    - 'echo "Build phase: compile code"'
+    - '[ -x ./mvnw ] && ./mvnw -B -U -DskipTests verify || mvn -B -U -DskipTests verify'
+  artifacts:
+    paths:
+      - target/
+    expire_in: 1 hour
+
+test_job:
+  stage: test
+  needs: ["build_job"]
+  before_script:
+    - 'if [ -f mvnw ]; then chmod +x mvnw; fi'
+  script:
+    - 'echo "Test phase: run unit tests"'
+    - '[ -x ./mvnw ] && ./mvnw -B test || mvn -B test'

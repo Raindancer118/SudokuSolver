@@ -33,18 +33,23 @@ classDiagram
       -boolean solved
       -String sudokuNr
       -GridStatus status
-      +getRow(String)  ArrayList~Field~
-      +getColumn(String)  ArrayList~Field~
-      +getNineBox(int)  ArrayList~Field~
-      +addField(Field)
+      +constructor (String)
+      +getField(int, int) Field
+      +getRow(String)  Array~Field~
+      +getColumn(String)  Array~Field~
+      +getNineBox(int)  Array~Field~
       +checkSolved() Boolean
+      +calculateBox(int, int) int
     }
 
     class Field {
-      -String row
-      -String column
+      -int row
+      -int column
       -ArrayList~int~ candidates
       -int value
+      +constructor (int, int, int)
+      +getRow() int
+      +getColumn() int
       +getValue()  int
       +showCandidates()  ArrayList~int~
       +removeCandidates(int)
