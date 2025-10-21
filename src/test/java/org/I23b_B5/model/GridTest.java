@@ -3,9 +3,7 @@ package org.I23b_B5.model;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-
+import static org.junit.jupiter.api.Assertions.*;
 
 
 public class GridTest {
@@ -15,16 +13,38 @@ public class GridTest {
     // First 4 are the SudokuNr.
     @BeforeEach
     public void setup() {
-        //               SudokuNr.  Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
-        String Sudoku =       "0001 030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
+           //               SudokuNr.  Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
+       // String Sudoku =       "0001 030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
+
+
+        //                 Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
+         String Sudoku ="030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
+        String sudokuNr = "0001";
         Sudoku = Sudoku.replace(" ", "");
-        gridToTest = new Grid(Sudoku);
+        gridToTest = new Grid(sudokuNr,Sudoku);
+    }
+
+    @Test
+    public void shortStringTest(){
+        //                     Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7
+        String Sudoku =       "030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005";
+        Sudoku = Sudoku.replace(" ", "");
+        final String finalSudoku = Sudoku;
+        String sudokuNr = "0001";
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            new Grid(sudokuNr, finalSudoku);
+        });
+
+        String expectedMessage = "Sudoku muss 81 Zahlen haben";
+        String actualMessage = exception.getMessage();
+
+        assertTrue(actualMessage.contains(expectedMessage));
+
     }
 
     //Test Method that converts to Grid to String
     @Test
     public void toStringTest() {
-
         String expectedGrid = "0001030050000000195000008000060800060000400800001000020000060000280000419005000000070";
         assertEquals(expectedGrid, gridToTest.toString());
     }
@@ -35,6 +55,8 @@ public class GridTest {
     public void getFieldTest() {
         assertEquals(Field.class, gridToTest.getField(0, 0).getClass());
         assertEquals(0, gridToTest.getField(0, 0).getValue());
+        assertEquals(Field.class, gridToTest.getField(0, 1).getClass());
+        assertEquals(3, gridToTest.getField(0, 1).getValue());
     }
 
 

@@ -2,10 +2,7 @@ package org.I23b_B5.model;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
+import java.util.*;
 
 public class FieldTest {
 
@@ -28,7 +25,7 @@ public class FieldTest {
     @Test
     void showCandidatesTest_WithValue() {
         fieldToTest =  new Field(1,1,4);
-        ArrayList<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(4));
+        List<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(4));
         Collection<Integer> expectedCandidatesView = Collections.unmodifiableList(expectedCandidates);
         assertEquals(expectedCandidatesView, fieldToTest.showCandidates());
     }
@@ -41,8 +38,8 @@ public class FieldTest {
     @Test
     void removeCandidatesTest_WithoutValue() {
         fieldToTest =  new Field(1,1,0);
-        fieldToTest.removeCandidate(9);
-        ArrayList<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(1,2,3,4,5,6,7,8));
+        assertTrue(fieldToTest.removeCandidate(9));
+        List<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(1,2,3,4,5,6,7,8));
         Collection<Integer> expectedCandidatesView = Collections.unmodifiableList(expectedCandidates);
         assertEquals(expectedCandidatesView, fieldToTest.showCandidates());
     }
@@ -51,8 +48,8 @@ public class FieldTest {
     @Test
     void removeCandidatesTest_WithValue() {
         fieldToTest =  new Field(1,1,4);
-        fieldToTest.removeCandidate(4);
-        ArrayList<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(4));
+        assertFalse(fieldToTest.removeCandidate(4));
+        List<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(4));
         Collection<Integer> expectedCandidatesView = Collections.unmodifiableList(expectedCandidates);
         assertEquals(expectedCandidatesView, fieldToTest.showCandidates());
     }
@@ -61,9 +58,9 @@ public class FieldTest {
     @Test
     void removeCandidatesTest_falseValue() {
         fieldToTest =  new Field(1,1,0);
-        fieldToTest.removeCandidate(9);
-        fieldToTest.removeCandidate(9);
-        ArrayList<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(1,2,3,4,5,6,7,8));
+        assertTrue(fieldToTest.removeCandidate(9));
+        assertFalse(fieldToTest.removeCandidate(9));
+        List<Integer> expectedCandidates = new ArrayList<>(Arrays.asList(1,2,3,4,5,6,7,8));
         Collection<Integer> expectedCandidatesView = Collections.unmodifiableList(expectedCandidates);
         assertEquals(expectedCandidatesView, fieldToTest.showCandidates());
     }
