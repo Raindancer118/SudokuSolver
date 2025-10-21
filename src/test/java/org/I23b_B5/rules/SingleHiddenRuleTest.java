@@ -1,0 +1,66 @@
+package org.I23b_B5.rules;
+
+import org.I23b_B5.model.Field;
+import org.I23b_B5.model.Grid;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.ArrayList;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+public class SingleHiddenRuleTest {
+
+    @Mock
+    private Grid mockGrid;
+
+    @Mock
+    private Field field1, field2, field3;
+
+    @InjectMocks SingleHiddenRule rule;
+
+
+    // Test für den positiven Fall: Ein Feld hat mehrere Kandidaten, ein Kandidat kann
+    // aber nirgendwo anders in der Zeile, der Spalte oder dem Block sein.
+    @Test
+    void apply_WhenHiddenSingleExist_ShouldSetValue(){
+        //ARRANGE
+        // Verhalten der Fields definieren.
+        when(field1.getValue()).thenReturn(0);
+        when(field2.getValue()).thenReturn(0);
+        when(field3.getValue()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 5)));
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 8)));
+        // Verhalten des Grid simulieren.
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+        // Erfolgreiches entfernen simulieren.
+        when(field1.removeCandidate(1)).thenReturn(true);
+        when(field1.removeCandidate(2)).thenReturn(true);
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        // Das Entfernen von 1 und 2 muss erfolgreich gewesen sein.
+        verify(field1).removeCandidate(1);
+        verify(field1).removeCandidate(2);
+        // 5 darf nicht entfernt worden sein.
+        verify(field1, never()).removeCandidate(5);
+        // Aus den anderen Feldern darf keine Zahl entfernt worden sein.
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+
+        assertEquals(2, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
+    }
+}
