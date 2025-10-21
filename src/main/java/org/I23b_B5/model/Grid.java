@@ -48,17 +48,25 @@ public class Grid {
     }
 
     public Field[] getNineBox(int boxNumber){
+    Field[] outputNineBox = new Field[9];
     int calucalteCache = boxNumber * 3;
     int modResult = calucalteCache % 9;
     int divResult = calucalteCache / 9;
     int startIndex  = (divResult * 27) + modResult;
+    int startRow = startIndex / 9;
+    int startColumn = startIndex % 9;
 
-    Field firstField =
+    outputNineBox[0] = sudokuFelder[startRow][startColumn];
+    outputNineBox[1] = sudokuFelder[startRow][startColumn+1];
+    outputNineBox[2] = sudokuFelder[startRow][startColumn+2];
+    outputNineBox[3] = sudokuFelder[startRow+1][startColumn];
+    outputNineBox[4] = sudokuFelder[startRow+1][startColumn+1];
+    outputNineBox[5] = sudokuFelder[startRow+1][startColumn+2];
+    outputNineBox[6] = sudokuFelder[startRow+2][startColumn];
+    outputNineBox[7] = sudokuFelder[startRow+2][startColumn+1];
+    outputNineBox[8] = sudokuFelder[startRow+2][startColumn+2];
 
-
-
-
-
+    return outputNineBox;
     }
 
     public Boolean checkSolved(){
