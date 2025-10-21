@@ -61,15 +61,14 @@ public class Grid {
     int startRow = startIndex / 9;
     int startColumn = startIndex % 9;
 
-    outputNineBox[0] = sudokuFelder[startRow][startColumn];
-    outputNineBox[1] = sudokuFelder[startRow][startColumn+1];
-    outputNineBox[2] = sudokuFelder[startRow][startColumn+2];
-    outputNineBox[3] = sudokuFelder[startRow+1][startColumn];
-    outputNineBox[4] = sudokuFelder[startRow+1][startColumn+1];
-    outputNineBox[5] = sudokuFelder[startRow+1][startColumn+2];
-    outputNineBox[6] = sudokuFelder[startRow+2][startColumn];
-    outputNineBox[7] = sudokuFelder[startRow+2][startColumn+1];
-    outputNineBox[8] = sudokuFelder[startRow+2][startColumn+2];
+    int index = 0;
+    for(int i = 0; i < 3; i++){
+        for(int j = 0; j < 3; j++){
+            outputNineBox[index] = sudokuFelder[startRow+i][startColumn+j];
+            index++;
+        }
+    }
+
 
     return outputNineBox;
     }
