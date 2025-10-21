@@ -1,5 +1,7 @@
 package org.I23b_B5.model;
 
+import java.util.List;
+
 public class Stats {
 
     public int getRulesCount() {
@@ -16,5 +18,12 @@ public class Stats {
 
     public int getFailedPuzzles() {
         return 0;
+    }
+
+    public void saveSudoku(String sudokuString) {
+    }
+
+    public List<String> getSudokus() {
+        return null;
     }
 }
