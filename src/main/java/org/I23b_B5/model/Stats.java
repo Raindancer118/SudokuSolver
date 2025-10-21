@@ -21,8 +21,10 @@ public class Stats {
         return 0;
     }
 
+    public void saveSudoku(String sudokuString) {
+    }
+
     public List<String> getSudokus() {
-        List<String> sudokus = new ArrayList<String>();
-        return sudokus;
+        return null;
     }
 }
