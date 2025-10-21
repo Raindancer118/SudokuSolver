@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.AdditionalMatchers.not;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.*;
 
@@ -41,7 +42,7 @@ public class HiddenSingleRuleTest {
         when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
         when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 8)));
         // Verhalten des Grid simulieren.
-        when(mockGrid.getRow(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
         when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
         when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
@@ -49,6 +50,8 @@ public class HiddenSingleRuleTest {
         // Erfolgreiches entfernen simulieren.
         when(field1.removeCandidate(1)).thenReturn(true);
         when(field1.removeCandidate(2)).thenReturn(true);
+        when(field2.removeCandidate(anyInt())).thenReturn(false);
+        when(field3.removeCandidate(anyInt())).thenReturn(false);
 
         //ACT
         int changes = rule.apply(mockGrid);
@@ -74,15 +77,17 @@ public class HiddenSingleRuleTest {
         when(field1.getValue()).thenReturn(0);
         when(field2.getValue()).thenReturn(0);
         when(field3.getValue()).thenReturn(0);
-        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
-        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
+        // Jeder Kandidat kommt mindestens zweimal vor.
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 3)));
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 4)));
         when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 4)));
 
-        when(mockGrid.getRow(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3});
+        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
         when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
         when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3});
+
 
         //ACT
         int changes = rule.apply(mockGrid);
@@ -101,14 +106,18 @@ public class HiddenSingleRuleTest {
         //ARRANGE
         when(field1.getValue()).thenReturn(3);
         when(field2.getValue()).thenReturn(0);
+        when(field3.getValue()).thenReturn(0);
         when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(3)));
         when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
 
-        when(mockGrid.getRow(anyInt())).thenReturn(new Field[]{});
+
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2});
+        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
         when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
         when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2});
+
 
         //ACT
         int changes = rule.apply(mockGrid);
