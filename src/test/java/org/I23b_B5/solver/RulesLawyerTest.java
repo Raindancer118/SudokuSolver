@@ -20,7 +20,7 @@ public class RulesLawyerTest {
     private final Grid mGrid = RulesLawyerTestUtil.mockGrid();
 
     @Mock
-    private Stats mStats = new Stats();
+    private Stats mStats;
 
     @Mock
     private IRule mRule = new IRule() {
