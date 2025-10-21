@@ -20,6 +20,7 @@ public class SingleHiddenRule implements IRule {
                 for (Field field : rowArray) {
                     if (field != null) {
                         field.showCandidates();
+                        field.getValue();
                     }
                 }
             }
@@ -32,6 +33,7 @@ public class SingleHiddenRule implements IRule {
                 for (Field field : columnArray) {
                     if (field != null) {
                         field.showCandidates();
+                        field.getValue();
                     }
                 }
             }
@@ -46,6 +48,7 @@ public class SingleHiddenRule implements IRule {
                     for (Field field : blockArray) {
                         if (field != null) {
                             field.showCandidates();
+                            field.getValue();
                         }
                     }
                 }
