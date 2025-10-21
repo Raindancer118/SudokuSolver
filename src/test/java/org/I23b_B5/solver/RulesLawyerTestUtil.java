@@ -2,11 +2,7 @@ package org.I23b_B5.solver;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
-import org.mockito.Mockito;
-
 import java.util.ArrayList;
-import java.util.List;
-
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -20,7 +16,6 @@ public class RulesLawyerTestUtil {
 
     // creating a mocked grid from a fixed sudoku string since I really don't want to make it dynamic rn
     public static Grid mockGrid() {
-        String sudokuString = "123456789456789123789123456234567891567891234891234567345678912678912345912345678";
         String doneString = "0002123456789456789123789123456234567891567891234891234567345678912678912345912345678 gelöst";
         Grid mockGrid = mock(Grid.class);
         ArrayList<Field> fields = mockFields();
