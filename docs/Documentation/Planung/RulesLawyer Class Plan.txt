@@ -8,7 +8,7 @@ public class RulesLawyer() {
         this.rules = rules; // wird benötigt, um über alle Regeln zu iterieren. Die ArrayList wird dabei in Main.java angelegt.
     }
 
-    public void solve (Grid grid) {
+    public int solve (Grid grid) {
         // in dieser Methode wird über alle Rules in der rules-ArrayList iteriert und somit hoffentlich das Grid gelöst.
     }
 
