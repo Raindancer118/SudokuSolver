@@ -90,7 +90,7 @@ public class Stats {
         // Die Gesamtzahl der Rätsel basiert auf der Anzahl der gespeicherten Strings
         int totalPuzzles = this.solvedPuzzleStrings.size();
 
-        [cite_start]
+
         return String.join("\n",
                 String.format("%d Sudokus", totalPuzzles),
                 String.format("%d gelöst", this.solvedPuzzles),
