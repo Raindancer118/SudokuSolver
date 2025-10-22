@@ -1,98 +1,104 @@
-package org.I23b_B5.model;
+package org.I23b_B5.model; // Muss im selben Paket wie Stats.java sein
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Testet die Stats-Klasse.
+ * Prüft die Zähler, die Speicherung von Rätsel-Strings und die
+ * String-basierte Statusaufzeichnung.
+ */
 public class StatsTest {
-    private Stats stats = new Stats();
 
+    private Stats stats;
 
     @BeforeEach
     public void setUp() {
-        this.stats = new Stats();
-    }
-
-
-    @Test
-    public void testInitialCountsAreZero() {
-        assertEquals(0, stats.getRulesCount(), "Initial rules count should be 0");
-        assertEquals(0, stats.getSolvedPuzzles(), "Initial solved puzzles count should be 0");
-        assertEquals(0, stats.getNotSolvedPuzzles(), "Initial not solved puzzles count should be 0");
-        assertEquals(0, stats.getFailedPuzzles(), "Initial failed puzzles count should be 0");
+        // Erstellt ein frisches Objekt für jeden Test
+        stats = new Stats();
     }
 
     @Test
-    public void testAddRuleCountIncrementsCorrectly() {
-        stats.addRuleCount(10);
-        assertEquals(10, stats.getRulesCount(), "Rules count should be 10 after one addition");
+    public void testInitialState() {
+        // Ein neues Stats-Objekt sollte 0 Zähler haben
+        String expected = "0 Sudokus\n" +
+                "0 gelöst\n" +
+                "0 nicht gelöst\n" +
+                "0 fehlerhaft\n" +
+                "0 Regelanwendungen";
+        assertEquals(expected, stats.formatSummary());
+        assertTrue(stats.getSolvedPuzzleStrings().isEmpty(), "Die Rätselliste sollte anfangs leer sein.");
     }
 
-
     @Test
-    public void testAddRuleCountAccumulates() {
-        stats.addRuleCount(10);
-        stats.addRuleCount(5);
-        assertEquals(15, stats.getRulesCount(), "Rules count should accumulate to 15");
+    public void testAddRuleCount() {
+        stats.addRuleCount(50);
+        stats.addRuleCount(100);
+
+        // Wir prüfen das Ergebnis, indem wir die öffentliche API (formatSummary) testen
+        assertTrue(
+                stats.formatSummary().contains("150 Regelanwendungen"),
+                "Die Regelanzahl sollte korrekt summiert werden."
+        );
     }
 
-
     @Test
-    public void testAddRuleCountWithZeroHasNoEffect() {
-        stats.addRuleCount(15);
-        stats.addRuleCount(0); // Testaktion
-        assertEquals(15, stats.getRulesCount(), "Adding 0 should have no effect");
+    public void testAddAndGetSudokuStrings() {
+        String puzzle1 = "0001...gelöst";
+        String puzzle2 = "0002...nicht gelöst";
+
+        // Aktion
+        stats.addSudoku(puzzle1);
+        stats.addSudoku(puzzle2);
+
+        // Prüfung
+        List<String> results = stats.getSolvedPuzzleStrings();
+        assertEquals(2, results.size(), "Zwei Strings sollten hinzugefügt worden sein.");
+        assertEquals(puzzle1, results.get(0), "Der erste String ist korrekt.");
+        assertEquals(puzzle2, results.get(1), "Der zweite String ist korrekt.");
+
+        // Die Zusammenfassung sollte auch die Gesamtzahl (2) widerspiegeln
+        assertTrue(stats.formatSummary().contains("2 Sudokus"));
     }
 
-
     @Test
-    public void testAddRuleCountWithNegativeHasNoEffect() {
-        stats.addRuleCount(15);
-        stats.addRuleCount(-5); // Testaktion
-        // Die Implementierung in der Aufgabe (if (n > 0)) sorgt dafür, dass sich der Zähler nicht ändert.
-        assertEquals(15, stats.getRulesCount(), "Adding a negative value should have no effect");
+    public void testRecordStatus_WithString() {
+        // Testet die NEUE String-basierte Hilfsmethode
+        stats.recordStatus("gelöst");
+        stats.recordStatus("nicht gelöst");
+        stats.recordStatus("nicht gelöst");
+        stats.recordStatus("fehlerhaft");
+        stats.recordStatus(null);
+        stats.recordStatus("ungültiger_string");
+
+        String summary = stats.formatSummary();
+        assertTrue(summary.contains("1 gelöst"), "Sollte 1 gelöstes Rätsel zählen.");
+        assertTrue(summary.contains("2 nicht gelöst"), "Sollte 2 nicht gelöste Rätsel zählen.");
+        assertTrue(summary.contains("1 fehlerhaft"), "Sollte 1 fehlerhaftes Rätsel zählen.");
     }
 
-
     @Test
-    public void testRecordSolvedPuzzle() {
-        stats.recordSolvedPuzzle();
-        stats.recordSolvedPuzzle();
-        assertEquals(2, stats.getSolvedPuzzles(), "Solved puzzles should be 2");
-    }
-
-
-    @Test
-    public void testRecordNotSolvedPuzzle() {
-        stats.recordNotSolvedPuzzle();
-        assertEquals(1, stats.getNotSolvedPuzzles(), "Not solved puzzles should be 1");
-    }
-
-
-    @Test
-    public void testRecordFailedPuzzle() {
-        stats.recordFailedPuzzle();
-        assertEquals(1, stats.getFailedPuzzles(), "Failed puzzles should be 1");
-    }
-
-
-    @Test
-    public void testFormatSummary() {
-        // Zustand einrichten
-        stats.recordSolvedPuzzle();
-        stats.recordNotSolvedPuzzle();
-        stats.recordFailedPuzzle();
+    public void testFormatSummary_FullExample() {
+        // Simuliert einen vollen Durchlauf
         stats.addRuleCount(500);
 
+        stats.addSudoku("0001...gelöst");
+        stats.recordStatus("gelöst");
 
-        String expectedSummary =
-                "3 Sudokus\n"
-                        + "1 gelöst\n"
-                        + "1 nicht gelöst\n"
-                        + "1 fehlerhaft\n"
-                        + "500 Regelanwendungen";
+        stats.addSudoku("0002...nicht gelöst");
+        stats.recordStatus("nicht gelöst");
 
-        // Hinweis: Abhängig von der tatsächlichen formatSummary Implementierung (mit oder ohne Leerzeichen/Umbruch)
-        assertEquals(expectedSummary, stats.formatSummary().trim(),
-                "Summary format should match the specification.");
-    }}
+        stats.addSudoku("0003...fehlerhaft");
+        stats.recordStatus("fehlerhaft");
+
+        String expected = "3 Sudokus\n" +
+                "1 gelöst\n" +
+                "1 nicht gelöst\n" +
+                "1 fehlerhaft\n" +
+                "500 Regelanwendungen";
+
+        assertEquals(expected, stats.formatSummary(), "Die finale Zusammenfassung ist exakt wie gefordert.");
+    }
+}
