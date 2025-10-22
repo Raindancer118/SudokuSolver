@@ -7,19 +7,34 @@ import org.I23b_B5.model.Stats;
 
 import java.util.ArrayList;
 
+/**
+ * The RulesLawyer class applies a set of rules to solve a Sudoku puzzle.
+ * It iteratively applies each rule until no further changes can be made,
+ * checking the puzzle's status after each iteration.
+ */
 public class RulesLawyer {
 
-    private ArrayList<IRule> rules;
-    private Grid grid;
-    private Stats stats;
+    private final ArrayList<IRule> rules;
+    private final Grid grid;
+    private final Stats stats;
     private int runs;
 
+    /**
+     * Constructor for RulesLawyer.
+     * @param rules The list of rules to be applied.
+     * @param grid  The Sudoku grid to be solved.
+     * @param stats The Stats object for recording statistics.
+     */
     public RulesLawyer(ArrayList<IRule> rules, Grid grid, Stats stats) {
         this.rules = rules;
         this.grid = grid;
         this.stats = stats;
     }
 
+    /**
+     * Solves the Sudoku puzzle by applying the rules iteratively.
+     * Updates the grid status based on whether the puzzle is solved, invalid, or unsolvable.
+     */
     public void solve() {
         Logger.debug("------ RulesLawyer: solve() ------");
         final int MAX_RUNS = 20;
@@ -66,6 +81,10 @@ public class RulesLawyer {
         }
     }
 
+    /**
+     * Checks if the Sudoku puzzle is solved, invalid, or unsolvable.
+     * @return Status code: 1 (solved), 2 (invalid), 0 (not yet solved)
+     */
     public int checkSolved() {
         Logger.debug("------ RulesLawyer: checkSolved() ------");
         boolean hasEmpty = false;
