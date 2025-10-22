@@ -47,15 +47,17 @@ public class Stats {
 
     public void recordSolvedPuzzle() {
     }
-    public void recordStatus(GridStatus status) {
-        switch (status) {
-            case GELÖST:
+
+    public void recordStatus(String statusString) {
+
+        switch (statusString) {
+            [cite_start]case "gelöst":
                 recordSolvedPuzzle();
                 break;
-            case NICHT_GELÖST:
+            [cite_start]case "nicht gelöst": // [cite: 7, 9]
                 recordNotSolvedPuzzle();
                 break;
-            case FEHLERHAFT:
+            [cite_start]case "fehlerhaft": // [cite: 7, 12]
                 recordFailedPuzzle();
                 break;
         }
