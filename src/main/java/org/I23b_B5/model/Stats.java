@@ -33,7 +33,8 @@ public class Stats {
      * für die spätere Ausgabe durch den Formatter.
      * @param resultLine Der formatierte String (z.B. "0001...81... gelöst")
      */
-    public void addSudoku(String resultLine) {
+    public void saveSudoku(String resultLine) {
+
         this.solvedPuzzleStrings.add(resultLine);
     }
 
@@ -86,6 +87,9 @@ public class Stats {
         }
     }
 
+    public List<String> getSudokus() {
+        return this.solvedPuzzleStrings;
+    }
 
     public int getRulesCount() {
         return this.rulesCount;
