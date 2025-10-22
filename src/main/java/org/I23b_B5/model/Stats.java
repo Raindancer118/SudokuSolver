@@ -37,6 +37,9 @@ public class Stats {
 
         this.solvedPuzzleStrings.add(resultLine);
     }
+    public void addSudoku(String sudoku){
+        this.solvedPuzzleStrings.add(sudoku);
+    }
 
 
     /**
