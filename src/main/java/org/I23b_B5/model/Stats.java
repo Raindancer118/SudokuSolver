@@ -86,6 +86,39 @@ public class Stats {
         }
     }
 
+
+    public int getRulesCount() {
+        return this.rulesCount;
+    }
+
+    /**
+     * Gibt die Anzahl der gelösten Rätsel zurück.
+     */
+    public int getSolvedPuzzles() {
+        return this.solvedPuzzles;
+    }
+
+    /**
+     * Gibt die Anzahl der nicht gelösten Rätsel zurück.
+     */
+    public int getNotSolvedPuzzles() {
+        return this.notSolvedPuzzles;
+    }
+
+    /**
+     * Gibt die Anzahl der fehlerhaften Rätsel zurück.
+     */
+    public int getFailedPuzzles() {
+        return this.failedPuzzles;
+    }
+
+    /**
+     * Gibt die Gesamtanzahl der verarbeiteten Rätsel zurück.
+     */
+    public int getTotalPuzzles() {
+        return this.solvedPuzzleStrings.size();
+    }
+
     public String formatSummary() {
         // Die Gesamtzahl der Rätsel basiert auf der Anzahl der gespeicherten Strings
         int totalPuzzles = this.solvedPuzzleStrings.size();
