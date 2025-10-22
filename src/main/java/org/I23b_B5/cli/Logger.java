@@ -23,7 +23,7 @@ public class Logger {
 
     public static void debug(String message) {
         if (!debugMode) return;
-        System.out.println(ANSI_BLUE + "[DEBUG]" + message + ANSI_RESET);
+        System.out.println(ANSI_BLUE + "[DEBUG] " + message + ANSI_RESET);
     }
 
     public static void setDebugMode(boolean debugMode) {
