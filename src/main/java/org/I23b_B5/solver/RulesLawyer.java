@@ -9,9 +9,9 @@ import java.util.ArrayList;
 
 public class RulesLawyer {
 
-    private ArrayList<IRule> rules;
-    private Grid grid;
-    private Stats stats;
+    private final ArrayList<IRule> rules;
+    private final Grid grid;
+    private final Stats stats;
     private int runs;
 
     public RulesLawyer(ArrayList<IRule> rules, Grid grid, Stats stats) {
