@@ -4,7 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="abff2b8e-8f4c-4597-8f01-9d59ff98cbe3" name="Changes" comment="fix(EnTe-write-TS): added space between &quot;[DEBUG]&quot; and the message." />
+    <list default="true" id="abff2b8e-8f4c-4597-8f01-9d59ff98cbe3" name="Changes" comment="fix(EnTe-write-TS): added space between &quot;[DEBUG]&quot; and the message.">
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.agent.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.edit.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -22,7 +32,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="CodeCleanUp(Tom-S)" />
+        <entry key="$PROJECT_DIR$" value="XWing" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -66,10 +76,12 @@
     "JUnit.RulesLawyerTest.testSolving.executor": "Run",
     "Maven.untitled [compile].executor": "Run",
     "Maven.untitled [test].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/home/tom/IdeaProjects/PDSE Hausarbeit I23b_B5/src/test/java/org/I23b_B5",
     "node.js.detected.package.eslint": "true",
@@ -117,6 +129,7 @@
       <list>
         <item itemvalue="JUnit.RulesLawyerTest.testSolving" />
         <item itemvalue="JUnit.RulesLawyerTest.testSolving" />
+        <item itemvalue="JUnit.RulesLawyerTest.testSolving" />
       </list>
     </recent_temporary>
   </component>
@@ -149,7 +162,8 @@
       <workItem from="1761042526709" duration="14202000" />
       <workItem from="1761077868968" duration="4754000" />
       <workItem from="1761127505434" duration="1718000" />
-      <workItem from="1761212580396" duration="579000" />
+      <workItem from="1761212580396" duration="858000" />
+      <workItem from="1761213452260" duration="791000" />
     </task>
     <task id="LOCAL-00003" summary="docs(Planung-Def-TS): Klassenpläne von Formatter, IO und RulesLawyer hinzugefügt.">
       <option name="closed" value="true" />
