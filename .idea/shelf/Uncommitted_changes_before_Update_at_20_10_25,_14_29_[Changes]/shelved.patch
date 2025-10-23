@@ -1,0 +1,22 @@
+Index: src/main/java/org/I23b_B5/model/Grid.java
+===================================================================
+diff --git a/src/main/java/org/I23b_B5/model/Grid.java b/src/main/java/org/I23b_B5/model/Grid.java
+deleted file mode 100644
+--- a/src/main/java/org/I23b_B5/model/Grid.java	(revision bb1dcc0ec4cb6f80fcdbbd848a86dd43b069402d)
++++ /dev/null	(revision bb1dcc0ec4cb6f80fcdbbd848a86dd43b069402d)
+@@ -1,4 +0,0 @@
+-package org.I23b_B5.model;
+-
+-public class Grid {
+-}
+Index: src/main/java/org/I23b_B5/model/Stats.java
+===================================================================
+diff --git a/src/main/java/org/I23b_B5/model/Stats.java b/src/main/java/org/I23b_B5/model/Stats.java
+deleted file mode 100644
+--- a/src/main/java/org/I23b_B5/model/Stats.java	(revision bb1dcc0ec4cb6f80fcdbbd848a86dd43b069402d)
++++ /dev/null	(revision bb1dcc0ec4cb6f80fcdbbd848a86dd43b069402d)
+@@ -1,4 +0,0 @@
+-package org.I23b_B5.model;
+-
+-public class Stats {
+-}

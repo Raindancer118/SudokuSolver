@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="abff2b8e-8f4c-4597-8f01-9d59ff98cbe3" name="Changes" comment="fix(EnTe-write-TS): added space between &quot;[DEBUG]&quot; and the message." />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Enum" />
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="CodeCleanUp(Tom-S)" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitLabMergeRequestFiltersHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPENED&quot;,
+    &quot;assignee&quot;: {
+      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,
+      &quot;username&quot;: &quot;TomStieh-I23&quot;,
+      &quot;fullname&quot;: &quot;Tom Stieh - I23&quot;
+    }
+  }
+}</component>
+  <component name="GitLabMergeRequestsSettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;first&quot;: &quot;https://gitlab2.nordakademie.de/i23b_b5/hausarbeit_i143_2025_i23b_b5.git&quot;,
+    &quot;second&quot;: &quot;1e7799fe-83b6-434a-a43d-344e97981f0c&quot;
+  }
+}</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="340RQRoLOFLjKYudahg2lzm60P4" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ASKED_SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Application.App.executor": "Run",
+    "JUnit.BasicEliminationRuleTest.executor": "Run",
+    "JUnit.FormatterTest.executor": "Run",
+    "JUnit.IOTest.executor": "Run",
+    "JUnit.LoggerTest.executor": "Run",
+    "JUnit.RulesLawyerTest.executor": "Run",
+    "JUnit.RulesLawyerTest.testSolving.executor": "Run",
+    "Maven.untitled [compile].executor": "Run",
+    "Maven.untitled [test].executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/tom/IdeaProjects/PDSE Hausarbeit I23b_B5/src/test/java/org/I23b_B5",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/src/test/java/org/I23b_B5" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/docs" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="org.I23b_B5.model" />
+      <recent name="org.I23b_B5.solver" />
+      <recent name="org.I23b_B5.io" />
+      <recent name="org.I23b_B5.cli" />
+      <recent name="org.I23b_B5.rules" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="RulesLawyerTest.testSolving" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="untitled" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="org.I23b_B5.solver.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="org.I23b_B5.solver" />
+      <option name="MAIN_CLASS_NAME" value="org.I23b_B5.solver.RulesLawyerTest" />
+      <option name="METHOD_NAME" value="testSolving" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.RulesLawyerTest.testSolving" />
+        <item itemvalue="JUnit.RulesLawyerTest.testSolving" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-bf35d07a577b-intellij.indexing.shared.core-IU-252.25557.131" />
+        <option value="bundled-js-predefined-d6986cc7102b-b598e85cdad2-JavaScript-IU-252.25557.131" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="abff2b8e-8f4c-4597-8f01-9d59ff98cbe3" name="Changes" comment="" />
+      <created>1760348562679</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1760348562679</updated>
+      <workItem from="1760348563969" duration="655000" />
+      <workItem from="1760352025184" duration="3660000" />
+      <workItem from="1760363176853" duration="2040000" />
+      <workItem from="1760368717415" duration="1199000" />
+      <workItem from="1760442196785" duration="127000" />
+      <workItem from="1760459584800" duration="1333000" />
+      <workItem from="1760532335042" duration="7082000" />
+      <workItem from="1760629886911" duration="2140000" />
+      <workItem from="1760688883272" duration="22427000" />
+      <workItem from="1760961563345" duration="7069000" />
+      <workItem from="1760977171201" duration="252000" />
+      <workItem from="1761042526709" duration="14202000" />
+      <workItem from="1761077868968" duration="4754000" />
+      <workItem from="1761127505434" duration="1718000" />
+      <workItem from="1761212580396" duration="579000" />
+    </task>
+    <task id="LOCAL-00003" summary="docs(Planung-Def-TS): Klassenpläne von Formatter, IO und RulesLawyer hinzugefügt.">
+      <option name="closed" value="true" />
+      <created>1760536869342</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1760536869342</updated>
+    </task>
+    <task id="LOCAL-00004" summary="docs(Planung-Def-TS): Roadmap um UML erweitert">
+      <option name="closed" value="true" />
+      <created>1760537204318</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1760537204318</updated>
+    </task>
+    <task id="LOCAL-00005" summary="docs(Planung-Def-TS): Kreuzchen in Roadmap.md gesetzt bei RulesLawyer und RulesLawyer umbenannt in ~.txt">
+      <option name="closed" value="true" />
+      <created>1760537654369</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1760537654369</updated>
+    </task>
+    <task id="LOCAL-00006" summary="docs(Planung-Def-TS): RulesLawyer Class Plan.txt erweitert um eine Methode, die überprüft, ob das Sudoku bereits gelöst ist.">
+      <option name="closed" value="true" />
+      <created>1760538173002</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1760538173002</updated>
+    </task>
+    <task id="LOCAL-00007" summary="docs(Planung-Def-TS): Added UML Diagram as UML-Diagram.md. Progressing to Phase: *TestFirst/Write*.">
+      <option name="closed" value="true" />
+      <created>1760630300654</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1760630300654</updated>
+    </task>
+    <task id="LOCAL-00008" summary="docs(TestFirst-Write-TS): Changed UML-Diagram to use proper IntelliJ Colors. Added TestFirst Phase and Write Tasks to Roadmap.md">
+      <option name="closed" value="true" />
+      <created>1760631252404</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1760631252404</updated>
+    </task>
+    <task id="LOCAL-00009" summary="docs(EnTe-tests-TS): Changed Roadmap.md: Changed phase names, changed subphase names, added new roadmap tasks, added times, added milestone and critical tasks.">
+      <option name="closed" value="true" />
+      <created>1760691768606</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1760691768607</updated>
+    </task>
+    <task id="LOCAL-00010" summary="docs(EnTe-tests-TS): Changed Roadmap.md to add task for adding rules. Also shortened working times to fit everything into the time schedule.">
+      <option name="closed" value="true" />
+      <created>1760692765122</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1760692765122</updated>
+    </task>
+    <task id="LOCAL-00011" summary="chore(EnTe-tests-TS): Added all empty classes and sorted them into correct packages.&#10;I am aware of 20 warnings; please ignore them since they only show that all classes are currently empty and never being used.">
+      <option name="closed" value="true" />
+      <created>1760693902536</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1760693902536</updated>
+    </task>
+    <task id="LOCAL-00012" summary="feat(EnTe-tests-TS): Added Logger class to be able to print logs.">
+      <option name="closed" value="true" />
+      <created>1760695886070</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1760695886070</updated>
+    </task>
+    <task id="LOCAL-00013" summary="feat(EnTe-tests-TS): Wrote tests to logger class. Also cleared AppTest.java to avoid errors during compiling caused by not fitting tests. Finally, corrected pom.xml to use current version of junit.">
+      <option name="closed" value="true" />
+      <created>1760696642906</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1760696642906</updated>
+    </task>
+    <task id="LOCAL-00014" summary="feat(EnTe-tests-TS): Made Logger Tests green. Logger functional. Merging into main.">
+      <option name="closed" value="true" />
+      <created>1760697226284</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1760697226284</updated>
+    </task>
+    <task id="LOCAL-00015" summary="feat(EnTe-tests-TS): Removed unused import statements.">
+      <option name="closed" value="true" />
+      <created>1760697290264</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1760697290264</updated>
+    </task>
+    <task id="LOCAL-00016" summary="feat(EnTe-tests-TS): Added IO Tests">
+      <option name="closed" value="true" />
+      <created>1760698883736</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1760698883737</updated>
+    </task>
+    <task id="LOCAL-00017" summary="feat(EnTe-tests-TS): Finished IO Tests. Currently all tests are red.">
+      <option name="closed" value="true" />
+      <created>1760699193046</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1760699193046</updated>
+    </task>
+    <task id="LOCAL-00018" summary="feat(EnTe-tests-TS): Wrote test for File input (Method readFile). Test currently red.">
+      <option name="closed" value="true" />
+      <created>1760700207404</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1760700207404</updated>
+    </task>
+    <task id="LOCAL-00019" summary="feat(EnTe-tests-TS): Wrote input method for IO class. Tests are now all green.">
+      <option name="closed" value="true" />
+      <created>1760700533219</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1760700533220</updated>
+    </task>
+    <task id="LOCAL-00020" summary="feat(EnTe-tests-TS): Removed unused import statements and added Logger.error call to readFile Method.">
+      <option name="closed" value="true" />
+      <created>1760700590530</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1760700590530</updated>
+    </task>
+    <task id="LOCAL-00021" summary="feat(EnTe-tests-TS): Added input formatting test. Currently read since input formatting is not yet configured in the formatter.">
+      <option name="closed" value="true" />
+      <created>1760703418572</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1760703418572</updated>
+    </task>
+    <task id="LOCAL-00022" summary="feat(EnTe-tests-TS): Added test for checking if the sudoku even has the right format.">
+      <option name="closed" value="true" />
+      <created>1760703928967</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1760703928967</updated>
+    </task>
+    <task id="LOCAL-00023" summary="feat(EnTe-tests-TS): Put variables that are needed in multiple methods into instance variables.">
+      <option name="closed" value="true" />
+      <created>1760704981243</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1760704981243</updated>
+    </task>
+    <task id="LOCAL-00024" summary="docs(EnTe-tests-TS): Added comments to make code more readable">
+      <option name="closed" value="true" />
+      <created>1760705114011</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1760705114011</updated>
+    </task>
+    <task id="LOCAL-00025" summary="fix(EnTe-tests-TS): Added second constructor to Formatter.java to enable Dependency injection.TestImportFormatting() Test now green.">
+      <option name="closed" value="true" />
+      <created>1760705896894</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1760705896894</updated>
+    </task>
+    <task id="LOCAL-00026" summary="docs(EnTe-tests-TS): Changed UML Class Diagram to show current state of Formatter.java">
+      <option name="closed" value="true" />
+      <created>1760707014752</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1760707014752</updated>
+    </task>
+    <task id="LOCAL-00027" summary="fix(EnTe-tests-TS): after 1h I finally understood I needed to put the empty methods I wanted to use into Stats.java to be able to mock them. Did that, now only testExportFormatting is still wrong. Also exchanged assert to assertEquals, assertTrue or assertNull, whichever seemed appropriate, since I read its never correct to use just assert. Currently have 1 warning left concering assertEquals not liking me trying to compare List&lt;String&gt; and String; I'm on it.">
+      <option name="closed" value="true" />
+      <created>1760710004958</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1760710004958</updated>
+    </task>
+    <task id="LOCAL-00028" summary="fix(EnTe-tests-TS): I fixed the mistake from the commit before; now I'm appending the strings before comparing them, so I'll now write the method itself.">
+      <option name="closed" value="true" />
+      <created>1760710330696</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1760710330696</updated>
+    </task>
+    <task id="LOCAL-00029" summary="fix(EnTe-tests-TS): Removed unnessecary stubbing in FormatterTest.java, correctly implemented actual Method in Formatter.java. All Tests now green and ready to go.">
+      <option name="closed" value="true" />
+      <created>1760962416848</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1760962416848</updated>
+    </task>
+    <task id="LOCAL-00030" summary="fix(EnTe-tests-TS): BUG FIX: Added method signature for getSudokus in Stats.java">
+      <option name="closed" value="true" />
+      <created>1760964967029</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1760964967029</updated>
+    </task>
+    <task id="LOCAL-00031" summary="fix(EnTe-tests-TS): Changed method in stats to return List&lt;String&gt; instead of an Array.">
+      <option name="closed" value="true" />
+      <created>1760966333384</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1760966333384</updated>
+    </task>
+    <task id="LOCAL-00032" summary="fix(EnTe-write-TS): Fixed typo from tobi.">
+      <option name="closed" value="true" />
+      <created>1760971684279</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1760971684279</updated>
+    </task>
+    <task id="LOCAL-00033" summary="feat(EnTe-test-TS): Corrected FormatterTest and added the feature to return a grid instead of void.&#10;Wrote Tests for RulesLawyer.java.">
+      <option name="closed" value="true" />
+      <created>1761046240939</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1761046240939</updated>
+    </task>
+    <task id="LOCAL-00034" summary="chore(EnTe-write-TS): Ádded Logger Calls to Grid">
+      <option name="closed" value="true" />
+      <created>1761047687039</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1761047687039</updated>
+    </task>
+    <task id="LOCAL-00035" summary="feat(EnTe-write-TS): Fixed Rules Lawyer Test Errors.&#10;Now test fail bc RulesLawyer is not implemented yet.">
+      <option name="closed" value="true" />
+      <created>1761048219483</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1761048219483</updated>
+    </task>
+    <task id="LOCAL-00036" summary="feat(EnTe-write-TS): Fixed RulesLawyerTest.java. Test is now green. Was quite a hustle.">
+      <option name="closed" value="true" />
+      <created>1761049434398</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1761049434398</updated>
+    </task>
+    <task id="LOCAL-00037" summary="fix(EnTe-write-TS): Wanted to kill myself while rewriting the &quot;checkSolved&quot;-Method from RulesLawyer.java.&#10;Anyway, fixed some mistakes and I'm now using more of the grid API.">
+      <option name="closed" value="true" />
+      <created>1761052080751</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1761052080751</updated>
+    </task>
+    <task id="LOCAL-00038" summary="fix(EnTe-write-TS): IT FUCKING WORKS I'M THE GOD OF CODING HELL YEAH">
+      <option name="closed" value="true" />
+      <created>1761054283067</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1761054283067</updated>
+    </task>
+    <task id="LOCAL-00039" summary="fix(EnTe-write-TS): removed some unused import statements and stuff.">
+      <option name="closed" value="true" />
+      <created>1761054431256</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1761054431256</updated>
+    </task>
+    <task id="LOCAL-00040" summary="fix(EnTe-write-TS): This (hopefully) fixed an error in pipeline verification.">
+      <option name="closed" value="true" />
+      <created>1761054979916</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1761054979916</updated>
+    </task>
+    <task id="LOCAL-00041" summary="fix(EnTe-write-TS): This (hopefully) (really this time) fixed an error in pipeline verification.">
+      <option name="closed" value="true" />
+      <created>1761055061216</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1761055061216</updated>
+    </task>
+    <task id="LOCAL-00042" summary="fix(EnTe-write-TS): Fixed the previous issue, but directly found the next one.">
+      <option name="closed" value="true" />
+      <created>1761055170726</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1761055170726</updated>
+    </task>
+    <task id="LOCAL-00043" summary="fix(EnTe-write-TS): Okay, if I'm lucky this fixed it. Maybe. Or maybe not. I'm dead.">
+      <option name="closed" value="true" />
+      <created>1761055369315</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1761055369315</updated>
+    </task>
+    <task id="LOCAL-00044" summary="fix(EnTe-write-TS): [räuspert sich verschämt weil er die POM verkackt hat]">
+      <option name="closed" value="true" />
+      <created>1761055497076</created>
+      <option name="number" value="00044" />
+      <option name="presentableId" value="LOCAL-00044" />
+      <option name="project" value="LOCAL" />
+      <updated>1761055497076</updated>
+    </task>
+    <task id="LOCAL-00045" summary="fix(EnTe-write-TS): I think I fixed mRule being null.">
+      <option name="closed" value="true" />
+      <created>1761056603201</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1761056603201</updated>
+    </task>
+    <task id="LOCAL-00046" summary="fix(EnTe-write-TS): Added junit engine to the pom. This should, in theory, fix the problem we had with pipeline execution.">
+      <option name="closed" value="true" />
+      <created>1761119890935</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1761119890935</updated>
+    </task>
+    <task id="LOCAL-00047" summary="fix(EnTe-write-TS): Added Maven surefire Plugin to pom.">
+      <option name="closed" value="true" />
+      <created>1761120184945</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1761120184945</updated>
+    </task>
+    <task id="LOCAL-00048" summary="chore(EnTe-write-TS): Removed unused import statements, made variables local that did not need to be exemplar variables.">
+      <option name="closed" value="true" />
+      <created>1761121674308</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1761121674308</updated>
+    </task>
+    <task id="LOCAL-00049" summary="chore(EnTe-write-TS): Updated .gitignore to exclude .idea folder">
+      <option name="closed" value="true" />
+      <created>1761122363107</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1761122363107</updated>
+    </task>
+    <task id="LOCAL-00050" summary="feat(EnTe-write-TS): Added logger coloration and feature to further control if debug AND logs should be done or just logs or just debug.">
+      <option name="closed" value="true" />
+      <created>1761122822270</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
+      <option name="project" value="LOCAL" />
+      <updated>1761122822271</updated>
+    </task>
+    <task id="LOCAL-00051" summary="fix(EnTe-write-TS): added space between &quot;[DEBUG]&quot; and the message.">
+      <option name="closed" value="true" />
+      <created>1761122964437</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1761122964437</updated>
+    </task>
+    <option name="localTasksCounter" value="52" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="fix(EnTe-tests-TS): after 1h I finally understood I needed to put the empty methods I wanted to use into Stats.java to be able to mock them. Did that, now only testExportFormatting is still wrong. Also exchanged assert to assertEquals, assertTrue or assertNull, whichever seemed appropriate, since I read its never correct to use just assert. Currently have 1 warning left concering assertEquals not liking me trying to compare List&lt;String&gt; and String; I'm on it." />
+    <MESSAGE value="fix(EnTe-tests-TS): I fixed the mistake from the commit before; now I'm appending the strings before comparing them, so I'll now write the method itself." />
+    <MESSAGE value="fix(EnTe-tests-TS): Removed unnessecary stubbing in FormatterTest.java, correctly implemented actual Method in Formatter.java. All Tests now green and ready to go." />
+    <MESSAGE value="fix(EnTe-tests-TS): BUG FIX: Added method signature for getSudokus in Stats.java" />
+    <MESSAGE value="fix(EnTe-tests-TS): Changed method in stats to return List&lt;String&gt; instead of an Array." />
+    <MESSAGE value="fix(EnTe-write-TS): Fixed typo from tobi." />
+    <MESSAGE value="feat(EnTe-test-TS): Corrected FormatterTest and added the feature to return a grid instead of void.&#10;Wrote Tests for RulesLawyer.java." />
+    <MESSAGE value="chore(EnTe-write-TS): Ádded Logger Calls to Grid" />
+    <MESSAGE value="feat(EnTe-write-TS): Fixed Rules Lawyer Test Errors.&#10;Now test fail bc RulesLawyer is not implemented yet." />
+    <MESSAGE value="feat(EnTe-write-TS): Fixed RulesLawyerTest.java. Test is now green. Was quite a hustle." />
+    <MESSAGE value="fix(EnTe-write-TS): Wanted to kill myself while rewriting the &quot;checkSolved&quot;-Method from RulesLawyer.java.&#10;Anyway, fixed some mistakes and I'm now using more of the grid API." />
+    <MESSAGE value="fix(EnTe-write-TS): IT FUCKING WORKS I'M THE GOD OF CODING HELL YEAH" />
+    <MESSAGE value="fix(EnTe-write-TS): removed some unused import statements and stuff." />
+    <MESSAGE value="fix(EnTe-write-TS): This (hopefully) fixed an error in pipeline verification." />
+    <MESSAGE value="fix(EnTe-write-TS): This (hopefully) (really this time) fixed an error in pipeline verification." />
+    <MESSAGE value="fix(EnTe-write-TS): Fixed the previous issue, but directly found the next one." />
+    <MESSAGE value="fix(EnTe-write-TS): Okay, if I'm lucky this fixed it. Maybe. Or maybe not. I'm dead." />
+    <MESSAGE value="fix(EnTe-write-TS): [räuspert sich verschämt weil er die POM verkackt hat]" />
+    <MESSAGE value="fix(EnTe-write-TS): I think I fixed mRule being null." />
+    <MESSAGE value="fix(EnTe-write-TS): Added junit engine to the pom. This should, in theory, fix the problem we had with pipeline execution." />
+    <MESSAGE value="fix(EnTe-write-TS): Added Maven surefire Plugin to pom." />
+    <MESSAGE value="chore(EnTe-write-TS): Removed unused import statements, made variables local that did not need to be exemplar variables." />
+    <MESSAGE value="chore(EnTe-write-TS): Updated .gitignore to exclude .idea folder" />
+    <MESSAGE value="feat(EnTe-write-TS): Added logger coloration and feature to further control if debug AND logs should be done or just logs or just debug." />
+    <MESSAGE value="fix(EnTe-write-TS): added space between &quot;[DEBUG]&quot; and the message." />
+    <option name="LAST_COMMIT_MESSAGE" value="fix(EnTe-write-TS): added space between &quot;[DEBUG]&quot; and the message." />
+  </component>
+</project>
