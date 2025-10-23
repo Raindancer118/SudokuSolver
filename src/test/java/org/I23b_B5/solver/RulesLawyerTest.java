@@ -24,12 +24,13 @@ public class RulesLawyerTest {
     @Mock
     private IRule mRule;
 
+    private ArrayList<IRule> rules;
     private RulesLawyer mRulesLawyer;
 
     @BeforeEach
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-        ArrayList<IRule> rules = new ArrayList<>();
+        rules = new ArrayList<>();
         rules.add(mRule);
         mRulesLawyer = new RulesLawyer(rules, mGrid, mStats);
     }

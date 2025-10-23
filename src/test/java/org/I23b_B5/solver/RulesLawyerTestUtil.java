@@ -8,12 +8,13 @@ import static org.mockito.Mockito.when;
 
 public class RulesLawyerTestUtil {
     /*
-    This class mocks an entire Grid with all its Fields, Rows, Columns and NineBoxes.
-    It is used for testing the RulesLawyer class. Mocking it otherwise failed, which lead
-    me to creating this class to simply fake a grid.
+    I'm using this class as a util to mock an entire Grid object since I have to mock it for RulesLawyer tests.
+    I need to be able to access 81 mocked grid fields, so I need a fckin class for it.
+    Also, no, I'm not okay & please kill me.
+    Thanks for giving your attention to this incredibly important matter.
      */
 
-    // creating a mocked grid from a fixed sudoku string
+    // creating a mocked grid from a fixed sudoku string since I really don't want to make it dynamic rn
     public static Grid mockGrid() {
         String doneString = "0002123456789456789123789123456234567891567891234891234567345678912678912345912345678 gelöst";
         Grid mockGrid = mock(Grid.class);

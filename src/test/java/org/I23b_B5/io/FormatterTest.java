@@ -1,6 +1,7 @@
 package org.I23b_B5.io;
 
 import org.I23b_B5.cli.Logger;
+import org.I23b_B5.model.Grid;
 import org.I23b_B5.model.Stats;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -25,11 +26,15 @@ public class FormatterTest {
     private final String testOut = "test.out";
     private final Path testWrongSudokuPath = Path.of("wrong.in");
     private final String testInText = "0001030000000000195000008000060800060000400800001000020000060000280000419005000000070";
+    private final String testOutText = "0001030000000000195000008000060800060000400800001000020000060000280000419005000000070";
+    private final String wrongSudokuContent = "00010300000000001950000080000608000600004008000010000200000600002800004190050000000700000";
 
     @Mock
     private IO mIO;
     @Mock
     private Stats mStats;
+    @Mock
+    private Grid mGrid;
 
     @InjectMocks
     private Formatter mFormatter = new Formatter(mIO);
@@ -47,9 +52,7 @@ public class FormatterTest {
             Files.deleteIfExists(this.testWrongSudokuPath);
             Logger.debug("FormatterTest: Creating new test files for formatter test");
             Files.writeString(this.testIn, testInText);
-            String testOutText = "0001030000000000195000008000060800060000400800001000020000060000280000419005000000070";
             Files.writeString(Path.of(this.testOut), testOutText);
-            String wrongSudokuContent = "00010300000000001950000080000608000600004008000010000200000600002800004190050000000700000";
             Files.writeString(testWrongSudokuPath, wrongSudokuContent);
             Logger.debug("FormatterTest: Test files created");
         } catch (Exception e) {
@@ -96,7 +99,7 @@ public class FormatterTest {
         ArgumentCaptor<Path> pathCaptor = ArgumentCaptor.forClass(Path.class);
 
         Logger.debug("FormatterTest: Calling writeOutput method.");
-        mFormatter.writeOutput(testOut, mStats);
+        mFormatter.writeOutput(testOut, mGrid, mStats);
         verify(mIO).writeFile(dataCaptor.capture(), pathCaptor.capture());
         String capturedData = dataCaptor.getValue();
         Path capturedPath = pathCaptor.getValue();

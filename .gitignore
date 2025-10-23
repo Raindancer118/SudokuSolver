@@ -8,11 +8,11 @@ target/
 .idea/jarRepositories.xml
 .idea/compiler.xml
 .idea/libraries/
-.idea/shelf/
 *.iws
 *.iml
 *.ipr
-copilot.*
+/.idea/
+
 
 ### Eclipse ###
 .apt_generated
@@ -38,7 +38,3 @@ build/
 
 ### Mac OS ###
 .DS_Store
-
-### Other ###
-*.in
-*.out
