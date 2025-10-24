@@ -1,17 +1,13 @@
 package org.I23b_B5.cli;
 
-import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 import org.I23b_B5.io.Formatter;
 import org.I23b_B5.io.IO;
 import org.I23b_B5.model.Grid;
-import org.I23b_B5.model.GridStatus;
 import org.I23b_B5.model.Stats;
 import org.I23b_B5.solver.RulesLawyer;
 
@@ -21,7 +17,6 @@ public class Interacter {
     private final Stats stats;
     private final IO io;
     private final RulesLawyer rulesLawyer;
-
     private final Scanner scanner; // Zum Lesen von Benutzereingaben
     private final PrintStream out; // Zum Schreiben auf die Konsole
 
@@ -33,8 +28,6 @@ public class Interacter {
         this.stats = stats;
         this.io = io;
         this.rulesLawyer = rulesLawyer;
-
-        // Zuweisen der Konsolen-Streams
         this.scanner = new Scanner(inputStream);
         this.out = printStream;
 
@@ -42,8 +35,28 @@ public class Interacter {
     }
 
     public void startInteractiveLoop() {
-        // Platzhalter: Die tatsächliche Schleifenlogik wird erst später implementiert.
+        out.println("Sudoku-Löser. Verfügbare Befehle: 'solve <in> <out>', 'stats', 'exit'.");
+
+        while (this.running) {
+            // Prüfen, ob eine Eingabe vorhanden ist (wichtig für Tests)
+            if (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+
+                // Leere Zeilen ignorieren
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
+                // Befehl verarbeiten
+                handleCommand(line);
+            } else {
+                // Wenn keine Eingaben mehr kommen (z.B. Test-Stream am Ende), Schleife beenden.
+                this.running = false;
+            }
+        }
+        out.println("Anwendung wird beendet.");
     }
+
 
 
     public void handleCommand(String commandLine) {
@@ -76,6 +89,7 @@ public class Interacter {
         String[] puzzleLines = allPuzzlesString.split("\n");
 
         for (String line : puzzleLines) {
+            // Ignoriere Zeilen, die kein gültiges Rätsel sind (Test 'EmptyFile')
             if (line.trim().length() < 85) continue;
 
             // 3a. Rätsel parsen
@@ -83,22 +97,28 @@ public class Interacter {
             String sudokuData = line.substring(4);
             Grid grid = new Grid(sudokuData);
 
-            // 3b. Rätsel lösen (DEINE NEUE LÖSUNG)
-            // Wir übergeben 'stats' direkt an den Solver.
-            rulesLawyer.solve(grid, stats); //
+            // 3b. Rätsel lösen (übergibt Stats zum Zählen)
+            rulesLawyer.solve(grid, stats);
 
-            // 3c. Regeln zählen (passiert jetzt INNEN)
+            // 3c. Regeln wurden intern gezählt.
 
             // 3d. & 3e. Ergebnis in Stats speichern
-            GridStatus status = grid.getStatus(); // (Zwingend nötiger Getter)
-            String solvedData = grid.toString();
-            String resultLine = sudokuNr + solvedData + " " + status.toString();
+            // KORREKTUR: Wir holen den String-Status, nicht GridStatus
+            String status = grid.getStatus();
+            String solvedData = grid.toString(); // Annahme: toString() gibt 81 Ziffern
 
-            stats.addSudoku(resultLine); // (Methode deines Kollegen)
+            // Format laut Anforderung [cite: 68-69]
+            String resultLine = sudokuNr + solvedData + " " + status;
+
+            // KORREKTUR: Name der Stats-Methode
+            stats.saveSudoku(resultLine);
+
+            // WICHTIG: Auch die Zähler (gelöst, etc.) aktualisieren
+            stats.recordStatus(status);
         }
 
         // 4. Finale Datei schreiben
-        formatter.writeOutput(outputPath, stats); // (Methode deines Kollegen)
+        formatter.writeOutput(outputPath, stats);
     }
 
 
