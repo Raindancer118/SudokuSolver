@@ -5,9 +5,7 @@ import org.I23b_B5.model.Grid;
 import org.I23b_B5.solver.IRule;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 public class HiddenPairRule implements IRule {
     @Override
