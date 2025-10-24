@@ -85,8 +85,8 @@ public class HiddenPairRuleTest {
         when(field3.getValue()).thenReturn(0);
         // Jeder Kandidat kommt mindestens zweimal vor.
         when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(2, 7, 5)));
-        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2, 7, 6)));
-        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 6)));
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2, 6)));
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(2, 5, 6)));
 
         when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3});
         when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
