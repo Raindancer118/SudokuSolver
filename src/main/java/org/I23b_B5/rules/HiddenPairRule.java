@@ -5,6 +5,7 @@ import org.I23b_B5.model.Grid;
 import org.I23b_B5.solver.IRule;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 
 public class HiddenPairRule implements IRule {
@@ -53,7 +54,7 @@ public class HiddenPairRule implements IRule {
                     }
 
                 }
-                if (locations1.size() == 2 && locations1.equals(locations2)) {
+                if (locations1.size() == 2 && new HashSet<>(locations1).equals(new HashSet<>(locations2))) {
                     Field field1 = locations1.get(0);
                     Field field2 = locations1.get(1);
 
