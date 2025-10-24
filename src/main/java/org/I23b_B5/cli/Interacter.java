@@ -84,7 +84,7 @@ public class Interacter {
 
     public void processSolveCommand(String inputPath, String outputPath) {
 
-        // 1. & 2. Datei lesen und aufteilen
+        //Datei lesen und aufteilen
         String allPuzzlesString = io.readFile(Paths.get(inputPath));
         String[] puzzleLines = allPuzzlesString.split("\n");
 
@@ -92,32 +92,29 @@ public class Interacter {
             // Ignoriere Zeilen, die kein gültiges Rätsel sind (Test 'EmptyFile')
             if (line.trim().length() < 85) continue;
 
-            // 3a. Rätsel parsen
+            //Rätsel parsen
             String sudokuNr = line.substring(0, 4);
             String sudokuData = line.substring(4);
-            Grid grid = new Grid(sudokuData);
+            Grid grid = new Grid(sudokuNr, sudokuData);
 
-            // 3b. Rätsel lösen (übergibt Stats zum Zählen)
+            //Rätsel lösen (übergibt Stats zum Zählen)
             rulesLawyer.solve(grid, stats);
 
-            // 3c. Regeln wurden intern gezählt.
+            //Regeln wurden intern gezählt.
 
-            // 3d. & 3e. Ergebnis in Stats speichern
-            // KORREKTUR: Wir holen den String-Status, nicht GridStatus
+            //Ergebnis in Stats speichern
             String status = grid.getStatus();
             String solvedData = grid.toString(); // Annahme: toString() gibt 81 Ziffern
 
             // Format laut Anforderung [cite: 68-69]
             String resultLine = sudokuNr + solvedData + " " + status;
 
-            // KORREKTUR: Name der Stats-Methode
             stats.saveSudoku(resultLine);
 
-            // WICHTIG: Auch die Zähler (gelöst, etc.) aktualisieren
             stats.recordStatus(status);
         }
 
-        // 4. Finale Datei schreiben
+        //Finale Datei schreiben
         formatter.writeOutput(outputPath, stats);
     }
 
