@@ -42,7 +42,7 @@ public class HiddenPairRule implements IRule {
                 List<Field> locations2 = new ArrayList<>(); // Felder mit candidate2
 
                 for (Field field : group) {
-                    if (field != null && field.getValue() == 0 && field.showCandidates().contains(candidate1)) {
+                    if (field != null && field.getValue() == 0) {
                         List<Integer> candidates = field.showCandidates();
                         if (candidates.contains(candidate1)) {
                             locations1.add(field);
