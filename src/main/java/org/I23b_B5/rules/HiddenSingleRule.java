@@ -11,8 +11,6 @@ public class HiddenSingleRule implements IRule {
     public int apply(Grid grid) {
         int totalChangesMade = 0; //Zähler der änderungen.
 
-        // Iteriere durch alle Gruppen, um die Mocks im Test zu verwenden
-
         // Reihen prüfen
         for (int i = 0; i < 9; i++) {
             totalChangesMade += findHiddenSingleAndIsolateInGroup(grid.getRow(i));
