@@ -38,22 +38,21 @@ public class Formatter {
         io.writeFile(output, Path.of(filename));
     }
 
-    public void getInput (Path path) {
+    public Grid getInput (Path path) {
         Logger.debug("------ Formatter: getInput("+path.toString()+") ------");
         String input = io.readFile(path);
         Logger.debug("Formatter: Read input: " + input + " from file.");
-        if (input.length() != 85) {
-            Logger.error("Formatter: Input length is incorrect. Expected 85 characters but got " + input.length());
-            this.sudoku = null;
-            this.number = null;
-            Logger.debug("Formatter: Set both number and sudoku to null. Ending method.");
-            return;
-        }
         this.number = input.substring(0, 4);
         Logger.debug("Formatter: Number has been formatted to: " + this.number);
         this.sudoku = input.substring(4);
         Logger.debug("Formatter: Sudoku has been formatted to: " + this.sudoku);
+        Grid returnGrid = new Grid(this.number,this.sudoku);
+        if (input.length() != 85) {
+            Logger.error("Formatter: Input length is incorrect. Expected 85 characters but got " + input.length());
+            returnGrid.setStatus(2);
+        }
         Logger.debug("");
+        return returnGrid;
     }
 
     public String getNumber() {

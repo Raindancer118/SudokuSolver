@@ -40,6 +40,7 @@ classDiagram
       +getNineBox(int)  Array~Field~
       +checkSolved() Boolean
       +calculateBox(int, int) int
+      +setStatus(int)
     }
 
     class Field {
