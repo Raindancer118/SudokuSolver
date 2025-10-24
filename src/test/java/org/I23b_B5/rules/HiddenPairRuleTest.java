@@ -144,7 +144,6 @@ public class HiddenPairRuleTest {
         when(field1.getValue()).thenReturn(3);
         when(field2.getValue()).thenReturn(0);
         when(field3.getValue()).thenReturn(0);
-        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(3)));
         when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2, 7)));
         when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 3, 4)));
 
