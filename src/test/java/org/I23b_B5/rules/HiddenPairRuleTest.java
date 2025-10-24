@@ -75,7 +75,7 @@ public class HiddenPairRuleTest {
 
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
-
+    // Test für negativen Fall: Es gibt kein HiddenPair. Regel darf nichts verändern.
     @Test
     void apply_WhenNoHiddenPairExist_ShouldDoNothing() {
         //ARRANGE
@@ -103,5 +103,37 @@ public class HiddenPairRuleTest {
         verify(field3, never()).removeCandidate(anyInt());
 
         assertEquals(0, changes, "Wenn kein HiddenSingle existieren, darf es keine Änderungen geben.");
+    }
+
+    // Test für den Grenzfall: Ein Hidden Pair wird gefunden, aber die Zielfelder
+    // enthalten bereits NUR die Kandidaten des Paares.
+    // Die Regel darf nichts tun.
+    @Test
+    void apply_WhenHiddenPairFoundButFieldsAlreadyClean_ShouldDoNothing() {
+        //ARRANGE
+        // Field 1 und 2 bilden ein Hidden Pair haben aber keine anderen Kandidaten.
+        when(field1.getValue()).thenReturn(0);
+        when(field2.getValue()).thenReturn(0);
+        when(field3.getValue()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(3 ,9)));
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 9)));
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 4)));
+
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3});
+        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(field3, never()).removeCandidate(anyInt());
+
+        assertEquals(0, changes, "Keine Änderung erwartet, da die Zielfelder keine anderen Kandidaten haben.");
     }
 }
