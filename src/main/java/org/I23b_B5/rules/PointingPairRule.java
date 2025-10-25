@@ -20,6 +20,29 @@ public class PointingPairRule {
             //Loop through all NineBoxes
             Field[] currentNineBox = grid.getNineBox(i);
             HashMap<Integer, List<Field>> fieldsSortedByCandidate = sortFieldsByCandidate(currentNineBox);
+
+            for(int j=1;j<=9;j++){
+                //Loop through all candidates of currentNineBox/fieldsSortedByCandidate
+                if (fieldsSortedByCandidate.containsKey(j)) {
+                    List<Field> fields = fieldsSortedByCandidate.get(j);
+                    if(fields.size() == 2){
+                        //if a Candidate has 2 fields or if 2 fields have the same candidate
+                        Field field1 = fields.get(0);
+                        Field field2 = fields.get(1);
+                        if(field1.getRow() == field2.getRow()){
+                            Field[] fieldsToRemove = grid.getRow(field1.getColumn());
+                        }
+                        if(field1.getColumn() == field2.getColumn()){
+                            Field[] fieldsToRemove = grid.getColumn(field1.getColumn());
+                            totalChangesMade+=removeCandidate(fieldsToRemove,j,field1,field2);
+
+                        }
+                    }
+                }
+
+            }
+
+
         }
 
 
@@ -38,7 +61,8 @@ public class PointingPairRule {
                     int currentCandidate = candidates.get(k);
                     if (fieldsSortedByCandidate.containsKey(currentCandidate)) {
                         fieldsSortedByCandidate.get(currentCandidate).add(currentField);
-                    } else {
+                    }
+                    else {
                         List<Field> newFieldArray = new ArrayList<>();
                         newFieldArray.add(currentField);
                         fieldsSortedByCandidate.put(currentCandidate, newFieldArray);
@@ -50,10 +74,16 @@ public class PointingPairRule {
     }
 
 
-    private int removeCandidate(Field[] fields, int candidate) {
+
+    private int removeCandidate(Field[] fields, int candidate, Field dontRemove1,  Field dontRemove2) {
         int ChangesMade = 0;
         for(int i = 0; i < fields.length; i++) {
+            // Loop through fields
             Field currentField = fields[i];
+            if (currentField.equals(dontRemove1) || currentField.equals(dontRemove2)) {
+                break;
+            }
+
             List<Integer> fieldCandidates = currentField.showCandidates();
             for (int j = 0; j < fieldCandidates.size(); j++) {
                 if (fieldCandidates.get(j) == candidate) {
