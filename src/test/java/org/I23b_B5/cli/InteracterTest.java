@@ -1,9 +1,9 @@
 package org.I23b_B5.cli;
 
 import org.I23b_B5.io.Formatter;
-import org.I23b_B5.io.IO;
 import org.I23b_B5.model.Grid;
 import org.I23b_B5.solver.RulesLawyer;
+import org.I23b_B5.solver.IRule;
 import org.I23b_B5.model.Stats;
 import org.junit.jupiter.api.BeforeEach;
 import org.mockito.ArgumentCaptor;
@@ -16,6 +16,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.ByteArrayInputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -24,8 +26,10 @@ public class InteracterTest {
 
     @Mock private Formatter formatterMock;
     @Mock private Stats statsMock;
-    @Mock private IO ioMock;
     @Mock private RulesLawyer rulesLawyerMock;
+    @Mock private Grid gridMock1;
+    @Mock private Grid gridMock2;
+    @Mock private ArrayList<IRule> rulesListMock;
 
     private ByteArrayOutputStream outputStream;
     private PrintStream consoleOut;
@@ -37,159 +41,116 @@ public class InteracterTest {
         outputStream = new ByteArrayOutputStream();
         consoleOut = new PrintStream(outputStream);
 
-        interacter = new Interacter(formatterMock, statsMock, ioMock, rulesLawyerMock, new ByteArrayInputStream("".getBytes()), consoleOut);
+        interacter = new Interacter(formatterMock, statsMock, rulesLawyerMock, rulesListMock, new ByteArrayInputStream("".getBytes()), consoleOut);
     }
-    //Testet die Hauptschleife der Anwendung.
-    //Simuliert eine vollständige Benutzersitzung mit mehreren Befehlen.
+
     @Test
     public void testStartInteractiveLoop() {
-        // 1. Arrange: Bereite eine Befehlssequenz vor
+        // 1. Arrange
         String inputCommands =
                 "stats\n" +
                         "solve a.in b.out\n" +
                         "exit\n";
 
-        // Erstelle einen Interacter, der mit diesen Befehlen gespeist wird
+        // KORREKTUR: Übergibt die rulesListMock an den Konstruktor
         ByteArrayInputStream inputStream = new ByteArrayInputStream(inputCommands.getBytes());
-        interacter = new Interacter(formatterMock, statsMock, ioMock, rulesLawyerMock, inputStream, consoleOut);
+        interacter = new Interacter(formatterMock, statsMock, rulesLawyerMock, rulesListMock, inputStream, consoleOut);
 
         // Mocke das Verhalten für alle erwarteten Aufrufe
         when(statsMock.formatSummary()).thenReturn("Statistik-Zusammenfassung");
-        when(ioMock.readFile(Paths.get("a.in"))).thenReturn("0001" + "0".repeat(81)); // Eine Zeile
+        List<Grid> gridList = List.of(gridMock1);
+        when(formatterMock.getInput(Paths.get("a.in"))).thenReturn(gridList); // Annahme: Formatter gibt List<Grid> zurück
 
-        // 2. Act: Starte die Hauptschleife
+        //Act
         interacter.startInteractiveLoop();
 
-        // 3. Assert: Überprüfe, ob alle Befehle in der Kette ausgeführt wurden
-
-        // Wurde "stats" ausgeführt?
+        //Assert
         verify(statsMock, times(1)).formatSummary();
-        assertTrue(outputStream.toString().contains("Statistik-Zusammenfassung"));
+        verify(formatterMock, times(1)).getInput(Paths.get("a.in"));
 
-        // Wurde "solve" ausgeführt?
-        verify(ioMock, times(1)).readFile(Paths.get("a.in"));
-        verify(rulesLawyerMock, times(1)).solve(any(Grid.class), eq(statsMock));
-        verify(statsMock, times(1)).saveSudoku(anyString());
+        verify(rulesLawyerMock, times(1)).solve();
+
         verify(formatterMock, times(1)).writeOutput("b.out", statsMock);
-
-        // Wurde "exit" ausgeführt? (Keine weiteren Interaktionen)
-        verifyNoMoreInteractions(ioMock, rulesLawyerMock, formatterMock);
+        verifyNoMoreInteractions(rulesLawyerMock); // Prüft nur den Mock, nicht die intern erstellten Instanzen
     }
-    @Test
-    public void testPrintStatsOutput() {
-        String expectedSummary =
-                "3 Sudokus\n"
-                        + "1 gelöst\n"
-                        + "1 nicht gelöst\n"
-                        + "1 fehlerhaft\n"
-                        + "500 Regelanwendungen";
-        when(statsMock.formatSummary()).thenReturn(expectedSummary);
 
-        interacter.printStats();
-        verify(statsMock, times(1)).formatSummary();
-        String actualOutput = outputStream.toString().trim();
-        assertEquals(expectedSummary, actualOutput, "Die Ausgabe sollte exakt der formatierten Statistik entsprechen.");
-    }
     @Test
     public void testHandleCommand_Solve_OrchestratesProcess() {
+        // ... (Arrange bleibt gleich, mockt formatter.getInput) ...
         final String inputPathStr = "sudoku.in";
         final String outputPathStr = "output.out";
-        // Simuliere eine Datei mit ZWEI Zeilen
-        final String puzzleLine1 = "0001" + "0".repeat(81);
-        final String puzzleLine2 = "0002" + "0".repeat(81);
-        final String fileContent = puzzleLine1 + "\n" + puzzleLine2;
-        when(ioMock.readFile(any(Path.class))).thenReturn(fileContent);
-        // Mocke io.readFile
-        interacter.handleCommand("solve " + inputPathStr + " " + outputPathStr);
-        // (Annahme: new Grid() funktioniert)
+        List<Grid> returnedGrids = List.of(gridMock1, gridMock2);
+        when(formatterMock.getInput(any(Path.class))).thenReturn(returnedGrids); // Annahme: Formatter gibt List<Grid> zurück
 
-        // 1. Datei gelesen?
+
+        interacter.handleCommand("solve " + inputPathStr + " " + outputPathStr);
+
+        //Input gerufen?
         ArgumentCaptor<Path> pathCaptor = ArgumentCaptor.forClass(Path.class);
-        verify(ioMock, times(1)).readFile(pathCaptor.capture());
+        verify(formatterMock, times(1)).getInput(pathCaptor.capture());
         assertEquals(inputPathStr, pathCaptor.getValue().toString());
 
-        // Gelöst? (Prüfen, ob solve mit dem Grid UND den Stats aufgerufen wurde)
-        verify(rulesLawyerMock, times(2)).solve(any(Grid.class), eq(statsMock));
+        // Solve für BEIDE Grids gerufen? (Parameterlos)
+        // (Impliziert, dass intern zwei Instanzen erstellt wurden)
+        verify(rulesLawyerMock, times(2)).solve();
 
-        // Regeln gezählt?
-        verify(statsMock, never()).addRuleCount(anyInt());
-
-        // Sudokus in Stats gespeichert?
-        verify(statsMock, times(2)).saveSudoku(anyString());
-
-        // Status gespeichert?
-        verify(statsMock, times(2)).recordStatus(anyString());
-
-        // Finale Datei geschrieben? (EIN Mal am Ende)
+        //Output gerufen?
         verify(formatterMock, times(1)).writeOutput(eq(outputPathStr), eq(statsMock));
     }
 
+    @Test
+    public void testPrintStatsOutput() {
+        String expectedSummary = "Statistik-Text";
+        when(statsMock.formatSummary()).thenReturn(expectedSummary);
 
-    //Testet 'solve' mit einer leeren Eingabedatei.
+        interacter.printStats();
+
+        verify(statsMock, times(1)).formatSummary();
+        assertEquals(expectedSummary.trim(), outputStream.toString().trim());
+    }
+
+
     @Test
     public void testHandleCommand_Solve_EmptyFile() {
-        // 1. Arrange
         final String inputPathStr = "empty.in";
         final String outputPathStr = "output.out";
-
-        when(ioMock.readFile(any(Path.class))).thenReturn(""); // Leerer String
-
-        // 2. Act
+        when(formatterMock.getInput(any(Path.class))).thenReturn(new ArrayList<Grid>()); // Annahme: Formatter gibt List<Grid> zurück
         interacter.handleCommand("solve " + inputPathStr + " " + outputPathStr);
 
-        // 3. Assert
-        verify(ioMock, times(1)).readFile(any(Path.class)); // Datei wird gelesen
+        verify(formatterMock, times(1)).getInput(any(Path.class));
 
-        // ABER: Es wird nie versucht, etwas zu lösen oder zu speichern
-        verify(rulesLawyerMock, never()).solve(any(Grid.class), any(Stats.class));
-        verify(statsMock, never()).saveSudoku(anyString());
+        verify(rulesLawyerMock, never()).solve(); // <-- KORREKTUR
 
-        // Die (leere) Ausgabedatei wird trotzdem am Ende geschrieben
         verify(formatterMock, times(1)).writeOutput(eq(outputPathStr), eq(statsMock));
     }
 
     //Testet 'solve' mit ungültiger Anzahl von Argumenten.
     @Test
     public void testHandleCommand_Solve_InvalidArguments() {
-        // 1. Act
         interacter.handleCommand("solve onlyOneArgument");
-
-        // 2. Assert
-        // Es sollte eine Fehlermeldung ausgegeben werden
         assertTrue(outputStream.toString().contains("Fehler"));
-
-        // Es darf kein Lese- oder Schreibvorgang gestartet werden
-        verifyNoMoreInteractions(ioMock, rulesLawyerMock, statsMock, formatterMock);
+        verifyNoMoreInteractions(rulesLawyerMock, statsMock, formatterMock);
     }
 
     //Testet einen unbekannten Befehl.
     @Test
     public void testHandleCommand_UnknownCommand() {
-        // 1. Act
         interacter.handleCommand("blablabla");
-
-        // 2. Assert
         assertTrue(outputStream.toString().contains("Unbekannter Befehl"));
-        verifyNoMoreInteractions(ioMock, rulesLawyerMock, statsMock, formatterMock);
+        verifyNoMoreInteractions(rulesLawyerMock, statsMock, formatterMock);
     }
-
 
     @Test
     public void testHandleCommand_Stats() {
         when(statsMock.formatSummary()).thenReturn("Test Summary");
         interacter.handleCommand("stats");
-        // Testet, ob die Delegation an statsMock.formatSummary() auslöst wurde.
         verify(statsMock, times(1)).formatSummary();
-        // Keine weiteren Aufrufe notwendig, da der Output in testPrintStatsOutput geprüft wird.
+        assertTrue(outputStream.toString().contains("Test Summary"));
     }
 
     @Test
     public void testHandleCommand_Exit() {
         interacter.handleCommand("exit");
-        // Da wir das private 'running'-Flag nicht direkt prüfen können (Test First),
-        // Wir prüfen, dass der Interacter keine weiteren Aktionen ausführt.
-        verifyNoMoreInteractions(formatterMock);
-        verifyNoMoreInteractions(statsMock);
-        // Bei der Implementierung in Interacter.java muss 'handleCommand("exit") das private 'running = false' setzen, um diesen Test sinnvoll zu machen.
+        verifyNoMoreInteractions(formatterMock, statsMock, rulesLawyerMock);
     }
 }
