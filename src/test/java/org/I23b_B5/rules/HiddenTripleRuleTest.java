@@ -1,4 +1,80 @@
 package org.I23b_B5.rules;
 
+import org.I23b_B5.model.Field;
+import org.I23b_B5.model.Grid;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.ArrayList;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.AdditionalMatchers.not;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
 public class HiddenTripleRuleTest {
+
+    @Mock
+    private Grid mockGrid;
+
+    @Mock
+    private Field field1, field2, field3, field4, field5;
+
+    @InjectMocks
+    HiddenTripleRule rule;
+
+    // Test für den positiven Fall: Drei Felder haben mehrere Kandidaten, ein Kandidat kann
+    // aber nirgendwo anders in der Zeile, der Spalte oder dem Block sein.
+    @Test
+    void apply_WhenHiddenTripleExist_ShouldRemoveOthers() {
+        //ARRANGE
+        // Verhalten der Fields definieren.
+        when(field1.getValue()).thenReturn(0);
+        when(field2.getValue()).thenReturn(0);
+        when(field3.getValue()).thenReturn(0);
+        when(field4.getValue()).thenReturn(0);
+        when(field5.getValue()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 4, 8))); // Enthält das triple 1, 4, 8.
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 4, 8, 9))); // Enthält das triple 1, 4, 8.
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 4, 8))); // Enthält nur das triple 1, 4, 8.
+        when(field4.showCandidates()).thenReturn(new ArrayList<>(Set.of(2, 3, 5))); // Enthält nicht das triple 1, 4, 8.
+        when(field5.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 6, 7))); // Enthält ebenfalls nicht das triple 1, 4, 8.
+        // Verhalten des Grids simulieren.
+        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3, field4, field5});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(0, 0)).thenReturn(0);
+        when(mockGrid.getNineBox(0)).thenReturn(new Field[]{});
+
+        // Erfolgreiches entfernen simulieren.
+        when(field1.removeCandidate(2)).thenReturn(true);
+        when(field2.removeCandidate(9)).thenReturn(true);
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        // Regel muss 2 und 9 aus Field1 entfernt haben.
+        verify(field1).removeCandidate(2);
+        verify(field1, never()).removeCandidate(1);
+        verify(field1, never()).removeCandidate(4);
+        verify(field1, never()).removeCandidate(8);
+        // Regel muss aus Field2 nur 5 entfernt haben.
+        verify(field2).removeCandidate(9);
+        verify(field2, never()).removeCandidate(1);
+        verify(field2, never()).removeCandidate(4);
+        verify(field2, never()).removeCandidate(8);
+        // Regel darf aus Field3, Field4 und Field5 nichts entfernt haben.
+        verify(field3, never()).removeCandidate(anyInt());
+        verify(field4, never()).removeCandidate(anyInt());
+        verify(field5, never()).removeCandidate(anyInt());
+
+        assertEquals(2, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
+    }
 }
