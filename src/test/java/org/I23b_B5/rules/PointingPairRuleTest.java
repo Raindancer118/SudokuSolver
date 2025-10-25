@@ -52,6 +52,7 @@ public class PointingPairRuleTest {
         lenient().when(field3.getRow()).thenReturn(6);
         lenient().when(field3.getColumn()).thenReturn(0);
         lenient().when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(3,4,7,8)));
+        lenient().when(field3.removeCandidate(4)).thenReturn(true);
 
         //setup mockGrid
         //getNineBox setup
@@ -94,6 +95,7 @@ public class PointingPairRuleTest {
     public void apply_WhenNoPointingPairExist_ShouldDoNothing(){
         //field1 and field2 are in the same 9 block but neither in the same row nor in the same column
         //Setup field1
+        lenient().when(field1.getValue()).thenReturn(0);
         lenient().when(field1.getRow()).thenReturn(0);
         lenient().when(field1.getColumn()).thenReturn(2);
         lenient().when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1,4,7)));
@@ -109,6 +111,7 @@ public class PointingPairRuleTest {
         lenient().when(field3.getRow()).thenReturn(6);
         lenient().when(field3.getColumn()).thenReturn(0);
         lenient().when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(3,4,7,8)));
+
 
         //setup mockGrid
         //getNineBox setup

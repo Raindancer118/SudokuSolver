@@ -12,7 +12,7 @@ public class PointingPairRule {
     public int apply(Grid grid) {
         int totalChangesMade = 0; //Zähler der änderungen.
         // 9block druchgehen
-        // jedes Feld in eine Map packen mit dem Kandidaten als key. Map besteht aus key: Kandidat und value: Field Arraylist
+        // jedes Feld in eine Map packen mit dem Kandidaten als key. Map besteht aus key: Kandidat und value: Field List
         // jeden Kandidaten auf 2 felder überprüfen und dann auf identische reihe oder feld. (2 als variable setzten und eine PontingRule klasse bauen die dann an Pair und Triple erbt).
         // den Kandidaten aus der Reihe/Spalte entfernen.
 
@@ -87,9 +87,12 @@ public class PointingPairRule {
             List<Integer> fieldCandidates = currentField.showCandidates();
             for (int j = 0; j < fieldCandidates.size(); j++) {
                 if (fieldCandidates.get(j) == candidate) {
-                    currentField.removeCandidate(candidate);
-                    ChangesMade++;
-                    break;
+                    if (currentField.removeCandidate(candidate) == true){
+                        ChangesMade++;
+                        break;
+                    }
+
+
                 }
 
             }
