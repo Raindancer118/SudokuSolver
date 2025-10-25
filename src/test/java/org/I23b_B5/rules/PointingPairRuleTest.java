@@ -10,6 +10,7 @@ import org.mockito.Mock;
 import java.util.ArrayList;
 import java.util.Set;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.AdditionalMatchers.not;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
@@ -67,11 +68,13 @@ public class PointingPairRuleTest {
 
 
         //Testing
-        rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid);
 
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3).removeCandidate(4);
+
+        assertEquals(1, changes);
 
     }
     @Test
@@ -114,18 +117,15 @@ public class PointingPairRuleTest {
 
 
         //Testing
-        rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid);
 
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
 
+        assertEquals(0, changes);
+
     }
-
-
-
-
-
 
 
 }
