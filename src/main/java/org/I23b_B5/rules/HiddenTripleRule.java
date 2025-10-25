@@ -7,6 +7,6 @@ public class HiddenTripleRule implements IRule {
     @Override
     public int apply(Grid grid) {
         int totalChangesMade = 0; //Zähler der änderungen.
+        return totalChangesMade;
     }
-    return totalChangesMade;
 }
