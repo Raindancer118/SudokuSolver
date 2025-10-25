@@ -30,7 +30,8 @@ public class PointingPairRule {
                         Field field1 = fields.get(0);
                         Field field2 = fields.get(1);
                         if(field1.getRow() == field2.getRow()){
-                            Field[] fieldsToRemove = grid.getRow(field1.getColumn());
+                            Field[] fieldsToRemove = grid.getRow(field1.getRow());
+                            totalChangesMade+=removeCandidate(fieldsToRemove,j,field1,field2);
                         }
                         if(field1.getColumn() == field2.getColumn()){
                             Field[] fieldsToRemove = grid.getColumn(field1.getColumn());
