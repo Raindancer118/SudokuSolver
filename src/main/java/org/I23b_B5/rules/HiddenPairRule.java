@@ -58,16 +58,16 @@ public class HiddenPairRule implements IRule {
                     Field field1 = locations1.get(0);
                     Field field2 = locations1.get(1);
 
-                    List<Integer> candidatesInA = new ArrayList<>(field1.showCandidates());
-                    for (int candi : candidatesInA) {
+                    List<Integer> candidatesIn1 = new ArrayList<>(field1.showCandidates());
+                    for (int candi : candidatesIn1) {
                         if (candi != candidate1 && candi != candidate2) {
                             if(field1.removeCandidate(candi)){
                                 changesInGroup++;
                             }
                         }
                     }
-                    List<Integer> candidatesInB = new ArrayList<>(field2.showCandidates());
-                    for (int candi : candidatesInB) {
+                    List<Integer> candidatesIn2 = new ArrayList<>(field2.showCandidates());
+                    for (int candi : candidatesIn2) {
                         if (candi != candidate1 && candi != candidate2) {
                             if(field2.removeCandidate(candi)){
                                 changesInGroup++;
