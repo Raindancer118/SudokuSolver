@@ -28,7 +28,7 @@ public class PointingTripleRuleTest {
     private Field field1, field2, field3,  field4;
 
     @InjectMocks
-    PointingPairRule rule;
+    PointingTripleRule rule;
 
 
     @Test
