@@ -103,7 +103,7 @@ public class HiddenPairRuleTest {
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
 
-        assertEquals(0, changes, "Wenn kein HiddenSingle existieren, darf es keine Änderungen geben.");
+        assertEquals(0, changes, "Wenn kein HiddenPair existieren, darf es keine Änderungen geben.");
     }
 
     // Test für den Grenzfall: Ein Hidden Pair wird gefunden, aber die Zielfelder
