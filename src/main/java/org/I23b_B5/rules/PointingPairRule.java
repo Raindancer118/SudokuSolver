@@ -1,6 +1,9 @@
 package org.I23b_B5.rules;
 
+import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+
+import java.util.List;
 
 public class PointingPairRule {
 
@@ -13,6 +16,22 @@ public class PointingPairRule {
 
 
         return totalChangesMade;
+    }
+    private void removeCandidate(Field[] fields, int candidate) {
+        for(int i = 0; i < fields.length; i++) {
+            Field currentField = fields[i];
+            List<Integer> fieldCandidates = currentField.showCandidates();
+            for (int j = 0; j < fieldCandidates.size(); j++) {
+                if (fieldCandidates.get(j) == candidate) {
+                    currentField.removeCandidate(j);
+                    break;
+                }
+
+            }
+
+        }
+
+
     }
 
 
