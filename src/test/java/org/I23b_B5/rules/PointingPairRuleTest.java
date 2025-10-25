@@ -3,10 +3,17 @@ package org.I23b_B5.rules;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 
-import static org.mockito.Mockito.mock;
+import java.util.ArrayList;
+import java.util.Set;
+
+import static org.mockito.AdditionalMatchers.not;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.verify;
 
 public class PointingPairRuleTest {
 
@@ -21,15 +28,102 @@ public class PointingPairRuleTest {
     HiddenSingleRule rule;
 
 
+    @Test
+    public void apply_WhenPointingPairExist_ShouldRemoveOthers(){
+        //All fields are in Column 0 with two of them in the same 9 block and all have candidate 4
+        //Setup field1
+        when(field1.getValue()).thenReturn(0);
+        when(field1.getRow()).thenReturn(0);
+        when(field1.getColumn()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1,4,7)));
 
-    public void apply_WhenPointingPairExist(){
+        //Setup field2
+        when(field2.getValue()).thenReturn(0);
+        when(field2.getRow()).thenReturn(1);
+        when(field2.getColumn()).thenReturn(0);
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2,4,8)));
+
+        //Setup field3
+        when(field3.getValue()).thenReturn(0);
+        when(field3.getRow()).thenReturn(6);
+        when(field3.getColumn()).thenReturn(0);
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(3,4,7,8)));
+
+        //setup mockGrid
+        //getNineBox setup
+        when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2});
+        when(mockGrid.getNineBox(6)).thenReturn(new Field[]{field3});
+        when(mockGrid.getNineBox(argThat(i -> i != 0 && i != 6))).thenReturn(new Field[]{});
+
+        //getNineBox setup
+        when(mockGrid.getColumn(0)).thenReturn(new Field[]{field1, field2, field3});
+        when(mockGrid.getColumn(not(eq(0)))).thenReturn(new Field[]{});
+
+        //getNineBox setup
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1});
+        when(mockGrid.getRow(1)).thenReturn(new Field[]{field2});
+        when(mockGrid.getRow(6)).thenReturn(new Field[]{field3});
+        when(mockGrid.getNineBox(argThat(i -> i != 0 && i != 6 && i != 1))).thenReturn(new Field[]{});
 
 
+        //Testing
+        rule.apply(mockGrid);
 
-
-
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(field3).removeCandidate(4);
 
     }
+    @Test
+    public void apply_WhenNoPointingPairExist_ShouldDoNothing(){
+        //field1 and field2 are in the same 9 block but neither in the same row nor in the same column
+        //Setup field1
+        when(field1.getValue()).thenReturn(0);
+        when(field1.getRow()).thenReturn(0);
+        when(field1.getColumn()).thenReturn(2);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1,4,7)));
+
+        //Setup field2
+        when(field2.getValue()).thenReturn(0);
+        when(field2.getRow()).thenReturn(1);
+        when(field2.getColumn()).thenReturn(0);
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2,4,8)));
+
+        //Setup field3
+        when(field3.getValue()).thenReturn(0);
+        when(field3.getRow()).thenReturn(6);
+        when(field3.getColumn()).thenReturn(0);
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(3,4,7,8)));
+
+        //setup mockGrid
+        //getNineBox setup
+        when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2});
+        when(mockGrid.getNineBox(6)).thenReturn(new Field[]{field3});
+        when(mockGrid.getNineBox(argThat(i -> i != 0 && i != 6))).thenReturn(new Field[]{});
+
+        //getNineBox setup
+        when(mockGrid.getColumn(0)).thenReturn(new Field[]{ field2, field3});
+        when(mockGrid.getColumn(2)).thenReturn(new Field[]{ field1});
+        when(mockGrid.getColumn(argThat(i -> i != 0 && i != 2))).thenReturn(new Field[]{});
+
+        //getNineBox setup
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1});
+        when(mockGrid.getRow(1)).thenReturn(new Field[]{field2});
+        when(mockGrid.getRow(6)).thenReturn(new Field[]{field3});
+        when(mockGrid.getNineBox(argThat(i -> i != 0 && i != 6 && i != 1))).thenReturn(new Field[]{});
+
+
+        //Testing
+        rule.apply(mockGrid);
+
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(field3, never()).removeCandidate(anyInt());
+
+    }
+
+
+
 
 
 
