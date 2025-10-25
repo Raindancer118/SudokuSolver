@@ -4,8 +4,10 @@ import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
 import java.util.Set;
@@ -16,6 +18,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.verify;
 
+@ExtendWith(MockitoExtension.class)
 public class PointingPairRuleTest {
 
 
@@ -26,7 +29,7 @@ public class PointingPairRuleTest {
     private Field field1, field2, field3;
 
     @InjectMocks
-    HiddenSingleRule rule;
+    PointingPairRule rule;
 
 
     @Test
@@ -54,17 +57,27 @@ public class PointingPairRuleTest {
         //getNineBox setup
         when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2});
         when(mockGrid.getNineBox(6)).thenReturn(new Field[]{field3});
-        when(mockGrid.getNineBox(argThat(i -> i != 0 && i != 6))).thenReturn(new Field[]{});
 
-        //getNineBox setup
+        for (int i = 0; i <9; i++){
+            if (i != 0 && i != 6){
+                when(mockGrid.getNineBox(i)).thenReturn(new Field[]{});
+            }
+        }
+
+        //getColumn setup
         when(mockGrid.getColumn(0)).thenReturn(new Field[]{field1, field2, field3});
         when(mockGrid.getColumn(not(eq(0)))).thenReturn(new Field[]{});
 
-        //getNineBox setup
+        //getRow setup
         when(mockGrid.getRow(0)).thenReturn(new Field[]{field1});
         when(mockGrid.getRow(1)).thenReturn(new Field[]{field2});
         when(mockGrid.getRow(6)).thenReturn(new Field[]{field3});
-        when(mockGrid.getNineBox(argThat(i -> i != 0 && i != 6 && i != 1))).thenReturn(new Field[]{});
+        for (int i = 0; i <9; i++){
+            if (i != 0 && i != 6 && i != 1){
+                when(mockGrid.getRow(i)).thenReturn(new Field[]{});
+            }
+        }
+
 
 
         //Testing
@@ -102,18 +115,18 @@ public class PointingPairRuleTest {
         //getNineBox setup
         when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2});
         when(mockGrid.getNineBox(6)).thenReturn(new Field[]{field3});
-        when(mockGrid.getNineBox(argThat(i -> i != 0 && i != 6))).thenReturn(new Field[]{});
+        when(mockGrid.getNineBox(argThat((Integer i) -> i != 0 && i != 6))).thenReturn(new Field[]{});
 
-        //getNineBox setup
+        //getColumn setup
         when(mockGrid.getColumn(0)).thenReturn(new Field[]{ field2, field3});
         when(mockGrid.getColumn(2)).thenReturn(new Field[]{ field1});
-        when(mockGrid.getColumn(argThat(i -> i != 0 && i != 2))).thenReturn(new Field[]{});
+        when(mockGrid.getColumn(argThat((Integer i) -> i != 0 && i != 2))).thenReturn(new Field[]{});
 
-        //getNineBox setup
+        //getRow setup
         when(mockGrid.getRow(0)).thenReturn(new Field[]{field1});
         when(mockGrid.getRow(1)).thenReturn(new Field[]{field2});
         when(mockGrid.getRow(6)).thenReturn(new Field[]{field3});
-        when(mockGrid.getNineBox(argThat(i -> i != 0 && i != 6 && i != 1))).thenReturn(new Field[]{});
+        when(mockGrid.getNineBox(argThat((Integer i) -> i != 0 && i != 6 && i != 1))).thenReturn(new Field[]{});
 
 
         //Testing
