@@ -77,4 +77,35 @@ public class HiddenTripleRuleTest {
 
         assertEquals(2, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
+
+    // Test für negativen Fall: Es gibt kein HiddenTriple. Regel darf nichts tun.
+    @Test
+    void apply_WhenNoHiddenTripleExist_ShouldDoNothing() {
+        //ARRANGE
+        when(field1.getValue()).thenReturn(0);
+        when(field2.getValue()).thenReturn(0);
+        when(field3.getValue()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 4))); // Enthält 1 und 4.
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 3, 8))); // Enthält 1 und 8.
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(4, 5, 8))); // Enthält 4 und 8.
+        when(field4.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 6))); // Enthält 1
+
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3, field4});
+        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(field3, never()).removeCandidate(anyInt());
+        verify(field4, never()).removeCandidate(anyInt());
+
+        assertEquals(0, changes, "Wenn kein HiddenSingle existieren, darf es keine Änderungen geben.");
+    }
 }
