@@ -81,13 +81,13 @@ public class PointingPairRule {
             // Loop through fields
             Field currentField = fields[i];
             if (currentField.equals(dontRemove1) || currentField.equals(dontRemove2)) {
-                break;
+                continue;
             }
 
             List<Integer> fieldCandidates = currentField.showCandidates();
             for (int j = 0; j < fieldCandidates.size(); j++) {
                 if (fieldCandidates.get(j) == candidate) {
-                    currentField.removeCandidate(j);
+                    currentField.removeCandidate(candidate);
                     ChangesMade++;
                     break;
                 }
