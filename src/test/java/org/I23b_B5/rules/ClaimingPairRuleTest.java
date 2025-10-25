@@ -1,5 +1,6 @@
 package org.I23b_B5.rules;
 
+import org.I23b_B5.rules.ClaimingPairRule;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 import org.junit.jupiter.api.BeforeEach;
@@ -154,7 +155,7 @@ public class ClaimingPairRuleTest {
      * Testet den Fall, dass keine Claiming-Situation vorliegt (Kandidaten in versch. Boxen).
      */
     @Test
-    public void apply_WhenNoClaimingSituationExists_ShouldDoNothing(){
+    public void apply_WhenNoClaimingSituationExists_ShouldDoNothing() {
         // Zeile 0 hat Kandidat '4' in (0,0) [Box 0] und (0,3) [Box 1]
 
         lenient().when(fieldR0C0.getValue()).thenReturn(0);
