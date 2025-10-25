@@ -65,7 +65,7 @@ public class HiddenTripleRuleTest {
         verify(field1, never()).removeCandidate(1);
         verify(field1, never()).removeCandidate(4);
         verify(field1, never()).removeCandidate(8);
-        // Regel muss aus Field2 nur 5 entfernt haben.
+        // Regel muss aus Field2 nur 9 entfernt haben.
         verify(field2).removeCandidate(9);
         verify(field2, never()).removeCandidate(1);
         verify(field2, never()).removeCandidate(4);
@@ -106,7 +106,7 @@ public class HiddenTripleRuleTest {
         verify(field3, never()).removeCandidate(anyInt());
         verify(field4, never()).removeCandidate(anyInt());
 
-        assertEquals(0, changes, "Wenn kein HiddenTriple existieren, darf es keine Änderungen geben.");
+        assertEquals(0, changes, "Wenn kein HiddenTriple existiert, darf es keine Änderungen geben.");
     }
 
     // Test für den Grenzfall: Ein Hidden Triple wird gefunden, aber die Zielfelder
@@ -141,5 +141,35 @@ public class HiddenTripleRuleTest {
         verify(field4, never()).removeCandidate(anyInt());
 
         assertEquals(0, changes, "Keine Änderung erwartet, da die Zielfelder keine anderen Kandidaten haben.");
+    }
+
+    // Test für Grenzfall: HiddenTriple ist gefunden, aber Wert ist im anderen Feld nicht mehr verfügbar.
+    @Test
+    void apply_WhenHiddenTripleFoundButFieldAlreadySolved_ShouldDoNothing() {
+        //ARRANGE
+        when(field1.getValue()).thenReturn(1);
+        when(field2.getValue()).thenReturn(0);
+        when(field3.getValue()).thenReturn(0);
+        when(field4.getValue()).thenReturn(0);
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 4, 8)));
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(4, 8, 9)));
+        when(field4.showCandidates()).thenReturn(new ArrayList<>(Set.of(2, 3, 5)));
+
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3, field4});
+        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(field3, never()).removeCandidate(anyInt());
+        verify(field4, never()).removeCandidate(anyInt());
+
+        assertEquals(0, changes, "Keine Änderung erwartet, da das Zielfeld bereits gelöst ist.");
     }
 }
