@@ -107,7 +107,7 @@ public class HiddenPairRuleTest {
     }
 
     // Test für den Grenzfall: Ein Hidden Pair wird gefunden, aber die Zielfelder
-    // enthalten bereits NUR die Kandidaten des Paares.
+    // enthalten bereits nur die Kandidaten des Paares.
     // Die Regel darf nichts tun.
     @Test
     void apply_WhenHiddenPairFoundButFieldsAlreadyClean_ShouldDoNothing() {
