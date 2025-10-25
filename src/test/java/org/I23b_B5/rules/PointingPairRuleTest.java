@@ -36,45 +36,45 @@ public class PointingPairRuleTest {
     public void apply_WhenPointingPairExist_ShouldRemoveOthers(){
         //All fields are in Column 0 with two of them in the same 9 block and all have candidate 4
         //Setup field1
-        when(field1.getValue()).thenReturn(0);
-        when(field1.getRow()).thenReturn(0);
-        when(field1.getColumn()).thenReturn(0);
-        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1,4,7)));
+        lenient().when(field1.getValue()).thenReturn(0);
+        lenient().when(field1.getRow()).thenReturn(0);
+        lenient().when(field1.getColumn()).thenReturn(0);
+        lenient().when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1,4,7)));
 
         //Setup field2
-        when(field2.getValue()).thenReturn(0);
-        when(field2.getRow()).thenReturn(1);
-        when(field2.getColumn()).thenReturn(0);
-        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2,4,8)));
+        lenient().when(field2.getValue()).thenReturn(0);
+        lenient().when(field2.getRow()).thenReturn(1);
+        lenient().when(field2.getColumn()).thenReturn(0);
+        lenient().when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2,4,8)));
 
         //Setup field3
-        when(field3.getValue()).thenReturn(0);
-        when(field3.getRow()).thenReturn(6);
-        when(field3.getColumn()).thenReturn(0);
-        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(3,4,7,8)));
+        lenient().when(field3.getValue()).thenReturn(0);
+        lenient().when(field3.getRow()).thenReturn(6);
+        lenient().when(field3.getColumn()).thenReturn(0);
+        lenient().when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(3,4,7,8)));
 
         //setup mockGrid
         //getNineBox setup
-        when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2});
-        when(mockGrid.getNineBox(6)).thenReturn(new Field[]{field3});
+        lenient().when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2});
+        lenient().when(mockGrid.getNineBox(6)).thenReturn(new Field[]{field3});
 
         for (int i = 0; i <9; i++){
             if (i != 0 && i != 6){
-                when(mockGrid.getNineBox(i)).thenReturn(new Field[]{});
+                lenient().when(mockGrid.getNineBox(i)).thenReturn(new Field[]{});
             }
         }
 
         //getColumn setup
-        when(mockGrid.getColumn(0)).thenReturn(new Field[]{field1, field2, field3});
-        when(mockGrid.getColumn(not(eq(0)))).thenReturn(new Field[]{});
+        lenient().when(mockGrid.getColumn(0)).thenReturn(new Field[]{field1, field2, field3});
+        lenient().when(mockGrid.getColumn(not(eq(0)))).thenReturn(new Field[]{});
 
         //getRow setup
-        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1});
-        when(mockGrid.getRow(1)).thenReturn(new Field[]{field2});
-        when(mockGrid.getRow(6)).thenReturn(new Field[]{field3});
+        lenient().when(mockGrid.getRow(0)).thenReturn(new Field[]{field1});
+        lenient().when(mockGrid.getRow(1)).thenReturn(new Field[]{field2});
+        lenient().when(mockGrid.getRow(6)).thenReturn(new Field[]{field3});
         for (int i = 0; i <9; i++){
             if (i != 0 && i != 6 && i != 1){
-                when(mockGrid.getRow(i)).thenReturn(new Field[]{});
+                lenient().when(mockGrid.getRow(i)).thenReturn(new Field[]{});
             }
         }
 
@@ -94,39 +94,52 @@ public class PointingPairRuleTest {
     public void apply_WhenNoPointingPairExist_ShouldDoNothing(){
         //field1 and field2 are in the same 9 block but neither in the same row nor in the same column
         //Setup field1
-        when(field1.getValue()).thenReturn(0);
-        when(field1.getRow()).thenReturn(0);
-        when(field1.getColumn()).thenReturn(2);
-        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1,4,7)));
+        lenient().when(field1.getRow()).thenReturn(0);
+        lenient().when(field1.getColumn()).thenReturn(2);
+        lenient().when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1,4,7)));
 
         //Setup field2
-        when(field2.getValue()).thenReturn(0);
-        when(field2.getRow()).thenReturn(1);
-        when(field2.getColumn()).thenReturn(0);
-        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2,4,8)));
+        lenient().when(field2.getValue()).thenReturn(0);
+        lenient().when(field2.getRow()).thenReturn(1);
+        lenient().when(field2.getColumn()).thenReturn(0);
+        lenient().when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2,4,8)));
 
         //Setup field3
-        when(field3.getValue()).thenReturn(0);
-        when(field3.getRow()).thenReturn(6);
-        when(field3.getColumn()).thenReturn(0);
-        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(3,4,7,8)));
+        lenient().when(field3.getValue()).thenReturn(0);
+        lenient().when(field3.getRow()).thenReturn(6);
+        lenient().when(field3.getColumn()).thenReturn(0);
+        lenient().when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(3,4,7,8)));
 
         //setup mockGrid
         //getNineBox setup
-        when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2});
-        when(mockGrid.getNineBox(6)).thenReturn(new Field[]{field3});
-        when(mockGrid.getNineBox(argThat((Integer i) -> i != 0 && i != 6))).thenReturn(new Field[]{});
+        lenient().when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2});
+        lenient().when(mockGrid.getNineBox(6)).thenReturn(new Field[]{field3});
+
+        for (int i = 0; i <9; i++){
+            if (i != 0 && i != 6){
+                lenient().when(mockGrid.getNineBox(i)).thenReturn(new Field[]{});
+            }
+        }
 
         //getColumn setup
-        when(mockGrid.getColumn(0)).thenReturn(new Field[]{ field2, field3});
-        when(mockGrid.getColumn(2)).thenReturn(new Field[]{ field1});
-        when(mockGrid.getColumn(argThat((Integer i) -> i != 0 && i != 2))).thenReturn(new Field[]{});
+        lenient().when(mockGrid.getColumn(0)).thenReturn(new Field[]{ field2, field3});
+        lenient().when(mockGrid.getColumn(2)).thenReturn(new Field[]{ field1});
+
+        for (int i = 0; i <9; i++){
+            if (i != 0 && i != 2){
+                lenient().when(mockGrid.getColumn(i)).thenReturn(new Field[]{});
+            }
+        }
 
         //getRow setup
-        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1});
-        when(mockGrid.getRow(1)).thenReturn(new Field[]{field2});
-        when(mockGrid.getRow(6)).thenReturn(new Field[]{field3});
-        when(mockGrid.getNineBox(argThat((Integer i) -> i != 0 && i != 6 && i != 1))).thenReturn(new Field[]{});
+        lenient().when(mockGrid.getRow(0)).thenReturn(new Field[]{field1});
+        lenient().when(mockGrid.getRow(1)).thenReturn(new Field[]{field2});
+        lenient().when(mockGrid.getRow(6)).thenReturn(new Field[]{field3});
+        for (int i = 0; i <9; i++){
+            if (i != 0 && i != 6 && i != 1){
+                lenient().when(mockGrid.getRow(i)).thenReturn(new Field[]{});
+            }
+        }
 
 
         //Testing
