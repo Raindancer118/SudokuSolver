@@ -2,13 +2,16 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.solver.IRule;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
-abstract public class PointingRule {
+abstract public class PointingRule implements IRule {
+
+    abstract public int apply(Grid grid);
 
     protected HashMap<Integer, List<Field>> sortFieldsByCandidate(Field[] nineBox){
         HashMap<Integer, List<Field>> fieldsSortedByCandidate = new HashMap<>();

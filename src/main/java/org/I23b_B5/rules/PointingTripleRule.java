@@ -33,11 +33,11 @@ public class PointingTripleRule extends PointingRule {
                         List<Field> dontRemove = new ArrayList<>(Arrays.asList(field1, field2, field3));
                         //if a Candidate has 3 fields or if 3 fields have the same candidate
 
-                        if(field1.getRow() == field2.getRow()){
+                        if(field1.getRow() == field2.getRow() && field2.getRow() == field3.getRow() && field1.getRow() == field3.getRow()){
                             Field[] fieldsToRemove = grid.getRow(field1.getRow());
                             totalChangesMade+=removeCandidate(fieldsToRemove,j,dontRemove);
                         }
-                        if(field1.getColumn() == field2.getColumn()){
+                        if(field1.getColumn() == field2.getColumn()  && field2.getColumn() == field3.getColumn() && field1.getColumn() == field3.getColumn()){
                             Field[] fieldsToRemove = grid.getColumn(field1.getColumn());
                             totalChangesMade+=removeCandidate(fieldsToRemove,j,dontRemove);
 
