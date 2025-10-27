@@ -32,7 +32,7 @@ public class PointingTripleRuleTest {
 
 
     @Test
-    public void apply_WhenPointingPairExistInColumn_ShouldRemoveOthers(){
+    public void apply_WhenPointingTripleExistInColumn_ShouldRemoveOthers(){
         //All fields are in Column 0 with two of them in the same 9 block and all have candidate 4
         //Setup field1
         lenient().when(field1.getValue()).thenReturn(0);
@@ -101,8 +101,8 @@ public class PointingTripleRuleTest {
 
 
     @Test
-    public void apply_WhenPointingPairExistInRow_ShouldRemoveOthers(){
-        //All fields are in Column 0 with two of them in the same 9 block and all have candidate 4
+    public void apply_WhenPointingTripleExistInRow_ShouldRemoveOthers(){
+        //All fields are in Row 0 with two of them in the same 9 block and all have candidate 4
         //Setup field1
         lenient().when(field1.getValue()).thenReturn(0);
         lenient().when(field1.getRow()).thenReturn(0);
@@ -173,8 +173,8 @@ public class PointingTripleRuleTest {
 
 
     @Test
-    public void apply_WhenNoPointingPairExist_ShouldDoNothing(){
-        //field1 and field2 are in the same 9 block but neither in the same row nor in the same column
+    public void apply_WhenNoPointingTripleExist_ShouldDoNothing(){
+        //field1, field2 and field3 are in the same 9 block but neither in the same row nor in the same column
         //Setup field1
         lenient().when(field1.getValue()).thenReturn(0);
         lenient().when(field1.getRow()).thenReturn(0);

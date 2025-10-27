@@ -95,7 +95,7 @@ public class PointingPairRuleTest {
 
     @Test
     public void apply_WhenPointingPairExistInRow_ShouldRemoveOthers(){
-        //All fields are in Column 0 with two of them in the same 9 block and all have candidate 4
+        //All fields are in Row 0 with two of them in the same 9 block and all have candidate 4
         //Setup field1
         lenient().when(field1.getValue()).thenReturn(0);
         lenient().when(field1.getRow()).thenReturn(0);
