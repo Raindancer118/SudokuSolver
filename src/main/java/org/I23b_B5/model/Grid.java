@@ -32,6 +32,10 @@ public class Grid {
 
     }
 
+    public String getStatus(){
+        return this.status;
+    }
+
     public Field getField(int row, int column) {
         Logger.debug("------ Grid: getField(Row: " + row + ", Column: " + column + ") ------");
         return sudokuFelder[row][column];

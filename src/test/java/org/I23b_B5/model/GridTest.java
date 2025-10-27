@@ -149,5 +149,15 @@ public class GridTest {
         assertEquals(5, returnBox);
     }
 
+    @Test
+    public void statusTest(){
+        gridToTest.setStatus(0);
+        assertEquals(gridToTest.getStatus(), "nicht gelöst");
+        gridToTest.setStatus(1);
+        assertEquals(gridToTest.getStatus(), "gelöst");
+        gridToTest.setStatus(2);
+        assertEquals(gridToTest.getStatus(), "fehlerhaft");
+
+    }
 
 }
