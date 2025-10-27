@@ -31,10 +31,10 @@ public class NakedTripleRuleTest {
     @InjectMocks
     private NakedTripleRule rule;
 
-    // Test für den positiven Fall: Drei Felder bilden ein Naked Triple {1, 5, 8}.
+    // Test für den positiven Fall: Drei Felder bilden ein Naked Triple in der Zeile {1, 5, 8}.
     // Die Regel entfernt die Triple-Kandidaten korrekt aus anderen Feldern der Gruppe.
     @Test
-    void apply_WhenNakedTripleExists_ShouldRemoveCandidatesFromOtherFields() {
+    void apply_WhenNakedTripleExistsInRow_ShouldRemoveCandidatesFromOtherFields() {
         //ARRANGE
         // Verhalten der Fields definieren.
         when(field1.getValue()).thenReturn(0);
@@ -52,6 +52,52 @@ public class NakedTripleRuleTest {
         when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3, otherField1, otherField2});
         when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+
+        // Erfolgreiches entfernen simulieren.
+        when(otherField1.removeCandidate(1)).thenReturn(true);
+        when(otherField2.removeCandidate(5)).thenReturn(true);
+        when(otherField2.removeCandidate(8)).thenReturn(true);
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein
+        verify(otherField1).removeCandidate(1);
+        verify(otherField2).removeCandidate(5);
+        verify(otherField2).removeCandidate(8);
+
+        // Die Felder des Triples selbst dürfen nicht verändert werden!
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(field3, never()).removeCandidate(anyInt());
+
+        assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
+    }
+
+    // Test für den positiven Fall: Drei Felder bilden ein Naked Triple in der Zeile {1, 5, 8}.
+    // Die Regel entfernt die Triple-Kandidaten korrekt aus anderen Feldern der Gruppe.
+    @Test
+    void apply_WhenNakedTripleExistsInCol_ShouldRemoveCandidatesFromOtherFields() {
+        //ARRANGE
+        // Verhalten der Fields definieren.
+        when(field1.getValue()).thenReturn(0);
+        when(field2.getValue()).thenReturn(0);
+        when(field3.getValue()).thenReturn(0);
+        when(otherField1.getValue()).thenReturn(0);
+        when(otherField2.getValue()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 5)));
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 8)));
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 8)));
+        when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 3, 4)));
+        when(otherField2.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 6, 7, 8)));
+
+        // Verhalten des Grids simulieren.
+        when(mockGrid.getColumn(0)).thenReturn(new Field[]{field1, field2, field3, otherField1, otherField2});
+        when(mockGrid.getColumn(not(eq(0)))).thenReturn(new Field[]{});
+        when(mockGrid.getRow(anyInt())).thenReturn(new Field[]{});
         when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
         when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
