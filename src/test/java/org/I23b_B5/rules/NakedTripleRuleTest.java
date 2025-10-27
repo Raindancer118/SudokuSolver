@@ -174,5 +174,40 @@ public class NakedTripleRuleTest {
 
         assertEquals(0, changes, "Keine Änderung darf gemeldet werden, wenn Kandidaten schon entfernt waren.");
     }
+
+     // Testfall: Prüft, ob Felder mit einem festen Wert (gelöste Felder) bei der
+     // Suche nach potenziellen Naked Triples korrekt ignoriert werden.
+    @Test
+    void apply_WhenPotentialTripleIncludesSolvedField_ShouldIgnoreSolvedField() {
+        // ARRANGE
+        // Fields Simulieren.
+        // field1 ist gelöst.
+        when(field1.getValue()).thenReturn(9); // Gelöstes Feld
+        when(field2.getValue()).thenReturn(0); // Leeres Feld
+        when(field3.getValue()).thenReturn(0); // Leeres Feld
+        when(otherField1.getValue()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(9)));
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 5)));
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 8)));
+        when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 5, 8)));
+
+        // Grid Simulieren.
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3, otherField1});
+        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+
+        // ACT
+        int changes = rule.apply(mockGrid);
+
+        // ASSERT
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(field3, never()).removeCandidate(anyInt());
+        verify(otherField1, never()).removeCandidate(anyInt());
+
+        assertEquals(0, changes, "Keine Änderungen sollten gemacht werden, da gelöste Felder bei der Triple-Erkennung ignoriert werden müssen.");
+    }
 }
 
