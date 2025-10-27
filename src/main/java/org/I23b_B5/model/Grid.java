@@ -3,12 +3,22 @@ package org.I23b_B5.model;
 
 import org.I23b_B5.cli.Logger;
 
+/**
+ * The type Grid.
+ * Manages Sudoku grid and interactions with the grid
+ */
 public class Grid {
     private Field[][] sudokuFelder;
     private boolean solved;
     private String sudokuNr;
     private String status;
 
+    /**
+     * Instantiates a new Grid.
+     *
+     * @param sudokuNr the sudoku nr
+     * @param sudoku   the sudoku
+     */
     public Grid(String sudokuNr, String sudoku) {
         Logger.debug("------ Grid-Constructor (SudokuNr: " + sudokuNr + ", Sudoku: " + sudoku + " ------");
         this.sudokuNr = sudokuNr;
@@ -32,15 +42,33 @@ public class Grid {
 
     }
 
+    /**
+     * Get status string.
+     *
+     * @return the string
+     */
     public String getStatus(){
         return this.status;
     }
 
+    /**
+     * Gets field.
+     *
+     * @param row    the row
+     * @param column the column
+     * @return the field
+     */
     public Field getField(int row, int column) {
         Logger.debug("------ Grid: getField(Row: " + row + ", Column: " + column + ") ------");
         return sudokuFelder[row][column];
     }
 
+    /**
+     * Get row field [ ].
+     *
+     * @param row the row
+     * @return the field [ ]
+     */
     public Field[] getRow(int row) {
         Logger.debug("------ Grid: getRow(Row: " + row + ") ------");
         Field[] outputRow = new Field[9];
@@ -50,6 +78,12 @@ public class Grid {
         return outputRow;
     }
 
+    /**
+     * Get column field [ ].
+     *
+     * @param column the column
+     * @return the field [ ]
+     */
     public Field[] getColumn(int column) {
         Logger.debug("------ Grid: getColumn(Row: " + column + ") ------");
         Field[] outputColumn = new Field[9];
@@ -59,6 +93,12 @@ public class Grid {
         return outputColumn;
     }
 
+    /**
+     * Get nine box field [ ].
+     *
+     * @param boxNumber the box number
+     * @return the field [ ]
+     */
     public Field[] getNineBox(int boxNumber) {
         Logger.debug("------ Grid: getNineBox(BoxNumber: " + boxNumber + ") ------");
         Field[] outputNineBox = new Field[9];
@@ -81,6 +121,11 @@ public class Grid {
     return outputNineBox;
     }
 
+    /**
+     * Check solved boolean.
+     *
+     * @return the boolean
+     */
     public Boolean checkSolved() {
         Logger.debug("------ Grid: checkSolved() ------");
         for (int i = 0; i < 9; i++) {
@@ -98,6 +143,11 @@ public class Grid {
         return true;
     }
 
+    /**
+     * Sets status.
+     *
+     * @param statusCode the status code
+     */
     public void setStatus(int statusCode) {
         Logger.debug("------ Grid: setStatus(Status: " + statusCode + ") ------");
         switch (statusCode) {
@@ -117,6 +167,13 @@ public class Grid {
     }
 
 
+    /**
+     * Calculate box int.
+     *
+     * @param row    the row
+     * @param column the column
+     * @return the int
+     */
     public int calculateBox(int row, int column) {
         Logger.debug("------ Grid: calculateBox(Row: " + row + ", Column: " + column + ") ------");
         int boxRow = row / 3;

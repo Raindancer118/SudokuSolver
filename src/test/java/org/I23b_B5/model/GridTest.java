@@ -132,10 +132,20 @@ public class GridTest {
     //Test Method that checks for 0 in the grid
     // Expect outcome: False
     @Test
-    public void checkSolvedTest() {
+    public void checkSolvedTest_False() {
         assertFalse(gridToTest.checkSolved());
     }
-
+    //Test Method that checks for 0 in the grid
+    // Expect outcome: True
+    @Test
+    public void checkSolvedTest_True() {
+//                       Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
+        String Sudoku = "134657928 672195431 958234761 819763542 426879351 785921613 361547289 247419815 593824176";
+        String sudokuNr = "0001";
+        Sudoku = Sudoku.replace(" ", "");
+        Grid gridToTest = new Grid(sudokuNr, Sudoku);
+        assertTrue(gridToTest.checkSolved());
+    }
     @Test
     public void calculateBox() {
 
