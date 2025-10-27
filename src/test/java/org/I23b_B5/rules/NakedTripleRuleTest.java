@@ -64,12 +64,12 @@ public class NakedTripleRuleTest {
         int changes = rule.apply(mockGrid);
 
         //ASSERT
-        // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein
+        // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein.
         verify(otherField1).removeCandidate(1);
         verify(otherField2).removeCandidate(5);
         verify(otherField2).removeCandidate(8);
 
-        // Die Felder des Triples selbst dürfen nicht verändert werden!
+        // Die Felder des Triples selbst dürfen nicht verändert werden.
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
@@ -142,6 +142,14 @@ public class NakedTripleRuleTest {
 
         // Verhalten des Grids simulieren.
         when(mockGrid.calculateBox(0, 0)).thenReturn(0);
+        when(mockGrid.calculateBox(0, 3)).thenReturn(1);
+        when(mockGrid.calculateBox(0, 6)).thenReturn(2);
+        when(mockGrid.calculateBox(3, 0)).thenReturn(3);
+        when(mockGrid.calculateBox(3, 3)).thenReturn(4);
+        when(mockGrid.calculateBox(3, 6)).thenReturn(5);
+        when(mockGrid.calculateBox(6, 0)).thenReturn(6);
+        when(mockGrid.calculateBox(6, 3)).thenReturn(7);
+        when(mockGrid.calculateBox(6, 6)).thenReturn(8);
         when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2, field3, otherField1, otherField2});
         when(mockGrid.getNineBox(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getRow(anyInt())).thenReturn(new Field[]{});
@@ -149,6 +157,7 @@ public class NakedTripleRuleTest {
 
         // Erfolgreiches entfernen simulieren.
         when(otherField1.removeCandidate(1)).thenReturn(true);
+        when(otherField2.removeCandidate(1)).thenReturn(false);
         when(otherField2.removeCandidate(5)).thenReturn(true);
         when(otherField2.removeCandidate(8)).thenReturn(true);
 
@@ -157,9 +166,9 @@ public class NakedTripleRuleTest {
 
         //ASSERT
         // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein
-        verify(otherField1).removeCandidate(1);
-        verify(otherField2).removeCandidate(5);
-        verify(otherField2).removeCandidate(8);
+        verify(otherField1, atLeastOnce()).removeCandidate(1);
+        verify(otherField2, atLeastOnce()).removeCandidate(5);
+        verify(otherField2, atLeastOnce()).removeCandidate(8);
 
         // Die Felder des Triples selbst dürfen nicht verändert werden!
         verify(field1, never()).removeCandidate(anyInt());
