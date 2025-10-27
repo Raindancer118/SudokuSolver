@@ -57,6 +57,7 @@ public class NakedTripleRuleTest {
 
         // Erfolgreiches entfernen simulieren.
         when(otherField1.removeCandidate(1)).thenReturn(true);
+        when(otherField2.removeCandidate(1)).thenReturn(false);
         when(otherField2.removeCandidate(5)).thenReturn(true);
         when(otherField2.removeCandidate(8)).thenReturn(true);
 
@@ -103,6 +104,7 @@ public class NakedTripleRuleTest {
 
         // Erfolgreiches entfernen simulieren.
         when(otherField1.removeCandidate(1)).thenReturn(true);
+        when(otherField2.removeCandidate(1)).thenReturn(false);
         when(otherField2.removeCandidate(5)).thenReturn(true);
         when(otherField2.removeCandidate(8)).thenReturn(true);
 
@@ -110,12 +112,12 @@ public class NakedTripleRuleTest {
         int changes = rule.apply(mockGrid);
 
         //ASSERT
-        // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein
+        // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein.
         verify(otherField1).removeCandidate(1);
         verify(otherField2).removeCandidate(5);
         verify(otherField2).removeCandidate(8);
 
-        // Die Felder des Triples selbst dürfen nicht verändert werden!
+        // Die Felder des Triples selbst dürfen nicht verändert werden.
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
