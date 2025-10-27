@@ -40,6 +40,8 @@ public class NakedTripleRuleTest {
         when(field1.getValue()).thenReturn(0);
         when(field2.getValue()).thenReturn(0);
         when(field3.getValue()).thenReturn(0);
+        when(otherField1.getValue()).thenReturn(0);
+        when(otherField2.getValue()).thenReturn(0);
         when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 5)));
         when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 8)));
         when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 8)));
@@ -74,5 +76,36 @@ public class NakedTripleRuleTest {
 
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
+
+    @Test
+    void apply_WhenNoNakedTripleExists_ShouldDoNothing() {
+        //ARRANGE
+        when(field1.getValue()).thenReturn(0);
+        when(field2.getValue()).thenReturn(0);
+        when(otherField1.getValue()).thenReturn(0);
+        when(otherField2.getValue()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 4, 5)));
+        when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(6 ,7)));
+        when(otherField2.showCandidates()).thenReturn(new ArrayList<>(Set.of(7, 8, 9)));
+
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, otherField1, otherField2});
+        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(otherField1, never()).removeCandidate(anyInt());
+        verify(otherField2, never()).removeCandidate(anyInt());
+
+        assertEquals(0, changes, "Keine änderungen erwartet");
+    }
+
 }
 
