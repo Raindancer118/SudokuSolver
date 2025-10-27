@@ -77,6 +77,7 @@ public class NakedTripleRuleTest {
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
+    // Test für den negativen Fall: Es gibt kein Naked Triple. Die Regel darf nichts tun.
     @Test
     void apply_WhenNoNakedTripleExists_ShouldDoNothing() {
         //ARRANGE
@@ -107,5 +108,36 @@ public class NakedTripleRuleTest {
         assertEquals(0, changes, "Keine änderungen erwartet");
     }
 
+    // Test für den negativen Fall: Es gibt Felder mit 2/3 Kandidaten, aber ihre
+    // Vereinigungsmenge enthält mehr als 3 verschiedene Kandidaten.
+    @Test
+    void apply_WhenUnionOfCandidatesIsGreaterThanThree_ShouldDoNothing() {
+        //ARRANGE
+        // Die Vereinigung der drei Felder ist größer als drei.
+        when(field1.getValue()).thenReturn(0);
+        when(field2.getValue()).thenReturn(0);
+        when(field3.getValue()).thenReturn(0);
+        when(otherField1.getValue()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2, 3)));
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 4)));
+        when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 6)));
+
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3, otherField1});
+        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(field3, never()).removeCandidate(anyInt());
+        verify(otherField1, never()).removeCandidate(anyInt());
+        assertEquals(0, changes, "Keine Änderung erwartet, wenn die Vereinigung größer als 3 ist.");
+    }
 }
 
