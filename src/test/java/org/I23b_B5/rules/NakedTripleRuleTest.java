@@ -81,6 +81,7 @@ public class NakedTripleRuleTest {
     @Test
     void apply_WhenNoNakedTripleExists_ShouldDoNothing() {
         //ARRANGE
+        // Fields Simulieren.
         when(field1.getValue()).thenReturn(0);
         when(field2.getValue()).thenReturn(0);
         when(otherField1.getValue()).thenReturn(0);
@@ -90,6 +91,7 @@ public class NakedTripleRuleTest {
         when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(6 ,7)));
         when(otherField2.showCandidates()).thenReturn(new ArrayList<>(Set.of(7, 8, 9)));
 
+        // Grid Simulieren.
         when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, otherField1, otherField2});
         when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
@@ -114,6 +116,7 @@ public class NakedTripleRuleTest {
     void apply_WhenUnionOfCandidatesIsGreaterThanThree_ShouldDoNothing() {
         //ARRANGE
         // Die Vereinigung der drei Felder ist größer als drei.
+        // Fields Simulieren.
         when(field1.getValue()).thenReturn(0);
         when(field2.getValue()).thenReturn(0);
         when(field3.getValue()).thenReturn(0);
@@ -123,6 +126,7 @@ public class NakedTripleRuleTest {
         when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 4)));
         when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 6)));
 
+        // Grid Simulieren.
         when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3, otherField1});
         when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
@@ -138,6 +142,37 @@ public class NakedTripleRuleTest {
         verify(field3, never()).removeCandidate(anyInt());
         verify(otherField1, never()).removeCandidate(anyInt());
         assertEquals(0, changes, "Keine Änderung erwartet, wenn die Vereinigung größer als 3 ist.");
+    }
+
+    // Test für den Grenzfall: Ein Triple wird gefunden, aber die Kandidaten sind
+    //  bei den anderen Feldern bereits entfernt.
+    @Test
+    void apply_WhenTripleExistsButCandidatesAlreadyRemoved_ShouldReportZeroChanges() {
+        // ARRANGE
+        // Fields Simulieren.
+        when(field1.getValue()).thenReturn(0);
+        when(field2.getValue()).thenReturn(0);
+        when(field3.getValue()).thenReturn(0);
+        when(otherField1.getValue()).thenReturn(0);
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 5)));
+        when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 8)));
+        when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 8)));
+        when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(2, 3, 4)));
+
+        // Grid Simulieren.
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3, otherField1});
+        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
+        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+
+        //ACT
+        int changes = rule.apply(mockGrid);
+
+        //ASSERT
+        verify(otherField1, never()).removeCandidate(anyInt());
+
+        assertEquals(0, changes, "Keine Änderung darf gemeldet werden, wenn Kandidaten schon entfernt waren.");
     }
 }
 
