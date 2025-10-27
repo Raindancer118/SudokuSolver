@@ -8,7 +8,13 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * The type Pointing triple rule.
+ */
 public class PointingTripleRule extends PointingRule {
+    /**
+     * Instantiates a new Pointing triple rule.
+     */
     public PointingTripleRule() {
         super();
     }

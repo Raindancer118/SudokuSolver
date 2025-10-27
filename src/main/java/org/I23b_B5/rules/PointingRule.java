@@ -9,10 +9,19 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * The type Pointing rule.
+ */
 abstract public class PointingRule implements IRule {
 
     abstract public int apply(Grid grid);
 
+    /**
+     * Sort fields by candidate hash map.
+     *
+     * @param nineBox the nine box
+     * @return the hash map
+     */
     protected HashMap<Integer, List<Field>> sortFieldsByCandidate(Field[] nineBox){
         HashMap<Integer, List<Field>> fieldsSortedByCandidate = new HashMap<>();
 
@@ -38,7 +47,16 @@ abstract public class PointingRule implements IRule {
     }
 
 
-
+    /**
+     * Remove candidate int.
+     *
+     * Removes a candidate from a Field array excluding the Fields in the dontRemovelist
+     *
+     * @param fields     the fields
+     * @param candidate  the candidate
+     * @param dontRemove the dont remove
+     * @return the int
+     */
     protected int removeCandidate(Field[] fields, int candidate, List<Field> dontRemove) {
         int ChangesMade = 0;
         for(int i = 0; i < fields.length; i++) {

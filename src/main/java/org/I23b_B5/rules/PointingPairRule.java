@@ -8,6 +8,9 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * The type Pointing pair rule.
+ */
 public class PointingPairRule extends PointingRule {
 
     public int apply(Grid grid) {

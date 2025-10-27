@@ -6,12 +6,23 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
+/**
+ * The type Field.
+ * used for the Fields of the Sudoku Grid
+ */
 public class Field {
     private int row;
     private int column;
     private int value;
     private ArrayList<Integer> candidates;
 
+    /**
+     * Instantiates a new Field.
+     *
+     * @param row    the row
+     * @param column the column
+     * @param value  the value
+     */
     public Field(int row, int column, int value) {
         this.row = row;
         this.column = column;
@@ -25,26 +36,52 @@ public class Field {
 
     }
 
+    /**
+     * Gets row.
+     *
+     * @return the row
+     */
     public int getRow() {
         return row;
     }
 
+    /**
+     * Gets column.
+     *
+     * @return the column
+     */
     public int getColumn() {
         return column;
 
     }
 
+    /**
+     * Gets value.
+     *
+     * @return the value
+     */
     public int getValue() {
         return value;
 
     }
 
+    /**
+     * Show candidates list.
+     *
+     * @return the list
+     */
     public List<Integer> showCandidates() {
         List<Integer> ReadOnlyCandidates = Collections.unmodifiableList(candidates);
         return ReadOnlyCandidates;
 
     }
 
+    /**
+     * Remove candidate boolean.
+     *
+     * @param candidate the candidate
+     * @return the boolean for successful
+     */
     public boolean removeCandidate(int candidate) {
         if (candidates.contains(candidate) && candidate != value) {
             candidates.remove(Integer.valueOf(candidate));
