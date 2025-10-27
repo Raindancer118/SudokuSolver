@@ -81,12 +81,10 @@ public class PointingPairRuleTest {
         //All fields are in Row 0 with two of them in the same 9 block and all have candidate 4
         //Setup field1
         when(field1.getRow()).thenReturn(0);
-        when(field1.getColumn()).thenReturn(0);
         when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1,4,7)));
 
         //Setup field2
         when(field2.getRow()).thenReturn(0);
-        when(field2.getColumn()).thenReturn(1);
         when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2,4,8)));
 
         //Setup field3
