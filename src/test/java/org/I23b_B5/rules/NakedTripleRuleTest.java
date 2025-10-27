@@ -289,7 +289,6 @@ public class NakedTripleRuleTest {
         when(field2.getValue()).thenReturn(0); // Leeres Feld
         when(field3.getValue()).thenReturn(0); // Leeres Feld
         when(otherField1.getValue()).thenReturn(0);
-        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(9)));
         when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 5)));
         when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 8)));
         when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 5, 8)));
