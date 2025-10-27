@@ -269,11 +269,22 @@ public class NakedTripleRuleTest {
         when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
         when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
+        // Simulieren removeCandidate "false".
+        when(otherField1.removeCandidate(1)).thenReturn(false);
+        when(otherField1.removeCandidate(5)).thenReturn(false);
+        when(otherField1.removeCandidate(8)).thenReturn(false);
+
         //ACT
         int changes = rule.apply(mockGrid);
 
         //ASSERT
-        verify(otherField1, never()).removeCandidate(anyInt());
+        verify(otherField1).removeCandidate(1);
+        verify(otherField1).removeCandidate(5);
+        verify(otherField1).removeCandidate(8);
+
+        verify(field1, never()).removeCandidate(anyInt());
+        verify(field2, never()).removeCandidate(anyInt());
+        verify(field3, never()).removeCandidate(anyInt());
 
         assertEquals(0, changes, "Keine Änderung darf gemeldet werden, wenn Kandidaten schon entfernt waren.");
     }
