@@ -37,7 +37,7 @@ public class BasicEliminationRuleTest {
     @InjectMocks
     private BasicEliminationRule rule;
 
-    // Test für den positiven Fall: Ein gelöstes Feld existiert und die Regel
+    // Test für den positiven Fall: Ein gelöstes Feld existiert in der Zeile und die Regel
     // entfernt dessen Wert erfolgreich als Kandidat bei den Nachbarfeldern.
     @Test
     void apply_WhenSolvedFieldExistsInRow_ShouldRemoveCandidateFromPeers() {
@@ -79,6 +79,8 @@ public class BasicEliminationRuleTest {
         assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
     }
 
+    // Test für den positiven Fall: Ein gelöstes Feld existiert in der Spalte und die Regel
+    // entfernt dessen Wert erfolgreich als Kandidat bei den Nachbarfeldern.
     @Test
     void apply_WhenSolvedFieldExistsInColumn_ShouldRemoveCandidateFromPeers() {
         // ARRANGE
@@ -119,6 +121,8 @@ public class BasicEliminationRuleTest {
         assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
     }
 
+    // Test für den positiven Fall: Ein gelöstes Feld existiert in der Box und die Regel
+    // entfernt dessen Wert erfolgreich als Kandidat bei den Nachbarfeldern.
     @Test
     void apply_WhenSolvedFieldExistsInBox_ShouldRemoveCandidateFromPeers() {
         // ARRANGE
