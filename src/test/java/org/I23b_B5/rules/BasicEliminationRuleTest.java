@@ -15,6 +15,13 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
+/*
+ * Diese Testklasse prüft die Implementierung der Basic Elimination Sudoku-Regel gemäß der Sudoku Strategie Basic Elimination.
+ * Genutzt wird die Teststruktur Arrange-Act-Assert.
+ * Jeder Test prüft genau einen Sachverhalt. Die Klasse folgt der Single Responsibility für Tests.
+ * Gemäß der Vorgaben werden Mocks verwendet, um das Verhalten zu simulieren.
+ */
+
 @ExtendWith(MockitoExtension.class)
 public class BasicEliminationRuleTest {
 
@@ -24,7 +31,7 @@ public class BasicEliminationRuleTest {
 
     // Simulieren der Felder
     @Mock
-    private Field solvedField, solvedField2, emptyField1, emptyField2;
+    private Field solvedField, solvedField2, emptyField1, emptyField2, basicEmptyField;
 
     // Zu testende Klasse
     @InjectMocks
@@ -33,38 +40,122 @@ public class BasicEliminationRuleTest {
     // Test für den positiven Fall: Ein gelöstes Feld existiert und die Regel
     // entfernt dessen Wert erfolgreich als Kandidat bei den Nachbarfeldern.
     @Test
-    void apply_WhenSolvedFieldExists_ShouldRemoveCandidateFromPeers() {
-        //ARRANGE
-        // Definieren des gelösten Feldes und der Kandidatenliste
-        when(solvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(3)));
-        when(solvedField.getValue()).thenReturn(3);
+    void apply_WhenSolvedFieldExistsInRow_ShouldRemoveCandidateFromPeers() {
+        // ARRANGE
 
-        // Definieren der leeren Felder wo der Kandidat entfernt werden soll.
+        // Verhalten der Fields definieren.
+        when(solvedField.getValue()).thenReturn(3);
+        when(solvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(3)));
         when(emptyField1.showCandidates()).thenReturn(new ArrayList<>(List.of(1, 3, 7)));
         when(emptyField2.showCandidates()).thenReturn(new ArrayList<>(List.of(3, 5, 8)));
 
-        // Simulieren des Grid-Verhaltens.
-        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(mock(Field.class));
-        when(mockGrid.getField(3, 3)).thenReturn(solvedField);
-        when(mockGrid.getField(3, 4)).thenReturn(emptyField1);
-        when(mockGrid.getField(4, 3)).thenReturn(emptyField2);
-
-        when(mockGrid.getRow(3)).thenReturn(new Field[]{solvedField, emptyField1});
-        when(mockGrid.getColumn(3)).thenReturn(new Field[]{solvedField, emptyField2});
-        when(mockGrid.calculateBox(3, 3)).thenReturn(4);
-        when(mockGrid.getNineBox(4)).thenReturn(new Field[]{solvedField, emptyField1, emptyField2});
+        // Verhalten des Grids simulieren.
+        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(basicEmptyField);
+        when(mockGrid.getField(0,0)).thenReturn(solvedField);
+        when(mockGrid.getField(0,1)).thenReturn(emptyField1);
+        when(mockGrid.getField(0,2)).thenReturn(emptyField2);
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{solvedField, emptyField1, emptyField2});
+        when(mockGrid.getColumn(0)).thenReturn(new Field[]{basicEmptyField});
+        when(mockGrid.calculateBox(0, 0)).thenReturn(0);
+        when(mockGrid.getNineBox(0)).thenReturn(new Field[]{basicEmptyField});
 
         // Simulieren, dass das Entfernen der Kandidaten erfolgreich ist.
-        when(emptyField1.removeCandidate(3)).thenReturn(true, false);
-        when(emptyField2.removeCandidate(3)).thenReturn(true, false);
+        when(emptyField1.removeCandidate(3)).thenReturn(true);
+        when(emptyField2.removeCandidate(3)).thenReturn(true);
+        when(basicEmptyField.removeCandidate(anyInt())).thenReturn(false);
 
-        //ACT
+        // ACT
+
+        // Test auf Regel anwenden.
         int changes = rule.apply(mockGrid);
 
-        //ASSERT
-        // Prüfen, ob die Methode exakt so oft wie erwartet aufgerufen wurde.
-        verify(emptyField1, atLeastOnce()).removeCandidate(3); //Prüft, ob in Feld 1 die 3 entfernt wurde.
-        verify(emptyField2, atLeastOnce()).removeCandidate(3); //Prüft, ob in Feld 2 die 3 entfernt wurde.
+        // ASSERT
+
+        // Die Kandidaten müssen entfernt worden sein.
+        verify(emptyField1).removeCandidate(3);
+        verify(emptyField2).removeCandidate(3);
+
+        // Prüfung auf korrekte Anzahl der änderungen.
+        assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
+    }
+
+    @Test
+    void apply_WhenSolvedFieldExistsInColumn_ShouldRemoveCandidateFromPeers() {
+        // ARRANGE
+
+        // Verhalten der Fields definieren.
+        when(solvedField.getValue()).thenReturn(3);
+        when(solvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(3)));
+        when(emptyField1.showCandidates()).thenReturn(new ArrayList<>(List.of(1, 3, 7)));
+        when(emptyField2.showCandidates()).thenReturn(new ArrayList<>(List.of(3, 5, 8)));
+
+        // Verhalten des Grids simulieren.
+        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(basicEmptyField);
+        when(mockGrid.getField(0,0)).thenReturn(solvedField);
+        when(mockGrid.getField(1,0)).thenReturn(emptyField1);
+        when(mockGrid.getField(2,0)).thenReturn(emptyField2);
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{basicEmptyField});
+        when(mockGrid.getColumn(0)).thenReturn(new Field[]{solvedField, emptyField1, emptyField2});
+        when(mockGrid.calculateBox(0, 0)).thenReturn(0);
+        when(mockGrid.getNineBox(0)).thenReturn(new Field[]{basicEmptyField});
+
+        // Simulieren, dass das Entfernen der Kandidaten erfolgreich ist.
+        when(emptyField1.removeCandidate(3)).thenReturn(true);
+        when(emptyField2.removeCandidate(3)).thenReturn(true);
+        when(basicEmptyField.removeCandidate(anyInt())).thenReturn(false);
+
+        // ACT
+
+        // Test auf Regel anwenden.
+        int changes = rule.apply(mockGrid);
+
+        // ASSERT
+
+        // Die Kandidaten müssen entfernt worden sein.
+        verify(emptyField1).removeCandidate(3);
+        verify(emptyField2).removeCandidate(3);
+
+        // Prüfung auf korrekte Anzahl der änderungen.
+        assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
+    }
+
+    @Test
+    void apply_WhenSolvedFieldExistsInBox_ShouldRemoveCandidateFromPeers() {
+        // ARRANGE
+
+        // Verhalten der Fields definieren.
+        when(solvedField.getValue()).thenReturn(3);
+        when(solvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(3)));
+        when(emptyField1.showCandidates()).thenReturn(new ArrayList<>(List.of(1, 3, 7)));
+        when(emptyField2.showCandidates()).thenReturn(new ArrayList<>(List.of(3, 5, 8)));
+
+        // Verhalten des Grids simulieren.
+        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(basicEmptyField);
+        when(mockGrid.getField(0,0)).thenReturn(solvedField);
+        when(mockGrid.getField(0,1)).thenReturn(emptyField1);
+        when(mockGrid.getField(1,0)).thenReturn(emptyField2);
+        when(mockGrid.getRow(0)).thenReturn(new Field[]{basicEmptyField});
+        when(mockGrid.getColumn(0)).thenReturn(new Field[]{basicEmptyField});
+        when(mockGrid.calculateBox(0, 0)).thenReturn(0);
+        when(mockGrid.getNineBox(0)).thenReturn(new Field[]{solvedField, emptyField1, emptyField2});
+
+        // Simulieren, dass das Entfernen der Kandidaten erfolgreich ist.
+        when(emptyField1.removeCandidate(3)).thenReturn(true);
+        when(emptyField2.removeCandidate(3)).thenReturn(true);
+        when(basicEmptyField.removeCandidate(anyInt())).thenReturn(false);
+
+        // ACT
+
+        // Test auf Regel anwenden.
+        int changes = rule.apply(mockGrid);
+
+        // ASSERT
+
+        // Die Kandidaten müssen entfernt worden sein.
+        verify(emptyField1).removeCandidate(3);
+        verify(emptyField2).removeCandidate(3);
+
+        // Prüfung auf korrekte Anzahl der änderungen.
         assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
     }
 
@@ -72,16 +163,23 @@ public class BasicEliminationRuleTest {
     // Die Regel muss das erkennen und darf nichts tun.
     @Test
     void apply_WhenNoSolvedFieldsExist_ShouldDoNothing() {
-        //ARRANGE: Sorge dafür, dass jedes Feld, das vom Grid zurückgegeben wird, ungelöst ist.
-        Field unSolvedField = mock(Field.class);
-        when(unSolvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(1, 2)));
-        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(unSolvedField);
+        // ARRANGE
 
-        //ACT
+        // Verhalten der Fields definieren.
+        when(basicEmptyField.showCandidates()).thenReturn(new ArrayList<>(List.of(1,2,3,4,5,6,7,8,9)));
+        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(basicEmptyField);
+
+        // ACT
+
+        // Test auf Regel anwenden.
         int changes = rule.apply(mockGrid);
 
-        //ASSERT
-        verify(unSolvedField, never()).removeCandidate(anyInt());
+        // ASSERT
+
+        // Kein Feld darf verändert worden sein.
+        verify(basicEmptyField, never()).removeCandidate(anyInt());
+
+        // Prüfung auf korrekte Anzahl der änderungen.
         assertEquals(0, changes, "Wenn keine gelösten Felder existieren, darf es keine Änderungen geben.");
     }
 
@@ -89,61 +187,77 @@ public class BasicEliminationRuleTest {
     // im Nachbarfeld gar nicht mehr vorhanden.
     @Test
     void apply_WhenCandidateAlreadyRemoved_ShouldReportZeroChanges() {
-        //ARRANGE
-        when(solvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(7)));
-        when(solvedField.getValue()).thenReturn(7);
-        when(emptyField1.showCandidates()).thenReturn(new ArrayList<>(List.of(1, 3, 6))); //Enthält nicht die sieben.
+        // ARRANGE
 
-        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(mock(Field.class));
+        // Verhalten der Fields definieren.
+        when(solvedField.getValue()).thenReturn(7);
+        when(basicEmptyField.showCandidates()).thenReturn(new ArrayList<>(List.of(1,2,3,4,5,6,7,8,9)));
+        when(solvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(7)));
+        when(emptyField1.showCandidates()).thenReturn(new ArrayList<>(List.of(1, 3, 6)));
+
+        // Verhalten des Grids simulieren.
+        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(basicEmptyField);
         when(mockGrid.getField(0, 0)).thenReturn(solvedField);
         when(mockGrid.getField(0, 1)).thenReturn(emptyField1);
         when(mockGrid.getRow(0)).thenReturn(new Field[]{solvedField, emptyField1});
-        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
-        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+        when(mockGrid.getColumn(0)).thenReturn(new Field[]{solvedField});
+        when(mockGrid.calculateBox(0, 0)).thenReturn(0);
+        when(mockGrid.getNineBox(0)).thenReturn(new Field[]{solvedField, emptyField1});
 
         // Simulieren, dass removeCandidate "false" zurückgibt.
         when(emptyField1.removeCandidate(7)).thenReturn(false);
 
-        //ACT
+        // ACT
+
+        // Test auf Regel anwenden.
         int changes = rule.apply(mockGrid);
 
-        //ASSERT
-        verify(emptyField1).removeCandidate(7);
+        // ASSERT
+
+        // Regel muss versucht haben Feld zu entfernen.
+        verify(emptyField1, atLeastOnce()).removeCandidate(7);
+
+        // Prüfung auf korrekte Anzahl der änderungen.
         assertEquals(0, changes, "Die Anzahl muss null sein");
     }
 
     // Mehrere Felder in einer Gruppe sind gelöst und beide Werte müssen entfernt werden.
     @Test
     void apply_WhenMultipleSolvedFieldsInGroup_ShouldProcessAll() {
-        //ARRANGE
-        when(solvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(3)));
+        // ARRANGE
+
+        // Verhalten der Fields definieren.
         when(solvedField.getValue()).thenReturn(3);
-
-        when(solvedField2.showCandidates()).thenReturn(new ArrayList<>(List.of(5)));
         when(solvedField2.getValue()).thenReturn(5);
-
+        when(solvedField.showCandidates()).thenReturn(new ArrayList<>(List.of(3)));
+        when(solvedField2.showCandidates()).thenReturn(new ArrayList<>(List.of(5)));
         when(emptyField1.showCandidates()).thenReturn(new ArrayList<>(List.of(1, 3, 5)));
 
         // Simulieren des Grids.
-        when(mockGrid.getField(anyInt(), anyInt())).thenReturn(mock(Field.class));
         when(mockGrid.getField(0, 0)).thenReturn(solvedField);
         when(mockGrid.getField(0, 1)).thenReturn(solvedField2);
         when(mockGrid.getField(0, 2)).thenReturn(emptyField1);
         when(mockGrid.getRow(0)).thenReturn(new Field[]{solvedField, solvedField2, emptyField1});
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
+        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(1);
         when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
+
         // Erfolgreiches entfernen Simulieren.
         when(emptyField1.removeCandidate(3)).thenReturn(true);
         when(emptyField1.removeCandidate(5)).thenReturn(true);
 
-        //ACT
+        // ACT
+
+        // Test auf Regel anwenden.
         int changes = rule.apply(mockGrid);
 
-        //ASSERT
+        // ASSERT
+
+        // Die Kandidaten müssen entfernt worden sein.
         verify(emptyField1).removeCandidate(3);
         verify(emptyField1).removeCandidate(5);
+
+        // Prüfung auf korrekte Anzahl der änderungen.
         assertEquals(2, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 }
