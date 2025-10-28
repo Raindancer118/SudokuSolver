@@ -9,7 +9,31 @@ import org.I23b_B5.model.Field;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implementiert die Sudoku-Regel Naked Pair.
+ *
+ * <p>Diese Regel basiert auf der Beobachtung, dass zwei Felder innerhalb einer Gruppe
+ * (Zeile, Spalte oder Box) exakt dasselbe Paar von Kandidaten enthalten können.
+ * In diesem Fall müssen diese beiden Kandidaten auf diese beiden Felder verteilt werden
+ * und können somit aus allen anderen Feldern der Gruppe entfernt werden.
+ *
+ * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
+ * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
+ * Alle zugehörigen Unit-Tests befinden sich in TwinPairRuleTest.
+ */
+
 public class TwinPairRule implements IRule {
+
+    /**
+     * Wendet die Twin-Pair-Regel auf das übergebene Sudoku-Grid an.
+     *
+     * <p>Es werden alle neun Zeilen, Spalten und Boxen überprüft.
+     * Sobald ein Twin Pair identifiziert wird, werden diese beiden Kandidaten
+     * aus allen anderen Feldern der entsprechenden Gruppe entfernt.
+     *
+     * @param grid das Sudoku-Gitter, auf das die Regel angewendet wird
+     * @return die Gesamtzahl der erfolgreichen Kandidaten-Entfernungen
+     */
 
     @Override
     public int apply(Grid grid) {
@@ -37,10 +61,18 @@ public class TwinPairRule implements IRule {
     }
 
     private int findTwinPairsInGroup(Field[] group) {
+
+        /**
+         * Sucht innerhalb einer gegebenen Gruppe (Zeile, Spalte oder Box)
+         * nach Twin Pairs und entfernt deren Kandidaten aus den übrigen Feldern.
+         *
+         * @param group die Felder einer Sudoku-Gruppe
+         * @return die Anzahl der vorgenommenen Änderungen, also der entfernten Kandidaten
+         */
         int changesInGroup = 0; // Zähler für Änderungen innerhalb dieser Gruppe
         List<Field> potentialPairFields = new ArrayList<>(); // Liste für Felder, die potenziell ein Paar bilden könnten
 
-        // 1. Identifiziere alle Felder in der Gruppe, die genau zwei Kandidaten haben.
+        // Identifiziere alle Felder in der Gruppe, die genau zwei Kandidaten haben.
         for (Field field : group) {
             // Berücksichtige nur Felder, die noch nicht gelöst sind
             if (field != null && field.showCandidates().size() == 2) {
@@ -48,12 +80,12 @@ public class TwinPairRule implements IRule {
             }
         }
 
-        // 2. Wenn es weniger als zwei potenzielle Felder gibt, kann kein Paar existieren.
+        // Wenn es weniger als zwei potenzielle Felder gibt, kann kein Paar existieren.
         if (potentialPairFields.size() < 2) {
             return 0; // Keine Änderungen in dieser Gruppe möglich
         }
 
-        // 3. Vergleiche die potenziellen Felder paarweise, um ein echtes Twin Pair zu finden.
+        // Vergleiche die potenziellen Felder paarweise, um ein echtes Twin Pair zu finden.
         for (int i = 0; i < potentialPairFields.size(); i++) {
             for (int j = i + 1; j < potentialPairFields.size(); j++) {
                 Field field1 = potentialPairFields.get(i);
@@ -64,12 +96,12 @@ public class TwinPairRule implements IRule {
 
                 // Prüfe, ob beide Felder exakt das gleiche Set von zwei Kandidaten haben.
                 if (candidates1.equals(candidates2)) {
-                    // Ein Twin Pair gefunden!
-                    List<Integer> pairValues = candidates1; // Enthält die beiden Kandidaten (z. B. {2, 7})
+                    // Ein Twin Pair gefunden.
+                    List<Integer> pairValues = candidates1;
 
                     // 4. Eliminiere die Kandidaten des Paares aus allen anderen Feldern in der Gruppe.
                     for (Field fieldToClean : group) {
-                        // Entscheidend: Die Felder des Paares selbst dürfen nicht verändert werden!
+                        // Die Felder des Paares selbst dürfen nicht verändert werden.
                         if (fieldToClean != null && fieldToClean != field1 && fieldToClean != field2) {
                             // Versuche, beide Kandidaten des Paares aus diesem anderen Feld zu entfernen.
                             for (int valueToRemove : pairValues) {
