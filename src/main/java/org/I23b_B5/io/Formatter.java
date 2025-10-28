@@ -21,7 +21,7 @@ public class Formatter {
         this.io = new IO();
     }
 
-    public void writeOutput (String filename, Grid grid, Stats stats) {
+    public void writeOutput (String filename, Stats stats) {
         Logger.debug("------ Formatter: writeOutput("+filename+", Grid grid, Stats stats) ------");
         String sudokus = "";
         for (String sudokuString : stats.getSudokus()) {

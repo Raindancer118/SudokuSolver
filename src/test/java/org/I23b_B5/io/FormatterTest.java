@@ -99,7 +99,7 @@ public class FormatterTest {
         ArgumentCaptor<Path> pathCaptor = ArgumentCaptor.forClass(Path.class);
 
         Logger.debug("FormatterTest: Calling writeOutput method.");
-        mFormatter.writeOutput(testOut, mGrid, mStats);
+        mFormatter.writeOutput(testOut, mStats);
         verify(mIO).writeFile(dataCaptor.capture(), pathCaptor.capture());
         String capturedData = dataCaptor.getValue();
         Path capturedPath = pathCaptor.getValue();
