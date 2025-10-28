@@ -281,8 +281,7 @@ public class TwinPairRuleTest {
         // Verhalten der Fields definieren.
         when(pairField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 5)));
         when(pairField2.showCandidates()).thenReturn(new ArrayList<>(Set.of(3, 5)));
-        // anderes Feld hat die Kandidaten nicht.
-        when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 4, 8)));
+        when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 4, 8))); // anderes Feld hat die Kandidaten nicht.
 
         // Verhalten des Grids simulieren.
         when(mockGrid.getRow(0)).thenReturn(new Field[]{pairField1, pairField2, otherField1});
