@@ -5,7 +5,7 @@ import org.I23b_B5.model.Grid;
 import org.I23b_B5.solver.IRule;
 
 /**
- * Implementiert die Sudoku-Strategie "Basic Elimination".
+ * Implementiert die Sudoku-Strategie Basic Elimination.
  *
  * <p>Für jedes gelöste Feld werden die entsprechenden Werte aus allen anderen Feldern
  * in derselben Zeile, Spalte und Box entfernt.
@@ -19,6 +19,10 @@ public class BasicEliminationRule implements IRule {
 
     /**
      * Wendet die Basic Elimination Regel auf das gegebene Sudoku-Grid an.
+     *
+     * <p>Es werden alle neun Zeilen, Spalten und Boxen überprüft.
+     * Sobald ein Feld als gelöst identifiziert wird, wird dessen Kandidat
+     * aus allen anderen Feldern der entsprechenden Gruppe entfernt.
      *
      * @param grid das Sudoku-Grid, auf dem die Regel angewendet wird
      * @return die Gesamtanzahl der Kandidaten, die erfolgreich entfernt wurden
