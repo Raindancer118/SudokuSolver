@@ -3,6 +3,8 @@ package org.I23b_B5.model;
 
 import org.I23b_B5.cli.Logger;
 
+import java.util.ArrayList;
+
 /**
  * The type Grid.
  * Manages Sudoku grid and interactions with the grid
@@ -29,6 +31,10 @@ public class Grid {
         if (sudokuString.length() != 81) {
             throw new IllegalArgumentException("Sudoku muss 81 Zahlen haben");
         }
+        if (!hasOnlyDigits(sudokuString)) {
+            throw new IllegalArgumentException("Sudoku darf nur Zahlen von 0-9 enthalten");
+        }
+
 
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
@@ -40,7 +46,55 @@ public class Grid {
             }
         }
 
+        if (!checkSolvable()) {
+            throw new IllegalArgumentException("Sudoku ist nicht lösbar");
+        }
+
     }
+
+    private boolean hasOnlyDigits(String sudokuString) {
+        for (int i = 0; i < sudokuString.length(); i++) {
+            char currentChar = sudokuString.charAt(i);
+            if (!Character.isDigit(currentChar)) {
+                Logger.error("Sudoku darf nur Zahlen von 0-9 enthalten");
+                return false;
+            }
+
+        }
+        return true;
+    }
+
+
+    private boolean checkSolvable() {
+        for (int i = 0; i < 9; i++) {
+            Field[] currentNinebox = getNineBox(i);
+            Field[] currentRow = getRow(i);
+            Field[] currentColumn = getColumn(i);
+            ArrayList<Integer> seenInNinebox = new ArrayList<>();
+            ArrayList<Integer> seenInRow = new ArrayList<>();
+            ArrayList<Integer> seenInColumn = new ArrayList<>();
+            for (int j = 0; j < 9; j++) {
+                if (seenInNinebox.contains(currentNinebox[j].getValue() ) && currentNinebox[j].getValue() != 0) {
+                    return false;
+                }
+                seenInNinebox.add(currentNinebox[j].getValue());
+                if (seenInRow.contains(currentRow[j].getValue()) && currentRow[j].getValue() != 0) {
+                    return false;
+                }
+                seenInRow.add(currentRow[j].getValue());
+                if (seenInColumn.contains(currentColumn[j].getValue()) && currentColumn[j].getValue() != 0) {
+                    return false;
+                }
+                seenInColumn.add(currentColumn[j].getValue());
+            }
+            seenInNinebox.clear();
+            seenInRow.clear();
+            seenInColumn.clear();
+        }
+
+    return true;
+    }
+
 
     /**
      * Get status string.
