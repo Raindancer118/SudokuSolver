@@ -9,7 +9,34 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+/**
+ * Implementiert die Sudoku-Regel Naked Triple.
+ *
+ * <p>Diese Regel basiert darauf, dass drei Felder innerhalb einer Gruppe (Zeile, Spalte oder Box)
+ * genau drei gemeinsame Kandidaten enthalten. Diese drei Kandidaten können dann aus allen anderen Feldern
+ * der Gruppe entfernt werden, da sie sicher in diesen drei Feldern vorkommen müssen.
+ *
+ * <p>Beispiel: Wenn drei Felder innerhalb einer Zeile die Kandidaten {1, 5}, {5, 8} und {1, 8}
+ * enthalten, ergibt ihre Vereinigungsmenge {1, 5, 8}. Diese Werte können aus den übrigen
+ * Feldern der Zeile gelöscht werden.
+ *
+ * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
+ * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
+ * Alle zugehörigen Unit-Tests befinden sich in NakedTripleRuleTest.
+ */
+
 public class NakedTripleRule implements IRule {
+
+    /**
+     * Wendet die Naked-Triple-Regel auf das übergebene Sudoku-Grid an.
+     *
+     * <p>Es werden alle neun Zeilen, Spalten und Boxen überprüft.
+     * Sobald ein Naked Triple identifiziert wird, werden dessen Kandidaten
+     * aus allen anderen Feldern der entsprechenden Gruppe entfernt.
+     *
+     * @param grid das Sudoku-Gitter, auf das die Regel angewendet wird
+     * @return die Gesamtzahl der erfolgreichen Kandidaten-Entfernungen
+     */
 
     @Override
     public int apply(Grid grid) {
@@ -33,16 +60,25 @@ public class NakedTripleRule implements IRule {
             }
         }
 
-        return totalChangesMade; // Gib die Gesamtzahl der Änderungen zurück
+        return totalChangesMade; // Gib die Gesamtzahl der Änderungen zurück.
     }
 
     private int findNakedTriplesInGroup(Field[] group) {
+
+        /**
+         * Sucht innerhalb einer gegebenen Gruppe (Zeile, Spalte oder Box)
+         * nach Naked Triples und entfernt deren Kandidaten aus den übrigen Feldern.
+         *
+         * @param group die Felder einer Sudoku-Gruppe
+         * @return die Anzahl der vorgenommenen Änderungen, also der entfernten Kandidaten
+         */
+
         int changesInGroup = 0; // Zähler für Änderungen innerhalb dieser Gruppe
         List<Field> potentialTripleFields = new ArrayList<>(); // Liste für Felder, die potenziell ein Triple bilden könnten.
 
-        // 1. Identifiziere alle Felder in der Gruppe, die genau zwei Kandidaten haben.
+        // Identifiziere alle Felder in der Gruppe, die genau zwei Kandidaten haben.
         for (Field field : group) {
-            // Berücksichtige nur Felder, die noch nicht gelöst sind
+            // Berücksichtige nur Felder, die noch nicht gelöst sind.
             if (field != null && field.getValue() == 0) {
                 int size = field.showCandidates().size();
                 if (size == 2 || size == 3) {
@@ -51,12 +87,12 @@ public class NakedTripleRule implements IRule {
             }
         }
 
-        // 2. Wenn es weniger als zwei potenzielle Felder gibt, kann kein Paar existieren.
+        // Wenn es weniger als zwei potenzielle Felder gibt, kann kein Paar existieren.
         if (potentialTripleFields.size() < 3) {
-            return 0; // Keine Änderungen in dieser Gruppe möglich
+            return 0; // Keine Änderungen in dieser Gruppe möglich.
         }
 
-        // 3. Vergleiche alle Kombinationen von drei Feldern aus der Liste.
+        // Vergleiche alle Kombinationen von drei Feldern aus der Liste.
         for (int i = 0; i < potentialTripleFields.size(); i++) {
             for (int j = i + 1; j < potentialTripleFields.size(); j++) {
                 for (int k = j + 1; k < potentialTripleFields.size(); k++) {
@@ -64,10 +100,7 @@ public class NakedTripleRule implements IRule {
                     Field field2 = potentialTripleFields.get(j);
                     Field field3 = potentialTripleFields.get(k);
 
-                    List<Integer> candidates1 = field1.showCandidates();
-                    List<Integer> candidates2 = field2.showCandidates();
-
-                    // Finde die Vereinigungsmenge der Kandidaten dieser drei Felder
+                    // Finde die Vereinigungsmenge der Kandidaten dieser drei Felder.
                     Set<Integer> unionCandidates = new HashSet<>(field1.showCandidates());
                     unionCandidates.addAll(field2.showCandidates());
                     unionCandidates.addAll(field3.showCandidates());
@@ -77,9 +110,9 @@ public class NakedTripleRule implements IRule {
                         // Ein Naked Triple gefunden.
                         Set<Integer> tripleValues = unionCandidates; // Enthält die drei Kandidaten (z. B. {2, 5, 7})
 
-                        // 4. Eliminiere die Kandidaten des Paares aus allen anderen Feldern in der Gruppe.
+                        // Eliminiere die Kandidaten des Triples aus allen anderen Feldern in der Gruppe.
                         for (Field fieldToClean : group) {
-                            // Die Felder des Paares selbst dürfen nicht verändert werden.
+                            // Die Felder des Triples selbst dürfen nicht verändert werden.
                             if (fieldToClean != null && fieldToClean != field1 && fieldToClean != field2 && fieldToClean != field3) {
                                 // Versuche, die drei Kandidaten des Triples aus diesem anderen Feld zu entfernen.
                                 for (int valueToRemove : tripleValues) {
