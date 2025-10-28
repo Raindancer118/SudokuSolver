@@ -17,25 +17,35 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
+/*
+ * Diese Testklasse prüft die Implementierung der Naked Triple Sudoku-Regel gemäß der Sudoku Strategie Naked Triple.
+ * Genutzt wird die Teststruktur Arrange-Act-Assert.
+ * Jeder Test prüft genau einen Sachverhalt. Die Klasse folgt der Single Responsibility für Tests.
+ * Gemäß der Vorgaben werden Mocks verwendet, um das Verhalten zu simulieren.
+ */
 @ExtendWith(MockitoExtension.class)
 public class NakedTripleRuleTest {
 
+    // Mock des Grids
     @Mock
     private Grid mockGrid;
 
-    // Simulieren der Felder
+    // Mock der Felder.
     @Mock
     private Field field1, field2, field3, otherField1, otherField2;
 
-    // Zu testende Klasse
+    // Zu testende Klasse.
     @InjectMocks
     private NakedTripleRule rule;
 
-    // Test für den positiven Fall: Drei Felder bilden ein Naked Triple in der Zeile {1, 5, 8}.
-    // Die Regel entfernt die Triple-Kandidaten korrekt aus anderen Feldern der Gruppe.
+    /* Test für den positiven Fall: Drei Felder bilden ein Naked Triple in der Zeile {1, 5, 8}.
+     * Andere Felder enthalten einzelte Kandidaten des Triples.
+     * Die Regel entfernt die Triple-Kandidaten korrekt aus anderen Feldern der Gruppe.
+     */
     @Test
     void apply_WhenNakedTripleExistsInRow_ShouldRemoveCandidatesFromOtherFields() {
-        //ARRANGE
+        // ARRANGE
+
         // Verhalten der Fields definieren.
         when(field1.getValue()).thenReturn(0);
         when(field2.getValue()).thenReturn(0);
@@ -61,10 +71,13 @@ public class NakedTripleRuleTest {
         when(otherField2.removeCandidate(5)).thenReturn(true);
         when(otherField2.removeCandidate(8)).thenReturn(true);
 
-        //ACT
+        // ACT
+
+        // Test auf Regel anwenden.
         int changes = rule.apply(mockGrid);
 
-        //ASSERT
+        // ASSERT
+
         // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein.
         verify(otherField1).removeCandidate(1);
         verify(otherField2).removeCandidate(5);
@@ -75,14 +88,18 @@ public class NakedTripleRuleTest {
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
 
+        // Prüfung auf korrekte Anzahl der änderungen.
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
-    // Test für den positiven Fall: Drei Felder bilden ein Naked Triple in der Spalte {1, 5, 8}.
-    // Die Regel entfernt die Triple-Kandidaten korrekt aus anderen Feldern der Gruppe.
+    /* Test für den positiven Fall: Drei Felder bilden ein Naked Triple in der Spalte {1, 5, 8}.
+     * Andere Felder enthalten einzelte Kandidaten des Triples.
+     * Die Regel entfernt die Triple-Kandidaten korrekt aus anderen Feldern der Gruppe.
+     */
     @Test
     void apply_WhenNakedTripleExistsInCol_ShouldRemoveCandidatesFromOtherFields() {
-        //ARRANGE
+        // ARRANGE
+
         // Verhalten der Fields definieren.
         when(field1.getValue()).thenReturn(0);
         when(field2.getValue()).thenReturn(0);
@@ -108,10 +125,13 @@ public class NakedTripleRuleTest {
         when(otherField2.removeCandidate(5)).thenReturn(true);
         when(otherField2.removeCandidate(8)).thenReturn(true);
 
-        //ACT
+        // ACT
+
+        // Test auf Regel anwenden.
         int changes = rule.apply(mockGrid);
 
-        //ASSERT
+        // ASSERT
+
         // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein.
         verify(otherField1).removeCandidate(1);
         verify(otherField2).removeCandidate(5);
@@ -122,14 +142,18 @@ public class NakedTripleRuleTest {
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
 
+        // Prüfung auf korrekte Anzahl der änderungen.
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
-    // Test für den positiven Fall: Drei Felder bilden ein Naked Triple in der Box {1, 5, 8}.
-    // Die Regel entfernt die Triple-Kandidaten korrekt aus anderen Feldern der Gruppe.
+    /* Test für den positiven Fall: Drei Felder bilden ein Naked Triple in der Box {1, 5, 8}.
+     * Andere Felder enthalten einzelte Kandidaten des Triples.
+     * Die Regel entfernt die Triple-Kandidaten korrekt aus anderen Feldern der Gruppe.
+     */
     @Test
     void apply_WhenNakedTripleExistsInBox_ShouldRemoveCandidatesFromOtherFields() {
-        //ARRANGE
+        // ARRANGE
+
         // Verhalten der Fields definieren.
         when(field1.getValue()).thenReturn(0);
         when(field2.getValue()).thenReturn(0);
@@ -163,27 +187,34 @@ public class NakedTripleRuleTest {
         when(otherField2.removeCandidate(5)).thenReturn(true);
         when(otherField2.removeCandidate(8)).thenReturn(true);
 
-        //ACT
+        // ACT
+
+        // Test auf Regel anwenden.
         int changes = rule.apply(mockGrid);
 
-        //ASSERT
-        // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein
-        verify(otherField1, atLeastOnce()).removeCandidate(1);
-        verify(otherField2, atLeastOnce()).removeCandidate(5);
-        verify(otherField2, atLeastOnce()).removeCandidate(8);
+        // ASSERT
 
-        // Die Felder des Triples selbst dürfen nicht verändert werden!
+        // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein
+        verify(otherField1).removeCandidate(1);
+        verify(otherField2).removeCandidate(5);
+        verify(otherField2).removeCandidate(8);
+
+        // Die Felder des Triples selbst dürfen nicht verändert werden.
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
 
+        // Prüfung auf korrekte Anzahl der änderungen.
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
-    // Test für den negativen Fall: Es gibt kein Naked Triple. Die Regel darf nichts tun.
+    /* Test für den negativen Fall: Es gibt kein Naked Triple.
+     * Die Regel darf aus Feldern und anderen Feldern nicht entfernen.
+     */
     @Test
     void apply_WhenNoNakedTripleExists_ShouldDoNothing() {
-        //ARRANGE
+        // ARRANGE
+
         // Fields Simulieren.
         when(field1.getValue()).thenReturn(0);
         when(field2.getValue()).thenReturn(0);
@@ -201,30 +232,37 @@ public class NakedTripleRuleTest {
         when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
         when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
-        //ACT
+        // ACT
+
+        // Test auf Regel anwenden.
         int changes = rule.apply(mockGrid);
 
-        //ASSERT
+        // ASSERT
+
+        // Kein Feld darf verändert worden sein.
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(otherField1, never()).removeCandidate(anyInt());
         verify(otherField2, never()).removeCandidate(anyInt());
 
+        // Prüfung auf korrekte Anzahl der änderungen.
         assertEquals(0, changes, "Keine änderungen erwartet");
     }
 
-    // Test für den negativen Fall: Es gibt Felder mit 2/3 Kandidaten, aber ihre
-    // Vereinigungsmenge enthält mehr als 3 verschiedene Kandidaten.
+    /* Test für den negativen Fall: Es gibt Felder mit 2 oder 3 Kandidaten, aber ihre
+     * Vereinigungsmenge enthält mehr als 3 verschiedene Kandidaten.
+     * Die Regel darf nichts tun.
+     */
     @Test
     void apply_WhenUnionOfCandidatesIsGreaterThanThree_ShouldDoNothing() {
-        //ARRANGE
-        // Die Vereinigung der drei Felder ist größer als drei.
+        // ARRANGE
+
         // Fields Simulieren.
         when(field1.getValue()).thenReturn(0);
         when(field2.getValue()).thenReturn(0);
         when(field3.getValue()).thenReturn(0);
         when(otherField1.getValue()).thenReturn(0);
-        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2)));
+        when(field1.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 2, 3)));
         when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(2, 3)));
         when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 4)));
         when(otherField1.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 6)));
@@ -236,22 +274,30 @@ public class NakedTripleRuleTest {
         when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
         when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
-        //ACT
+        // ACT
+
+        // Test auf Regel anwenden.
         int changes = rule.apply(mockGrid);
 
-        //ASSERT
+        // ASSERT
+
+        // Kein Feld darf verändert worden sein.
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
         verify(otherField1, never()).removeCandidate(anyInt());
+
+        // Prüfung auf korrekte Anzahl der änderungen.
         assertEquals(0, changes, "Keine Änderung erwartet, wenn die Vereinigung größer als 3 ist.");
     }
 
-    // Test für den Grenzfall: Ein Triple wird gefunden, aber die Kandidaten sind
-    //  bei den anderen Feldern bereits entfernt.
+    /* Test für den Grenzfall: Ein Triple {1, 5, 8} wird gefunden, aber die Kandidaten sind
+     * bei den anderen Feldern bereits entfernt. Die Regel darf nichts tun.
+     */
     @Test
     void apply_WhenTripleExistsButCandidatesAlreadyRemoved_ShouldReportZeroChanges() {
         // ARRANGE
+
         // Fields Simulieren.
         when(field1.getValue()).thenReturn(0);
         when(field2.getValue()).thenReturn(0);
@@ -274,31 +320,36 @@ public class NakedTripleRuleTest {
         when(otherField1.removeCandidate(5)).thenReturn(false);
         when(otherField1.removeCandidate(8)).thenReturn(false);
 
-        //ACT
+        // ACT
+
+        // Test auf Regel anwenden.
         int changes = rule.apply(mockGrid);
 
-        //ASSERT
+        // ASSERT
+
+        // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein.
         verify(otherField1).removeCandidate(1);
         verify(otherField1).removeCandidate(5);
         verify(otherField1).removeCandidate(8);
-
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
 
+        // Prüfung auf korrekte Anzahl der änderungen.
         assertEquals(0, changes, "Keine Änderung darf gemeldet werden, wenn Kandidaten schon entfernt waren.");
     }
 
-     // Testfall: Prüft, ob Felder mit einem festen Wert (gelöste Felder) bei der
-     // Suche nach potenziellen Naked Triples korrekt ignoriert werden.
+     /* Test für Grenzfall: Prüft, ob gelöste Felder bei der
+      * Suche nach potenziellen Naked Triples korrekt ignoriert werden.
+      */
     @Test
     void apply_WhenPotentialTripleIncludesSolvedField_ShouldIgnoreSolvedField() {
         // ARRANGE
+
         // Fields Simulieren.
-        // field1 ist gelöst.
-        when(field1.getValue()).thenReturn(9); // Gelöstes Feld
-        when(field2.getValue()).thenReturn(0); // Leeres Feld
-        when(field3.getValue()).thenReturn(0); // Leeres Feld
+        when(field1.getValue()).thenReturn(9);
+        when(field2.getValue()).thenReturn(0);
+        when(field3.getValue()).thenReturn(0);
         when(otherField1.getValue()).thenReturn(0);
         when(field2.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 5)));
         when(field3.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 8)));
@@ -312,14 +363,19 @@ public class NakedTripleRuleTest {
         when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
         // ACT
+
+        // Test auf Regel anwenden.
         int changes = rule.apply(mockGrid);
 
         // ASSERT
+
+        // Es darf kein Kandidat gelöscht sein, da kein Naked Triple vorliegt.
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
         verify(otherField1, never()).removeCandidate(anyInt());
 
+        // Prüfung auf korrekte Anzahl der änderungen.
         assertEquals(0, changes, "Keine Änderungen sollten gemacht werden, da gelöste Felder bei der Triple-Erkennung ignoriert werden müssen.");
     }
 }
