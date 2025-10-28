@@ -4,7 +4,26 @@ import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 import org.I23b_B5.solver.IRule;
 
+/**
+ * Implementiert die Sudoku-Strategie "Basic Elimination".
+ *
+ * <p>Für jedes gelöste Feld werden die entsprechenden Werte aus allen anderen Feldern
+ * in derselben Zeile, Spalte und Box entfernt.
+ *
+ * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
+ * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
+ * Alle zugehörigen Unit-Tests befinden sich in BasicEliminationRuleTest.
+ */
+
 public class BasicEliminationRule implements IRule {
+
+    /**
+     * Wendet die Basic Elimination Regel auf das gegebene Sudoku-Grid an.
+     *
+     * @param grid das Sudoku-Grid, auf dem die Regel angewendet wird
+     * @return die Gesamtanzahl der Kandidaten, die erfolgreich entfernt wurden
+     */
+
     @Override
     public int apply(Grid grid) {
         int changesMade = 0;  //Zähler der änderungen.
@@ -31,7 +50,7 @@ public class BasicEliminationRule implements IRule {
                     }
                     // In derselben Spalte.
                     for (Field fieldInCol : grid.getColumn(col)) {
-                        if (fieldInCol != currentField) {
+                        if (fieldInCol != currentField) { // Kandidaten dürfen nicht im gelösten Feld entfernt werden.
                             if (fieldInCol.removeCandidate(valueToRemove)) {
                                 changesMade++;
                             }
@@ -40,7 +59,7 @@ public class BasicEliminationRule implements IRule {
                     // Im selben Block.
                     int blockIndex = grid.calculateBox(row, col);
                     for (Field fieldInBlock : grid.getNineBox(blockIndex)) {
-                        if (fieldInBlock != currentField) {
+                        if (fieldInBlock != currentField) { // Kandidaten dürfen nicht im gelösten Feld entfernt werden.
                             if (fieldInBlock.removeCandidate(valueToRemove)) {
                                 changesMade++;
                             }
