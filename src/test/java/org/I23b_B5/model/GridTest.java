@@ -34,7 +34,7 @@ public class GridTest {
             new Grid(sudokuNr, finalSudoku);
         });
 
-        String expectedMessage = "Sudoku ist fehlerhaft formatiert";
+        String expectedMessage = "Sudoku darf nur Zahlen von 0-9 enthalten";
         String actualMessage = exception.getMessage();
 
         assertEquals(expectedMessage, actualMessage);
@@ -52,7 +52,7 @@ public class GridTest {
             new Grid(sudokuNr, finalSudoku);
         });
 
-        String expectedMessage = "Sudoku darf nur Zahlen von 0-9 enthalten";
+        String expectedMessage = "Sudoku ist nicht lösbar";
         String actualMessage = exception.getMessage();
 
         assertEquals(expectedMessage, actualMessage);
