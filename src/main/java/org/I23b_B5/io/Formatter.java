@@ -5,6 +5,8 @@ import org.I23b_B5.model.Grid;
 import org.I23b_B5.model.Stats;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Formatter {
     private String number;
@@ -38,21 +40,27 @@ public class Formatter {
         io.writeFile(output, Path.of(filename));
     }
 
-    public Grid getInput (Path path) {
-        Logger.debug("------ Formatter: getInput("+path.toString()+") ------");
-        String input = io.readFile(path);
-        Logger.debug("Formatter: Read input: " + input + " from file.");
-        this.number = input.substring(0, 4);
-        Logger.debug("Formatter: Number has been formatted to: " + this.number);
-        this.sudoku = input.substring(4);
-        Logger.debug("Formatter: Sudoku has been formatted to: " + this.sudoku);
-        Grid returnGrid = new Grid(this.number,this.sudoku);
-        if (input.length() != 85) {
-            Logger.error("Formatter: Input length is incorrect. Expected 85 characters but got " + input.length());
-            returnGrid.setStatus(2);
+    public List<Grid> getInput (Path path) {
+        Logger.debug("------ Formatter: getInput(" + path.toString() + ") ------");
+        ArrayList<String> input = io.readFile(path);
+        List<Grid> returnGrids = new ArrayList<>();
+        for (int i = 0; i < input.size(); i++) {
+            String line = input.get(i);
+            Logger.debug("Formatter: Read line: " + line + " from file.");
+            this.number = line.substring(0, 4);
+            Logger.debug("Formatter: Number has been formatted to: " + this.number);
+            this.sudoku = line.substring(4);
+            Logger.debug("Formatter: Sudoku has been formatted to: " + this.sudoku);
+            Grid returnGrid = new Grid(this.number, this.sudoku);
+            returnGrids.add(returnGrid);
+            if (line.length() != 85) {
+                Logger.error("Formatter: Input length is incorrect. Expected 85 characters but got " + line.length());
+                returnGrid.setStatus(2);
+            }
         }
+        Logger.info("Formatter: getInput: Read" + returnGrids.size() + " Sudokus from file.");
         Logger.debug("");
-        return returnGrid;
+        return returnGrids;
     }
 
     public String getNumber() {

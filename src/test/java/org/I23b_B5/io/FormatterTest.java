@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
@@ -114,7 +115,7 @@ public class FormatterTest {
         Logger.debug("------ FormatterTest: testImportFormatting ------");
         String expectedSudoku = "030000000000195000008000060800060000400800001000020000060000280000419005000000070";
         String expectedNumber = "0001";
-        when(mIO.readFile(testIn)).thenReturn(testInText);
+        when(mIO.readFile(testIn)).thenReturn(new ArrayList<>(List.of(testInText)));
         mFormatter.getInput(this.testIn);
         Logger.debug("FormatterTest: Comparing formatted output with expected output.");
         assertEquals(expectedSudoku, mFormatter.getSudoku());
