@@ -23,6 +23,7 @@ import static org.mockito.Mockito.*;
  * Jeder Test prüft genau einen Sachverhalt. Die Klasse folgt der Single Responsibility für Tests.
  * Gemäß der Vorgaben werden Mocks verwendet, um das Verhalten zu simulieren.
  */
+
 @ExtendWith(MockitoExtension.class)
 public class NakedTripleRuleTest {
 
@@ -88,7 +89,7 @@ public class NakedTripleRuleTest {
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
@@ -142,7 +143,7 @@ public class NakedTripleRuleTest {
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
@@ -204,7 +205,7 @@ public class NakedTripleRuleTest {
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
@@ -245,7 +246,7 @@ public class NakedTripleRuleTest {
         verify(otherField1, never()).removeCandidate(anyInt());
         verify(otherField2, never()).removeCandidate(anyInt());
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(0, changes, "Keine änderungen erwartet");
     }
 
@@ -287,7 +288,7 @@ public class NakedTripleRuleTest {
         verify(field3, never()).removeCandidate(anyInt());
         verify(otherField1, never()).removeCandidate(anyInt());
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(0, changes, "Keine Änderung erwartet, wenn die Vereinigung größer als 3 ist.");
     }
 
@@ -327,15 +328,17 @@ public class NakedTripleRuleTest {
 
         // ASSERT
 
-        // Die Triple-Kandidaten müssen bei otherField1 und 2 entfernt worden sein.
+        // Die Triple-Kandidaten müssen bei otherField1 und 2 versucht worden sein zu entfernen.
         verify(otherField1).removeCandidate(1);
         verify(otherField1).removeCandidate(5);
         verify(otherField1).removeCandidate(8);
+
+        // Die Felder des Triples selbst dürfen nicht verändert werden.
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(0, changes, "Keine Änderung darf gemeldet werden, wenn Kandidaten schon entfernt waren.");
     }
 
@@ -369,13 +372,13 @@ public class NakedTripleRuleTest {
 
         // ASSERT
 
-        // Es darf kein Kandidat gelöscht sein, da kein Naked Triple vorliegt.
+        // Es darf kein Kandidat gelöscht worden sein.
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3, never()).removeCandidate(anyInt());
         verify(otherField1, never()).removeCandidate(anyInt());
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(0, changes, "Keine Änderungen sollten gemacht werden, da gelöste Felder bei der Triple-Erkennung ignoriert werden müssen.");
     }
 }

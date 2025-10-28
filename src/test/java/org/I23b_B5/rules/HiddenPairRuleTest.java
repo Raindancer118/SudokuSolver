@@ -27,11 +27,11 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 public class HiddenPairRuleTest {
 
-    // Simulieren des Grids
+    // Mock des Grids
     @Mock
     private Grid mockGrid;
 
-    // Simulieren der Felder
+    // Mock der Felder.
     @Mock
     private Field field1, field2, field3, field4;
 
@@ -39,8 +39,9 @@ public class HiddenPairRuleTest {
     @InjectMocks
     HiddenPairRule rule;
 
-    // Test für den positiven Fall: Zwei Felder haben mehrere Kandidaten, ein Kandidat kann
-    // aber nirgendwo anders in der Zeile sein.
+    /* Test für den positiven Fall: Zwei Felder haben mehrere Kandidaten, ein Kandidat kann
+     * aber nirgendwo anders in der Zeile sein.
+     */
     @Test
     void apply_WhenHiddenPairExistInRow_ShouldRemoveOthers() {
         // ARRANGE
@@ -93,8 +94,9 @@ public class HiddenPairRuleTest {
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
-    // Test für den positiven Fall: Zwei Felder haben mehrere Kandidaten, ein Kandidat kann
-    // aber nirgendwo anders in der Spalte sein.
+    /* Test für den positiven Fall: Zwei Felder haben mehrere Kandidaten, ein Kandidat kann
+     * aber nirgendwo anders in der Spalte sein.
+     */
     @Test
     void apply_WhenHiddenPairExistInColumn_ShouldRemoveOthers() {
         // ARRANGE
@@ -147,8 +149,9 @@ public class HiddenPairRuleTest {
         assertEquals(3, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
-    // Test für den positiven Fall: Zwei Felder haben mehrere Kandidaten, ein Kandidat kann
-    // aber nirgendwo anders in der Box sein.
+    /* Test für den positiven Fall: Zwei Felder haben mehrere Kandidaten, ein Kandidat kann
+     * aber nirgendwo anders in der Box sein.
+     */
     @Test
     void apply_WhenHiddenPairExistInBox_ShouldRemoveOthers() {
         // ARRANGE
@@ -238,9 +241,10 @@ public class HiddenPairRuleTest {
         assertEquals(0, changes, "Wenn kein HiddenPair existiert, darf es keine Änderungen geben.");
     }
 
-    // Test für den Grenzfall: Ein Hidden Pair wird gefunden, aber die Zielfelder
-    // enthalten bereits nur die Kandidaten des Paares.
-    // Die Regel darf nichts tun.
+    /* Test für den Grenzfall: Ein Hidden Pair wird gefunden, aber die Zielfelder
+     * enthalten bereits nur die Kandidaten des Paares.
+     * Die Regel darf nichts tun.
+     */
     @Test
     void apply_WhenHiddenPairFoundButFieldsAlreadyClean_ShouldDoNothing() {
         // ARRANGE

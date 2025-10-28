@@ -25,11 +25,11 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 public class BasicEliminationRuleTest {
 
-    // Simulieren des Grids
+    // Mock des Grids
     @Mock
     private Grid mockGrid;
 
-    // Simulieren der Felder
+    // Mock der Felder.
     @Mock
     private Field solvedField, solvedField2, emptyField1, emptyField2, basicEmptyField;
 
@@ -37,8 +37,9 @@ public class BasicEliminationRuleTest {
     @InjectMocks
     private BasicEliminationRule rule;
 
-    // Test für den positiven Fall: Ein gelöstes Feld existiert in der Zeile und die Regel
-    // entfernt dessen Wert erfolgreich als Kandidat bei den Nachbarfeldern.
+    /* Test für den positiven Fall: Ein gelöstes Feld existiert in der Zeile und die Regel
+     * entfernt dessen Wert erfolgreich als Kandidat bei den Nachbarfeldern.
+     */
     @Test
     void apply_WhenSolvedFieldExistsInRow_ShouldRemoveCandidateFromPeers() {
         // ARRANGE
@@ -79,8 +80,9 @@ public class BasicEliminationRuleTest {
         assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
     }
 
-    // Test für den positiven Fall: Ein gelöstes Feld existiert in der Spalte und die Regel
-    // entfernt dessen Wert erfolgreich als Kandidat bei den Nachbarfeldern.
+    /* Test für den positiven Fall: Ein gelöstes Feld existiert in der Spalte und die Regel
+     * entfernt dessen Wert erfolgreich als Kandidat bei den Nachbarfeldern.
+     */
     @Test
     void apply_WhenSolvedFieldExistsInColumn_ShouldRemoveCandidateFromPeers() {
         // ARRANGE
@@ -121,8 +123,9 @@ public class BasicEliminationRuleTest {
         assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
     }
 
-    // Test für den positiven Fall: Ein gelöstes Feld existiert in der Box und die Regel
-    // entfernt dessen Wert erfolgreich als Kandidat bei den Nachbarfeldern.
+    /* Test für den positiven Fall: Ein gelöstes Feld existiert in der Box und die Regel
+     * entfernt dessen Wert erfolgreich als Kandidat bei den Nachbarfeldern.
+     */
     @Test
     void apply_WhenSolvedFieldExistsInBox_ShouldRemoveCandidateFromPeers() {
         // ARRANGE
@@ -163,8 +166,9 @@ public class BasicEliminationRuleTest {
         assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
     }
 
-    // Test des negativen Falls: Es gibt keine gelösten Felder.
-    // Die Regel muss das erkennen und darf nichts tun.
+    /* Test für den negativen Fall: Es gibt keine gelösten Felder.
+     * Die Regel muss das erkennen und darf nichts tun.
+     */
     @Test
     void apply_WhenNoSolvedFieldsExist_ShouldDoNothing() {
         // ARRANGE
@@ -187,8 +191,9 @@ public class BasicEliminationRuleTest {
         assertEquals(0, changes, "Wenn keine gelösten Felder existieren, darf es keine Änderungen geben.");
     }
 
-    // Ein Kandidat soll entfernt werden, ist aber
-    // im Nachbarfeld gar nicht mehr vorhanden.
+    /* Test für den Grenzfall: Ein Kandidat soll entfernt werden, ist aber
+     * im Nachbarfeld gar nicht mehr vorhanden.
+     */
     @Test
     void apply_WhenCandidateAlreadyRemoved_ShouldReportZeroChanges() {
         // ARRANGE
@@ -225,7 +230,7 @@ public class BasicEliminationRuleTest {
         assertEquals(0, changes, "Die Anzahl muss null sein");
     }
 
-    // Mehrere Felder in einer Gruppe sind gelöst und beide Werte müssen entfernt werden.
+    // Test für den Grenzfall: Mehrere Felder in einer Gruppe sind gelöst und beide Werte müssen entfernt werden.
     @Test
     void apply_WhenMultipleSolvedFieldsInGroup_ShouldProcessAll() {
         // ARRANGE
