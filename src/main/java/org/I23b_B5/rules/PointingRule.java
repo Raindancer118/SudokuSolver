@@ -49,7 +49,7 @@ abstract public class PointingRule implements IRule {
 
     /**
      * Remove candidate int.
-     *
+     * <p>
      * Removes a candidate from a Field array excluding the Fields in the dontRemovelist
      *
      * @param fields     the fields

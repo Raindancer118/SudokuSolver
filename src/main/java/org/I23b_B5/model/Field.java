@@ -11,9 +11,21 @@ import java.util.List;
  * used for the Fields of the Sudoku Grid
  */
 public class Field {
+    /**
+     * The Row.
+     */
     private int row;
+    /**
+     * The Column.
+     */
     private int column;
+    /**
+     * The Value.
+     */
     private int value;
+    /**
+     * The Candidates.
+     */
     private ArrayList<Integer> candidates;
 
     /**
@@ -66,7 +78,7 @@ public class Field {
     }
 
     /**
-     * Show candidates list.
+     * get an unmodifiableList of candidates.
      *
      * @return the list
      */
@@ -77,7 +89,7 @@ public class Field {
     }
 
     /**
-     * Remove candidate boolean.
+     * Remove candidate and get a boolean for success.
      *
      * @param candidate the candidate
      * @return the boolean for successful

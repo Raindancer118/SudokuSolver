@@ -3,14 +3,28 @@ package org.I23b_B5.model;
 
 import org.I23b_B5.cli.Logger;
 
+import java.util.ArrayList;
+
 /**
  * The type Grid.
  * Manages Sudoku grid and interactions with the grid
  */
 public class Grid {
+    /**
+     * The Sudoku felder.
+     */
     private Field[][] sudokuFelder;
+    /**
+     * The Solved.
+     */
     private boolean solved;
+    /**
+     * The Sudoku nr.
+     */
     private String sudokuNr;
+    /**
+     * The Status.
+     */
     private String status;
 
     /**
@@ -29,7 +43,11 @@ public class Grid {
         if (sudokuString.length() != 81) {
             throw new IllegalArgumentException("Sudoku muss 81 Zahlen haben");
         }
+        if (!hasOnlyDigits(sudokuString)) {
+            throw new IllegalArgumentException("Sudoku darf nur Zahlen von 0-9 enthalten");
+        }
 
+        // Füllen des 2D-Arrays mit Field-Objekten
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
                 int stringIndex = (i * 9) + j;
@@ -40,7 +58,69 @@ public class Grid {
             }
         }
 
+        if (!checkSolvable()) {
+            throw new IllegalArgumentException("Sudoku ist nicht lösbar");
+        }
+
     }
+
+    /**
+     * Has only digits boolean.
+     * checks if the sudoku string contains only digits
+     * @param sudokuString the sudoku string
+     * @return the boolean
+     */
+    private boolean hasOnlyDigits(String sudokuString) {
+        for (int i = 0; i < sudokuString.length(); i++) {
+            char currentChar = sudokuString.charAt(i);
+            if (!Character.isDigit(currentChar)) {
+                Logger.error("Sudoku darf nur Zahlen von 0-9 enthalten");
+                return false;
+            }
+
+        }
+        return true;
+    }
+
+
+    /**
+     * Check solvable boolean.
+     * checks if the sudoku is solvable by checking for duplicates in rows, columns and nineboxes
+     * @return the boolean
+     */
+    private boolean checkSolvable() {
+        for (int i = 0; i < 9; i++) {
+            Field[] currentNinebox = getNineBox(i);
+            Field[] currentRow = getRow(i);
+            Field[] currentColumn = getColumn(i);
+            ArrayList<Integer> seenInNinebox = new ArrayList<>();
+            ArrayList<Integer> seenInRow = new ArrayList<>();
+            ArrayList<Integer> seenInColumn = new ArrayList<>();
+            for (int j = 0; j < 9; j++) {
+                // check Ninebox for duplicates except 0
+                if (seenInNinebox.contains(currentNinebox[j].getValue() ) && currentNinebox[j].getValue() != 0) {
+                    return false;
+                }
+                seenInNinebox.add(currentNinebox[j].getValue());
+                // check Row for duplicates except 0
+                if (seenInRow.contains(currentRow[j].getValue()) && currentRow[j].getValue() != 0) {
+                    return false;
+                }
+                seenInRow.add(currentRow[j].getValue());
+                // check Column for duplicates except 0
+                if (seenInColumn.contains(currentColumn[j].getValue()) && currentColumn[j].getValue() != 0) {
+                    return false;
+                }
+                seenInColumn.add(currentColumn[j].getValue());
+            }
+            seenInNinebox.clear();
+            seenInRow.clear();
+            seenInColumn.clear();
+        }
+
+    return true;
+    }
+
 
     /**
      * Get status string.
@@ -64,7 +144,7 @@ public class Grid {
     }
 
     /**
-     * Get row field [ ].
+     * Get row Field Array.
      *
      * @param row the row
      * @return the field [ ]
@@ -79,7 +159,7 @@ public class Grid {
     }
 
     /**
-     * Get column field [ ].
+     * Get column Field Array.
      *
      * @param column the column
      * @return the field [ ]
@@ -94,7 +174,7 @@ public class Grid {
     }
 
     /**
-     * Get nine box field [ ].
+     * Get ninebox Field Array.
      *
      * @param boxNumber the box number
      * @return the field [ ]
@@ -123,7 +203,7 @@ public class Grid {
 
     /**
      * Check solved boolean.
-     *
+     * checks if the sudoku for 0s and sets the status
      * @return the boolean
      */
     public Boolean checkSolved() {
@@ -169,7 +249,7 @@ public class Grid {
 
     /**
      * Calculate box int.
-     *
+     * Calculates the box number from row and column
      * @param row    the row
      * @param column the column
      * @return the int
@@ -184,6 +264,11 @@ public class Grid {
 
     }
 
+
+    /**
+     * get the Sudoku as a String.
+     * @return the string
+     */
     @Override
     public String toString() {
         Logger.debug("------ Grid: toString() ------");
