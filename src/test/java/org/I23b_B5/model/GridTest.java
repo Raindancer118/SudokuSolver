@@ -10,7 +10,6 @@ public class GridTest {
 
     private Grid gridToTest;
 
-    // First 4 are the SudokuNr.
     @BeforeEach
     public void setup() {
         //               SudokuNr.  Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
@@ -25,8 +24,46 @@ public class GridTest {
     }
 
     @Test
-    public void shortStringTest() {
-        //                     Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7
+    public void letterConstructorTest() {
+        //               Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7
+        String Sudoku = "E30050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005";
+        Sudoku = Sudoku.replace(" ", "");
+        final String finalSudoku = Sudoku;
+        String sudokuNr = "0001";
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            new Grid(sudokuNr, finalSudoku);
+        });
+
+        String expectedMessage = "Sudoku ist fehlerhaft formatiert";
+        String actualMessage = exception.getMessage();
+
+        assertEquals(expectedMessage, actualMessage);
+
+    }
+
+    @Test
+    public void notValidSudokuTest() {
+        //               Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7
+        String Sudoku = "330050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005";
+        Sudoku = Sudoku.replace(" ", "");
+        final String finalSudoku = Sudoku;
+        String sudokuNr = "0001";
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            new Grid(sudokuNr, finalSudoku);
+        });
+
+        String expectedMessage = "Sudoku darf nur Zahlen von 0-9 enthalten";
+        String actualMessage = exception.getMessage();
+
+        assertEquals(expectedMessage, actualMessage);
+
+    }
+
+
+
+    @Test
+    public void shortStringConstructorTest() {
+        //               Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7
         String Sudoku = "030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005";
         Sudoku = Sudoku.replace(" ", "");
         final String finalSudoku = Sudoku;
@@ -38,7 +75,7 @@ public class GridTest {
         String expectedMessage = "Sudoku muss 81 Zahlen haben";
         String actualMessage = exception.getMessage();
 
-        assertTrue(actualMessage.contains(expectedMessage));
+        assertEquals(expectedMessage, actualMessage);
 
     }
 
