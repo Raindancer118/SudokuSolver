@@ -71,11 +71,11 @@ public class BasicEliminationRuleTest {
 
         // ASSERT
 
-        // Die Kandidaten müssen entfernt worden sein.
+        // Der Kandidat drei muss aus emptyField1 und emptyField2 entfernt worden sein.
         verify(emptyField1).removeCandidate(3);
         verify(emptyField2).removeCandidate(3);
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
     }
 
@@ -113,11 +113,11 @@ public class BasicEliminationRuleTest {
 
         // ASSERT
 
-        // Die Kandidaten müssen entfernt worden sein.
+        // Der Kandidat drei muss aus emptyField1 und emptyField2 entfernt worden sein.
         verify(emptyField1).removeCandidate(3);
         verify(emptyField2).removeCandidate(3);
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
     }
 
@@ -155,11 +155,11 @@ public class BasicEliminationRuleTest {
 
         // ASSERT
 
-        // Die Kandidaten müssen entfernt worden sein.
+        // Der Kandidat drei muss aus emptyField1 und emptyField2 entfernt worden sein.
         verify(emptyField1).removeCandidate(3);
         verify(emptyField2).removeCandidate(3);
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(2, changes, "Die Regel muss die Summe aller erfolgreichen Änderungen melden.");
     }
 
@@ -183,7 +183,7 @@ public class BasicEliminationRuleTest {
         // Kein Feld darf verändert worden sein.
         verify(basicEmptyField, never()).removeCandidate(anyInt());
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(0, changes, "Wenn keine gelösten Felder existieren, darf es keine Änderungen geben.");
     }
 
@@ -218,10 +218,10 @@ public class BasicEliminationRuleTest {
 
         // ASSERT
 
-        // Regel muss versucht haben Feld zu entfernen.
+        // Regel muss versucht haben sieben aus Field1 zu entfernen.
         verify(emptyField1, atLeastOnce()).removeCandidate(7);
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(0, changes, "Die Anzahl muss null sein");
     }
 
@@ -257,11 +257,11 @@ public class BasicEliminationRuleTest {
 
         // ASSERT
 
-        // Die Kandidaten müssen entfernt worden sein.
+        // Regel muss drei und fünf aus Field1 entfernen.
         verify(emptyField1).removeCandidate(3);
         verify(emptyField1).removeCandidate(5);
 
-        // Prüfung auf korrekte Anzahl der änderungen.
+        // Prüfung auf korrekte Anzahl der Änderungen.
         assertEquals(2, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 }
