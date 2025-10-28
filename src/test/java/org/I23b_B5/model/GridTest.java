@@ -17,7 +17,7 @@ public class GridTest {
 
 
         //                 Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7     Row.8
-        String Sudoku = "030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005 000000070";
+        String Sudoku =   "530070000 600195000 098000060 800060003 400803001 700020006 060000280 000419005 000080079";
         String sudokuNr = "0001";
         Sudoku = Sudoku.replace(" ", "");
         gridToTest = new Grid(sudokuNr, Sudoku);
@@ -64,7 +64,7 @@ public class GridTest {
     @Test
     public void shortStringConstructorTest() {
         //               Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7
-        String Sudoku = "030050000 000195000 008000060 800060000 400800001 000020000 060000280 000419005";
+        String Sudoku = "030000000 000195000 008000060 800060000 400800001 000020000 060000280 000419005";
         Sudoku = Sudoku.replace(" ", "");
         final String finalSudoku = Sudoku;
         String sudokuNr = "0001";
