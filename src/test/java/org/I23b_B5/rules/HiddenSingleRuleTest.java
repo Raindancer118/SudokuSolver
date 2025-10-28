@@ -39,8 +39,9 @@ public class HiddenSingleRuleTest {
     HiddenSingleRule rule;
 
 
-    // Test für den positiven Fall: Ein Feld hat mehrere Kandidaten, ein Kandidat kann
-    // aber nirgendwo anders in der Zeile sein.
+    /* Test für den positiven Fall: Ein Feld hat mehrere Kandidaten, ein Kandidat kann
+     * aber nirgendwo anders in der Zeile sein.
+     */
     @Test
     void apply_WhenHiddenSingleExistInRow_ShouldRemoveOthers(){
         // ARRANGE
@@ -86,8 +87,9 @@ public class HiddenSingleRuleTest {
         assertEquals(2, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
-    // Test für den positiven Fall: Ein Feld hat mehrere Kandidaten, ein Kandidat kann
-    // aber nirgendwo anders in der Spalte sein.
+    /* Test für den positiven Fall: Ein Feld hat mehrere Kandidaten, ein Kandidat kann
+     * aber nirgendwo anders in der Spalte sein.
+     */
     @Test
     void apply_WhenHiddenSingleExistInColumn_ShouldRemoveOthers(){
         // ARRANGE
@@ -133,8 +135,9 @@ public class HiddenSingleRuleTest {
         assertEquals(2, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
-    // Test für den positiven Fall: Ein Feld hat mehrere Kandidaten, ein Kandidat kann
-    // aber nirgendwo anders in der Box sein.
+    /* Test für den positiven Fall: Ein Feld hat mehrere Kandidaten, ein Kandidat kann
+     * aber nirgendwo anders in der Box sein.
+     */
     @Test
     void apply_WhenHiddenSingleExistInBox_ShouldRemoveOthers(){
         // ARRANGE
@@ -181,8 +184,9 @@ public class HiddenSingleRuleTest {
         assertEquals(2, changes, "Die Regel muss die korrekte Anzahl aller erfolgreichen Änderungen melden.");
     }
 
-    // Test für negativen Fall: Es gibt kein HiddenSingle
-    // alle Kandidaten kommen nicht oder mehrfach vor.
+    /* Test für negativen Fall: Es gibt kein HiddenSingle
+     * alle Kandidaten kommen nicht oder mehrfach vor.
+     */
     @Test
     void apply_WhenNoHiddenSingleExist_ShouldDoNothing(){
         // ARRANGE
