@@ -1,6 +1,5 @@
 package org.I23b_B5.rules;
 
-import org.I23b_B5.rules.ClaimingPairRule;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 import org.junit.jupiter.api.BeforeEach;
@@ -30,7 +29,7 @@ public class ClaimingPairRuleTest {
 
     // REGELKLASSE GEÄNDERT
     @InjectMocks
-    ClaimingPairRule rule;
+    AbstractClaimingRule.ClaimingPairRule rule;
 
     // Helper zum Erstellen von Kandidatenlisten
     private List<Integer> candidates(Integer... nums) {
