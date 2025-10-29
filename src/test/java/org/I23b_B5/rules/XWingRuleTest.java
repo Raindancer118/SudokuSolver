@@ -12,24 +12,31 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
 import java.util.Arrays;
-import java.util.List;
 
-import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
+/**
+ * Unit tests for the XWingRule class, which implements the X-Wing strategy for solving Sudoku puzzles.
+ */
 public class XWingRuleTest {
 
     @Mock
-    private Grid mGrid;
+    private Grid mGrid; // Mocked Grid object representing the Sudoku grid.
     @Mock
-    private Field mField;
+    private Field mField; // Mocked Field object representing a single cell in the Sudoku grid.
 
-    private Field[] preppedField;
+    private Field[] preppedField; // Array of mocked Field objects used for test setup.
 
     @InjectMocks
-    private XWingRule mXWingRule;
+    private XWingRule mXWingRule; // Instance of XWingRule under test.
 
+    /**
+     * Sets up the test environment before each test.
+     * Initializes mocked objects and defines their behavior.
+     */
     @BeforeEach
     public void setUp() {
         // Always returns 0 as current value.
@@ -55,9 +62,57 @@ public class XWingRuleTest {
         }
     }
 
+    /**
+     * Tests the apply method of the XWingRule class.
+     * Verifies that the method executes without errors.
+     */
     @Test
     public void testApply() {
         mXWingRule.apply(mGrid);
     }
 
+    /**
+     * Verifies that the X-Wing strategy eliminates candidates correctly in rows.
+     */
+    @Test
+    public void eliminatesCandidatesInRows() {
+        when(mGrid.getRow(0)).thenReturn(preppedField);
+        when(mGrid.getRow(1)).thenReturn(preppedField);
+        when(mField.showCandidates()).thenReturn(Arrays.asList(2));
+        mXWingRule.apply(mGrid);
+        verify(mField, atLeastOnce()).removeCandidate(1);
+    }
+
+    /**
+     * Verifies that the X-Wing strategy eliminates candidates correctly in columns.
+     */
+    @Test
+    public void eliminatesCandidatesInColumns() {
+        when(mGrid.getColumn(0)).thenReturn(preppedField);
+        when(mGrid.getColumn(1)).thenReturn(preppedField);
+        when(mField.showCandidates()).thenReturn(Arrays.asList(2));
+        mXWingRule.apply(mGrid);
+        verify(mField, atLeastOnce()).removeCandidate(1);
+    }
+
+    /**
+     * Ensures no candidates are removed when no X-Wing pattern is found.
+     */
+    @Test
+    public void doesNotEliminateCandidatesWithoutXWing() {
+        when(mField.showCandidates()).thenReturn(Arrays.asList(2));
+        mXWingRule.apply(mGrid);
+        verify(mField, never()).removeCandidate(anyInt());
+    }
+
+    /**
+     * Verifies that the apply method returns the correct number of changes made.
+     */
+    @Test
+    public void returnsCorrectChangeCount() {
+        when(mField.showCandidates()).thenReturn(Arrays.asList(2));
+        when(mField.removeCandidate(1)).thenReturn(true);
+        int changes = mXWingRule.apply(mGrid);
+        assertEquals(9, changes);
+    }
 }
