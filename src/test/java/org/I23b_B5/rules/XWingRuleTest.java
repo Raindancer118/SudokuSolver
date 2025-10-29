@@ -18,101 +18,116 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
-/**
- * Unit tests for the XWingRule class, which implements the X-Wing strategy for solving Sudoku puzzles.
- */
 public class XWingRuleTest {
 
     @Mock
-    private Grid mGrid; // Mocked Grid object representing the Sudoku grid.
+    private Grid mGrid;
     @Mock
-    private Field mField; // Mocked Field object representing a single cell in the Sudoku grid.
+    private Field mField;
 
-    private Field[] preppedField; // Array of mocked Field objects used for test setup.
+    private Field[][] mockFields;
 
     @InjectMocks
-    private XWingRule mXWingRule; // Instance of XWingRule under test.
+    private XWingRule mXWingRule;
 
-    /**
-     * Sets up the test environment before each test.
-     * Initializes mocked objects and defines their behavior.
-     */
     @BeforeEach
     public void setUp() {
-        // Always returns 0 as current value.
-        preppedField = new Field[9];
-        for (int i = 0; i < 9; i++) {
-            preppedField[i] = mField;
-            when(mField.getValue()).thenReturn(0);
-            when(mField.showCandidates()).thenReturn(Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9));
-            when(mField.removeCandidate(1)).thenReturn(true);
-        }
-        // Mocking Behavior
-        for (int i = 0; i < 9; i++) {
-            when(mGrid.getRow(i)).thenReturn(preppedField);
-        }
-        for (int i = 0; i < 9; i++) {
-            when(mGrid.getColumn(i)).thenReturn(preppedField);
-        }
-        // For testing findXWingInRows & findXWingInColumns
-        for (int i = 0; i < 9; i++) {
-            for (int j = 0; j < 9; j++) {
-                when(mGrid.getField(i, j)).thenReturn(preppedField[0]);
+        mockFields = new Field[9][9];
+
+        for (int r = 0; r < 9; r++) {
+            for (int c = 0; c < 9; c++) {
+                Field mockField = mock(Field.class);
+                when(mockField.getValue()).thenReturn(0);
+                when(mockField.showCandidates()).thenReturn(Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9));
+                mockFields[r][c] = mockField;
+                when(mGrid.getField(r, c)).thenReturn(mockField);
             }
         }
     }
 
-    /**
-     * Tests the apply method of the XWingRule class.
-     * Verifies that the method executes without errors.
-     */
     @Test
     public void testApply() {
         mXWingRule.apply(mGrid);
     }
 
-    /**
-     * Verifies that the X-Wing strategy eliminates candidates correctly in rows.
-     */
     @Test
     public void eliminatesCandidatesInRows() {
-        when(mGrid.getRow(0)).thenReturn(preppedField);
-        when(mGrid.getRow(1)).thenReturn(preppedField);
-        when(mField.showCandidates()).thenReturn(Arrays.asList(2));
+        int r1 = 0, r2 = 2;
+        int c1 = 1, c2 = 3;
+        int candidate = 1;
+        when(mockFields[r1][c1].showCandidates()).thenReturn(Arrays.asList(candidate));
+        when(mockFields[r1][c2].showCandidates()).thenReturn(Arrays.asList(candidate));
+        when(mockFields[r2][c1].showCandidates()).thenReturn(Arrays.asList(candidate));
+        when(mockFields[r2][c2].showCandidates()).thenReturn(Arrays.asList(candidate));
+        for (int c = 0; c < 9; c++) {
+            if (c != c1 && c != c2) {
+                when(mockFields[r1][c].showCandidates()).thenReturn(Arrays.asList(2, 3));
+                when(mockFields[r2][c].showCandidates()).thenReturn(Arrays.asList(2, 3));
+            }
+        }
+        int victimRow = 5;
+        int victimCol = c1;
+        when(mockFields[victimRow][victimCol].showCandidates()).thenReturn(Arrays.asList(candidate, 8, 9));
         mXWingRule.apply(mGrid);
-        verify(mField, atLeastOnce()).removeCandidate(1);
+        verify(mockFields[victimRow][victimCol]).removeCandidate(candidate);
     }
 
-    /**
-     * Verifies that the X-Wing strategy eliminates candidates correctly in columns.
-     */
     @Test
     public void eliminatesCandidatesInColumns() {
-        when(mGrid.getColumn(0)).thenReturn(preppedField);
-        when(mGrid.getColumn(1)).thenReturn(preppedField);
-        when(mField.showCandidates()).thenReturn(Arrays.asList(2));
+        int c1 = 0, c2 = 2;
+        int r1 = 1, r2 = 3;
+        int candidate = 1;
+        when(mockFields[r1][c1].showCandidates()).thenReturn(Arrays.asList(candidate));
+        when(mockFields[r1][c2].showCandidates()).thenReturn(Arrays.asList(candidate));
+        when(mockFields[r2][c1].showCandidates()).thenReturn(Arrays.asList(candidate));
+        when(mockFields[r2][c2].showCandidates()).thenReturn(Arrays.asList(candidate));
+        for (int r = 0; r < 9; r++) {
+            if (r != r1 && r != r2) {
+                when(mockFields[r][c1].showCandidates()).thenReturn(Arrays.asList(2, 3));
+                when(mockFields[r][c2].showCandidates()).thenReturn(Arrays.asList(2, 3));
+            }
+        }
+        int victimRow = r1;
+        int victimCol = 5;
+        when(mockFields[victimRow][victimCol].showCandidates()).thenReturn(Arrays.asList(candidate, 8, 9));
         mXWingRule.apply(mGrid);
-        verify(mField, atLeastOnce()).removeCandidate(1);
+        verify(mockFields[victimRow][victimCol]).removeCandidate(candidate);
     }
 
-    /**
-     * Ensures no candidates are removed when no X-Wing pattern is found.
-     */
     @Test
     public void doesNotEliminateCandidatesWithoutXWing() {
-        when(mField.showCandidates()).thenReturn(Arrays.asList(2));
         mXWingRule.apply(mGrid);
-        verify(mField, never()).removeCandidate(anyInt());
+        for (int r = 0; r < 9; r++) {
+            for (int c = 0; c < 9; c++) {
+                verify(mockFields[r][c], never()).removeCandidate(anyInt());
+            }
+        }
     }
 
-    /**
-     * Verifies that the apply method returns the correct number of changes made.
-     */
     @Test
     public void returnsCorrectChangeCount() {
-        when(mField.showCandidates()).thenReturn(Arrays.asList(2));
-        when(mField.removeCandidate(1)).thenReturn(true);
+        int r1 = 0, r2 = 2;
+        int c1 = 1, c2 = 3;
+        int candidate = 1;
+        when(mockFields[r1][c1].showCandidates()).thenReturn(Arrays.asList(candidate)); // (0,1)
+        when(mockFields[r1][c2].showCandidates()).thenReturn(Arrays.asList(candidate)); // (0,3)
+        when(mockFields[r2][c1].showCandidates()).thenReturn(Arrays.asList(candidate)); // (2,1)
+        when(mockFields[r2][c2].showCandidates()).thenReturn(Arrays.asList(candidate)); // (2,3)
+        for (int c = 0; c < 9; c++) {
+            if (c != c1 && c != c2) {
+                when(mockFields[r1][c].showCandidates()).thenReturn(Arrays.asList(2, 3, 4));
+                when(mockFields[r2][c].showCandidates()).thenReturn(Arrays.asList(5, 6, 7));
+            }
+        }
+        for (int r = 0; r < 9; r++) {
+            if (r != r1 && r != r2) {
+                when(mockFields[r][c1].showCandidates()).thenReturn(Arrays.asList(candidate, 5, 8));
+                when(mockFields[r][c1].removeCandidate(candidate)).thenReturn(true);
+                when(mockFields[r][c2].showCandidates()).thenReturn(Arrays.asList(candidate, 6, 9));
+                when(mockFields[r][c2].removeCandidate(candidate)).thenReturn(true);
+            }
+        }
         int changes = mXWingRule.apply(mGrid);
-        assertEquals(9, changes);
+        assertEquals(14, changes);
     }
 }
