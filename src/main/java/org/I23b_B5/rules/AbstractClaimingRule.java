@@ -6,70 +6,35 @@ import org.I23b_B5.model.Grid;
 import org.I23b_B5.solver.IRule;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
-
+/**
+ * Abstrakte Basisklasse für Claiming-Regeln (Pair, Triple, etc.).
+ * Implementiert IRule und stellt gemeinsame Hilfsmethoden bereit.
+ */
 public abstract class AbstractClaimingRule implements IRule {
 
-    abstract public int apply(Grid grid);
+    /**
+     * Die konkrete Implementierung (z.B. für Pairs oder Triples)
+     * muss diese Methode bereitstellen.
+     */
+    @Override
+    public abstract int apply(Grid grid);
 
-
-    protected HashMap<Integer, List<Field>> sortFieldsByCandidate(Field[] nineBox) {
-        HashMap<Integer, List<Field>> fieldsSortedByCandidate = new HashMap<>();
-
-        for (int j = 0; j < nineBox.length; j++) {
-            //Loop through Fields of NineBox
-            Field currentField = nineBox[j];
-            List<Integer> candidates = currentField.showCandidates();
-            for (int k = 0; k < candidates.size(); k++) {
-                //Loop through Candidates of Field
-                int currentCandidate = candidates.get(k);
-                if (fieldsSortedByCandidate.containsKey(currentCandidate)) {
-                    fieldsSortedByCandidate.get(currentCandidate).add(currentField);
-                } else {
-                    List<Field> newFieldArray = new ArrayList<>();
-                    newFieldArray.add(currentField);
-                    fieldsSortedByCandidate.put(currentCandidate, newFieldArray);
-                }
-            }
-        }
-
-        return fieldsSortedByCandidate;
-    }
-
-
-    protected int removeCandidate(Field[] fields, int candidate, List<Field> dontRemove) {
-        int ChangesMade = 0;
-        for (int i = 0; i < fields.length; i++) {
-            // Loop through fields
-            Field currentField = fields[i];
-            if (dontRemove.contains(currentField)) {
-                continue;
-            }
-
-            List<Integer> fieldCandidates = currentField.showCandidates();
-            for (int j = 0; j < fieldCandidates.size(); j++) {
-                if (fieldCandidates.get(j) == candidate) {
-                    if (currentField.removeCandidate(candidate) == true) {
-                        ChangesMade++;
-                        break;
-                    }
-
-
-                }
-
-            }
-
-        }
-        return ChangesMade;
-
-
-    }
+    /**
+     * Findet alle Felder in einer gegebenen Gruppe (Zeile/Spalte),
+     * die einen bestimmten Kandidaten haben und noch nicht gelöst sind.
+     * (protected, damit erbende Klassen sie nutzen können)
+     */
     protected List<Field> findFieldsWithCandidate(Field[] group, int candidate) {
         List<Field> foundFields = new ArrayList<>();
+
+        if (group == null) {
+            return foundFields;
+        }
+
         for (Field field : group) {
-            if (field.getValue() == 0) {
+            if (field != null && field.getValue() == 0) {
                 List<Integer> candidates = field.showCandidates();
                 if (candidates != null && candidates.contains(candidate)) {
                     foundFields.add(field);
@@ -86,7 +51,17 @@ public abstract class AbstractClaimingRule implements IRule {
      */
     protected int removeCandidateFromBox(Field[] boxFields, int candidate, int claimingRow, int claimingCol) {
         int changesMade = 0;
+
+        // Null-Check
+        if (boxFields == null) {
+            return 0;
+        }
+
         for (Field field : boxFields) {
+            if (field == null) {
+                continue;
+            }
+
             boolean skip = (claimingRow != -1 && field.getRow() == claimingRow) ||
                     (claimingCol != -1 && field.getColumn() == claimingCol);
 
@@ -103,5 +78,6 @@ public abstract class AbstractClaimingRule implements IRule {
         }
         return changesMade;
     }
+
 }
 
