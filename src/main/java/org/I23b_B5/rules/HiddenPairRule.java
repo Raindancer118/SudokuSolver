@@ -19,7 +19,7 @@ import java.util.List;
  *
  * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
  *  * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
- *  * Alle zugehörigen Unit-Tests befinden sich in HiddenPairRuleTest.
+ *  * Alle zugehörigen Unit-Tests befinden sich in {@code HiddenPairRuleTest}.
  */
 
 public class HiddenPairRule implements IRule {
@@ -37,7 +37,7 @@ public class HiddenPairRule implements IRule {
 
     @Override
     public int apply(Grid grid) {
-        int totalChangesMade = 0; //Zähler der änderungen.
+        int totalChangesMade = 0; //Zähler der Änderungen.
 
 
         // Reihen prüfen

@@ -22,7 +22,7 @@ import java.util.Set;
  *
  * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
  * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
- * Alle zugehörigen Unit-Tests befinden sich in NakedTripleRuleTest.
+ * Alle zugehörigen Unit-Tests befinden sich in {@code NakedTripleRuleTest}.
  */
 
 public class NakedTripleRule implements IRule {
