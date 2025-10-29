@@ -2,6 +2,7 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.rules.ClaimingPairRule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,11 +28,11 @@ public class ClaimingPairRuleTest {
     @Mock
     private Field fieldR0C0, fieldR0C1, fieldR1C0, fieldR1C1, fieldR3C0;
 
-    // REGELKLASSE GEÄNDERT
-    @InjectMocks
-    AbstractClaimingRule.ClaimingPairRule rule;
 
-    // Helper zum Erstellen von Kandidatenlisten
+    @InjectMocks
+    ClaimingPairRule rule;
+
+
     private List<Integer> candidates(Integer... nums) {
         return new ArrayList<>(Arrays.asList(nums));
     }
