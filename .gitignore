@@ -39,5 +39,8 @@ build/
 ### Mac OS ###
 .DS_Store
 
+### Test Files ###
 test.in
 test.out
+empty.in
+wrong.in
