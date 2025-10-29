@@ -7,7 +7,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for the `IO` class, which provides methods for file input and output operations.
+ * This test class verifies the functionality of the `writeFile` and `readFile` methods.
+ */
 public class IOTest {
+
+    /**
+     * Sets up the test environment before each test method is executed.
+     * Currently, this method does not perform any setup operations.
+     */
     @BeforeEach
     public void setup() {
 
@@ -17,19 +26,25 @@ public class IOTest {
     // Tests for Output Methods
     // ---------------------------------------------------
 
-    // Method tests it file for output is actually created.
+    /**
+     * Tests if the `writeFile` method creates a file at the specified path.
+     * Verifies that the file exists after the method is called.
+     */
     @Test
     public void testCreateFile() {
         Logger.debug("------- testCreateFile -------");
         IO io = new IO();
         Path path = Path.of("test.out");
         Logger.debug("Writing test file...");
-        io.writeFile("Test", path); // Writes data to file to be create file
+        io.writeFile("Test", path); // Writes data to file to create the file
         Logger.debug("Checking if test file exists...");
         assertTrue(java.nio.file.Files.exists(path)); // Checks if file exists
     }
 
-    // Method tests if text in written file is correct.
+    /**
+     * Tests if the `writeFile` method writes the correct content to the file.
+     * Verifies that the content of the file matches the expected data.
+     */
     @Test
     public void testWrittenFileContent() {
         Logger.debug("------- testWrittenFileContent -------");
@@ -57,7 +72,10 @@ public class IOTest {
     // Tests for Input Methods
     // ---------------------------------------------------
 
-    // Method tests if file data is read properly.
+    /**
+     * Tests if the `readFile` method reads the content of a file correctly.
+     * Verifies that the data read from the file matches the expected data.
+     */
     @Test
     public void testReadFile() {
         Logger.debug("------- testReadFile -------");
