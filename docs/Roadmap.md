@@ -52,3 +52,10 @@ gantt
 - [ ] StatsTest -> Tom H.
 - [ ] Interface iRuleTest -> Niklas
 - [ ] RuleTest -> Niklas
+
+### Abschlussphase (apha)
+- [ ] Finalisierung der Code-Doku (**doc**)
+- [ ] UML Diagramm aktualisieren (**uml**)
+- [ ] Erstellung der Anleitungen (**guides**)
+- [ ] Code Review & Refactoring (**review**)
+- [ ] Finale Abgabe
