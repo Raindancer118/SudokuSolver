@@ -9,8 +9,6 @@ import java.util.List;
  * die finalen Ergebnis-Strings für die Ausgabe.
  */
 public class Stats {
-
-    // --- Felder aus dem UML ---
     private int rulesCount;
     private int solvedPuzzles;
     private int notSolvedPuzzles;
@@ -28,54 +26,38 @@ public class Stats {
     }
 
 
-    /**
-     * Speichert die finale String-Repräsentation eines gelösten Rätsels
-     * für die spätere Ausgabe durch den Formatter.
-     * @param resultLine Der formatierte String (z.B. "0001...81... gelöst")
-     */
+    // Speichert die String-Ausgabe eines verarbeiteten Sudokus in der internen Liste
     public void saveSudoku(String resultLine) {
 
         this.solvedPuzzleStrings.add(resultLine);
     }
-    public void addSudoku(String sudoku){
-        this.solvedPuzzleStrings.add(sudoku);
-    }
 
-
-    /**
-     * Gibt die Liste aller gespeicherten Rätsel-Strings zurück,
-     * damit der Formatter sie in die Datei schreiben kann.
-     * @return Eine Liste von Rätsel-Strings.
-     */
-    public List<String> getSolvedPuzzleStrings() {
-        return this.solvedPuzzleStrings;
-    }
-
-
+    // Addiert die Anzahl der Regelanwendungen, die bei der Bearbeitung eines Sudokus vorgenommen wurden
     public void addRuleCount(int count) {
         this.rulesCount += count;
     }
 
+    // Erhöht den Zähler für erfolgreich gelöste Rätsel um eins
     public void recordSolvedPuzzle() {
         this.solvedPuzzles++;
     }
 
-
+    // Erhöht den Zähler für Rätsel, die der Solver nicht lösen konnte
     public void recordNotSolvedPuzzle() {
         this.notSolvedPuzzles++;
     }
 
-
+    // Erhöht den Zähler für Rätsel, die zu einem Fehler oder einem ungültigen Zustand geführt haben
     public void recordFailedPuzzle() {
         this.failedPuzzles++;
     }
 
+    // Hilfsmethode. Sie nimmt einen Status-String entgegen und ruft basierend darauf die korrekte record-Methode auf.
     public void recordStatus(String statusString) {
         // Stellt sicher, dass der String nicht null ist, um Fehler zu vermeiden
         if (statusString == null) {
             return;
         }
-
         // Verwendet String-Vergleich
         switch (statusString) {
             case "gelöst":
@@ -90,47 +72,43 @@ public class Stats {
         }
     }
 
+    // Gibt die Liste der gespeicherten Sudoku-Ausgabe-Strings zurück
     public List<String> getSudokus() {
         return this.solvedPuzzleStrings;
     }
 
+    // Gibt die Werte von rulesCount wieder
     public int getRulesCount() {
         return this.rulesCount;
     }
 
-    /**
-     * Gibt die Anzahl der gelösten Rätsel zurück.
-     */
+    // Gibt die Werte von solvedPuzzles wieder
     public int getSolvedPuzzles() {
         return this.solvedPuzzles;
     }
 
-    /**
-     * Gibt die Anzahl der nicht gelösten Rätsel zurück.
-     */
+
+    //Gibt die Anzahl der nicht gelösten Rätsel zurück.
     public int getNotSolvedPuzzles() {
         return this.notSolvedPuzzles;
     }
 
-    /**
-     * Gibt die Anzahl der fehlerhaften Rätsel zurück.
-     */
+
+    // Gibt die Anzahl der fehlerhaften Rätsel zurück.
     public int getFailedPuzzles() {
         return this.failedPuzzles;
     }
 
-    /**
-     * Gibt die Gesamtanzahl der verarbeiteten Rätsel zurück.
-     */
+
+    // Gibt die Gesamtanzahl der verarbeiteten Rätsel zurück.
     public int getTotalPuzzles() {
         return this.solvedPuzzleStrings.size();
     }
 
+    // Aufbereitung der Statistiken
     public String formatSummary() {
         // Die Gesamtzahl der Rätsel basiert auf der Anzahl der gespeicherten Strings
         int totalPuzzles = this.solvedPuzzleStrings.size();
-
-
         return String.join("\n",
                 String.format("%d Sudokus", totalPuzzles),
                 String.format("%d gelöst", this.solvedPuzzles),

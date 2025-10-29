@@ -8,7 +8,33 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
+/**
+ * Implementiert die Sudoku-Regel Hidden Pair.
+ *
+ * <p>Ein Hidden Pair tritt auf, wenn zwei Kandidaten
+ * in exakt denselben zwei Feldern einer Gruppe (Zeile, Spalte oder Box)
+ * vorkommen, aber andere Kandidaten dort ebenfalls noch vorhanden sind.
+ * In diesem Fall können alle anderen Kandidaten aus diesen beiden Feldern
+ * entfernt werden, da das Paar dort sicher platziert werden muss.
+ *
+ * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
+ *  * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
+ *  * Alle zugehörigen Unit-Tests befinden sich in HiddenPairRuleTest.
+ */
+
 public class HiddenPairRule implements IRule {
+
+    /**
+     * Wendet die Hidden Pair Regel auf das gegebene Sudoku-Grid an.
+     *
+     * <p>Es werden alle neun Zeilen, Spalten und Boxen überprüft.
+     * Sobald ein Hidden Pair identifiziert wird, werden alle anderen Kandidaten
+     * aus den Feldern des Pairs entfernt.
+     *
+     * @param grid das Sudoku-Grid, auf dem die Regel angewendet wird
+     * @return die Gesamtanzahl der Kandidaten, die erfolgreich entfernt wurden
+     */
+
     @Override
     public int apply(Grid grid) {
         int totalChangesMade = 0; //Zähler der änderungen.
@@ -22,7 +48,7 @@ public class HiddenPairRule implements IRule {
         for (int i = 0; i < 9; i++) {
             totalChangesMade += findHiddenPairAndIsolateInGroup(grid.getColumn(i));
         }
-        // Blöcke prüfen
+        // Boxen prüfen
         for (int row = 0; row < 9; row += 3) {
             for (int col = 0; col < 9; col += 3) {
                 int blockIndex = grid.calculateBox(row, col);
@@ -34,14 +60,25 @@ public class HiddenPairRule implements IRule {
     }
 
     private int findHiddenPairAndIsolateInGroup(Field[] group) {
+
+        /**
+         * Durchsucht eine Gruppe (Zeile, Spalte oder Box) nach Hidden Pairs
+         * und entfernt überflüssige Kandidaten aus den betroffenen Feldern.
+         *
+         * @param group Das zu prüfende Feld-Array
+         * @return Anzahl der vorgenommenen Änderungen, also der entfernten Kandidaten.
+         */
+
         int changesInGroup = 0;
 
+        // Alle möglichen Kandidatenpaare durchlaufen (1–9)
         for (int candidate1 = 1; candidate1 <= 8; candidate1++) {
             for (int candidate2 = candidate1 + 1; candidate2 <= 9; candidate2++) {
 
                 List<Field> locations1 = new ArrayList<>(); // Felder mit candidate1
                 List<Field> locations2 = new ArrayList<>(); // Felder mit candidate2
 
+                // Alle Felder der Gruppe prüfen
                 for (Field field : group) {
                     if (field != null && field.getValue() == 0) {
                         List<Integer> candidates = field.showCandidates();
@@ -52,22 +89,25 @@ public class HiddenPairRule implements IRule {
                             locations2.add(field);
                         }
                     }
-
                 }
+                // Prüfen, ob die beiden Kandidaten genau in denselben zwei Feldern vorkommen
                 if (locations1.size() == 2 && new HashSet<>(locations1).equals(new HashSet<>(locations2))) {
                     Field field1 = locations1.get(0);
                     Field field2 = locations1.get(1);
 
-                    List<Integer> candidatesInA = new ArrayList<>(field1.showCandidates());
-                    for (int candi : candidatesInA) {
+                    // Überflüssige Kandidaten aus Feld1 entfernen
+                    List<Integer> candidatesIn1 = new ArrayList<>(field1.showCandidates());
+                    for (int candi : candidatesIn1) {
                         if (candi != candidate1 && candi != candidate2) {
                             if(field1.removeCandidate(candi)){
                                 changesInGroup++;
                             }
                         }
                     }
-                    List<Integer> candidatesInB = new ArrayList<>(field2.showCandidates());
-                    for (int candi : candidatesInB) {
+
+                    // Überflüssige Kandidaten aus Feld2 entfernen
+                    List<Integer> candidatesIn2 = new ArrayList<>(field2.showCandidates());
+                    for (int candi : candidatesIn2) {
                         if (candi != candidate1 && candi != candidate2) {
                             if(field2.removeCandidate(candi)){
                                 changesInGroup++;

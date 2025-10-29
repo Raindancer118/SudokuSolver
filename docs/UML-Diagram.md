@@ -75,6 +75,21 @@ classDiagram
         +apply(Grid grid)  int
         +findTwinPairsInGroup(List<Field> group)  int
     }
+    
+    class PointingPairsRule {
+        +apply(Grid)  int
+    }
+    
+    class PointingTriplesRule {
+        +apply(Grid)  int
+    }
+    
+    class PointingRule {
+    <<Abstract>>
+        +apply(Grid)  int
+        #sortFieldsByCandidate( Array~Field~ )  HashMap<Integer, List<Field>>
+        #removeCandidate(Field[] fields, int candidate, List<Field> dontRemove) int
+    }
 
     class Stats {
       -int rulesCount
@@ -88,12 +103,6 @@ classDiagram
       +formatSummary()  String
     }
 
-    class GridStatus {
-        <<enumeration>>
-        GELÖST
-        NICHT_GELÖST
-        FEHLERHAFT
-    }
 
     Interacter --> Formatter : nutzt
     Interacter --> Stats : nutzt
@@ -104,12 +113,17 @@ classDiagram
     RulesLawyer "1" o-- "1..*" IRule : wendet an
     IRule <|-- BasicEliminationRule : implementiert
     IRule <|-- TwinPairRule : implementiert
+    IRule <|-- PointingRule : implementiert
+    PointingRule <|-- PointingTriplesRule : erbt
+    PointingRule <|-- PointingPairsRule : erbt
     Grid "1" *-- "81" Field : besteht aus
     BasicEliminationRule ..> Grid : nutzt
     BasicEliminationRule ..> Field : nutzt
+    PointingRule ..> Grid : nutzt
+    PointingRule ..> Field : nutzt
+    
     TwinPairRule ..> Grid : nutzt
     TwinPairRule ..> Field : nutzt
-    Grid --> GridStatus : hat einen
 
 
     note for IRule "Erweiterbarkeit durch das Strategy Pattern
@@ -132,6 +146,9 @@ classDiagram
     style EineSpezifischeRegel fill:#2c3e50, stroke:#000
     style Stats fill:#2c3e50, stroke:#000
     style IRule fill:#1e8449, stroke:#000
-    style GridStatus fill:#6c3483, stroke:#000
     style BasicEliminationRule fill:#2c3e50, stroke:#000
-    style TwinPairRule fill:#2c3e50, stroke:#000```
+    style TwinPairRule fill:#2c3e50, stroke:#000
+    style PointingRule fill:#6c3483, stroke:#000
+    style PointingTriplesRule fill:#2c3e50, stroke:#000
+    style PointingPairsRule fill:#2c3e50, stroke:#000    
+    ```

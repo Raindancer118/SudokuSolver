@@ -6,7 +6,30 @@ import org.I23b_B5.solver.IRule;
 
 import java.util.*;
 
+/**
+ * Implementierung der Sudoku-Strategie Hidden Single.
+ *
+ * <p>Ein "Hidden Single" ist ein Kandidat, der in einer Zeile, Spalte oder Box
+ * nur in einem Feld vorkommt. In diesem Fall kann dieses Feld auf diesen Wert
+ * reduziert werden und alle anderen Kandidaten werden entfernt.
+ *
+ * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
+ * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
+ * Alle zugehörigen Unit-Tests befinden sich in HiddenSingleRuleTest.
+ */
+
 public class HiddenSingleRule implements IRule {
+
+    /**
+     * Wendet die Hidden Single Regel auf das gesamte Grid an.
+     *
+     * <p>Es werden alle neun Zeilen, Spalten und Boxen überprüft.
+     * Sobald ein Naked Triple identifiziert wird, werden dessen Kandidaten
+     * aus allen anderen Feldern der entsprechenden Gruppe entfernt.
+     *
+     * @param grid Das Sudoku-Grid, auf dem die Regel angewendet wird
+     * @return Die Gesamtzahl der erfolgreich entfernten Kandidaten
+     */
     @Override
     public int apply(Grid grid) {
         int totalChangesMade = 0; //Zähler der änderungen.
@@ -31,12 +54,24 @@ public class HiddenSingleRule implements IRule {
     }
 
     private int findHiddenSingleAndIsolateInGroup(Field[] group) {
+
+        /**
+         * Prüft ein Array von Feldern (Gruppe: Zeile, Spalte oder Block) auf Hidden Singles.
+         *
+         * Wenn ein Kandidat nur in einem Feld der Gruppe vorkommt,
+         * werden alle anderen Kandidaten aus diesem Feld entfernt.
+         *
+         * @param group Array von Feldern, die überprüft werden sollen
+         * @return Anzahl der erfolgreich entfernten Kandidaten
+         */
         int changesInGroup = 0;
 
+        // Prüfe jeden Kandidaten von 1 bis 9
         for (int candidate = 1; candidate <= 9; candidate++) {
             Field targetField = null;
             int occurs = 0;
 
+            // Finde, in wie vielen Feldern der Kandidat vorkommt
             for (Field field : group) {
                 if (field.getValue() == 0 && field.showCandidates().contains(candidate)) {
                     occurs++;
@@ -44,10 +79,13 @@ public class HiddenSingleRule implements IRule {
                 }
                 if (occurs > 1) break;
             }
+
+            // Kandidat kommt nur einmal vor → Hidden Single
             if (occurs == 1 && targetField != null) {
                 Set<Integer> candidatesToRemove = new HashSet<>(targetField.showCandidates());
                 candidatesToRemove.remove(candidate);
 
+                // Entferne alle anderen Kandidaten
                 for (int valueToRemove : candidatesToRemove) {
                     if (targetField.removeCandidate(valueToRemove)) {
                         changesInGroup++;
