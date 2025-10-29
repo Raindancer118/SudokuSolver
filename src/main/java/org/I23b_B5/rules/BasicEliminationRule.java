@@ -12,7 +12,7 @@ import org.I23b_B5.solver.IRule;
  *
  * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
  * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
- * Alle zugehörigen Unit-Tests befinden sich in BasicEliminationRuleTest.
+ * Alle zugehörigen Unit-Tests befinden sich in {@code BasicEliminationRuleTest}.
  */
 
 public class BasicEliminationRule implements IRule {

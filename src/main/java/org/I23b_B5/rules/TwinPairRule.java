@@ -19,7 +19,7 @@ import java.util.List;
  *
  * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
  * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
- * Alle zugehörigen Unit-Tests befinden sich in TwinPairRuleTest.
+ * Alle zugehörigen Unit-Tests befinden sich in {@code TwinPairRuleTest}.
  */
 
 public class TwinPairRule implements IRule {

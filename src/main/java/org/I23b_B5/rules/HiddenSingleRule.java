@@ -15,7 +15,7 @@ import java.util.*;
  *
  * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
  * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
- * Alle zugehörigen Unit-Tests befinden sich in HiddenSingleRuleTest.
+ * Alle zugehörigen Unit-Tests befinden sich in {@code HiddenSingleRuleTest}.
  */
 
 public class HiddenSingleRule implements IRule {
@@ -32,7 +32,7 @@ public class HiddenSingleRule implements IRule {
      */
     @Override
     public int apply(Grid grid) {
-        int totalChangesMade = 0; //Zähler der änderungen.
+        int totalChangesMade = 0; //Zähler der Änderungen.
 
         // Reihen prüfen
         for (int i = 0; i < 9; i++) {
