@@ -5,6 +5,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -66,6 +68,23 @@ public class IOTest {
         } catch (Exception e) {
             Logger.error(e.getMessage());
         }
+    }
+
+    /**
+     * Verifies that the `writeFile` method handles null data gracefully.
+     * Ensures that no file is created and an error is logged.
+     */
+    @Test
+    public void writeFileHandlesNullData() {
+        Logger.debug("------- writeFileHandlesNullData -------");
+        IO io = new IO();
+        Path path = Path.of("nullData.out");
+        try {
+            io.writeFile(null, path);
+        } catch (Exception e) {
+            Logger.error(e.getMessage());
+        }
+        assertFalse(Files.exists(path));
     }
 
     // ---------------------------------------------------
