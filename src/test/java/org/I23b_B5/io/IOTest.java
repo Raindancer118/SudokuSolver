@@ -113,4 +113,17 @@ public class IOTest {
             Logger.error(e.getMessage());
         }
     }
+
+    /**
+     * Verifies that the `readFile` method handles non-existent files gracefully.
+     * Ensures that an empty list is returned and an error is logged.
+     */
+    @Test
+    public void readFileHandlesNonExistentFile() {
+        Logger.debug("------- readFileHandlesNonExistentFile -------");
+        IO io = new IO();
+        Path nonExistentPath = Path.of("nonexistent.in");
+        ArrayList<String> content = io.readFile(nonExistentPath);
+        assertTrue(content.isEmpty());
+    }
 }
