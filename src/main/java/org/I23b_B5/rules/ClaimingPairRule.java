@@ -3,9 +3,6 @@ package org.I23b_B5.rules;
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
-import org.I23b_B5.solver.IRule;
-
-import java.util.ArrayList;
 import java.util.List;
 
 
@@ -13,14 +10,15 @@ import java.util.List;
  * Konkrete Implementierung der Claiming-Regel für Paare.
  * Erbt von AbstractClaimingRule.
  */
-public class ClaimingPairRule extends AbstractClaimingRule { // Erbt!
-
+public class ClaimingPairRule extends AbstractClaimingRule {
+    // wird vom Solver aufgerufen, wendet die Regel auf das gesamte Sudoku-Gitter (Grid) an
+    // und muss die Gesamtanzahl der vorgenommenen Änderungen zurückgeben
     @Override
     public int apply(Grid grid) {
         Logger.debug("------ ClaimingPairRule: apply() ------");
         int totalChangesMade = 0;
 
-        // 1. Prüfe Zeilen
+        // Prüfe Zeilen
         for (int row = 0; row < 9; row++) {
             Field[] currentRow = grid.getRow(row);
             for (int candidate = 1; candidate <= 9; candidate++) {
@@ -46,7 +44,7 @@ public class ClaimingPairRule extends AbstractClaimingRule { // Erbt!
             }
         }
 
-        // 2. Prüfe Spalten (analog)
+        // Prüfe Spalten
         for (int col = 0; col < 9; col++) {
             Field[] currentCol = grid.getColumn(col);
             for (int candidate = 1; candidate <= 9; candidate++) {

@@ -10,13 +10,14 @@ import java.util.List;
  * Konkrete Implementierung der Claiming-Regel für Tripel.
  * Erbt von AbstractClaimingRule.
  */
-public class ClaimingTripleRule extends AbstractClaimingRule { // Erbt!
-
+public class ClaimingTripleRule extends AbstractClaimingRule {
+    // wird vom Solver aufgerufen, wendet die Regel auf das gesamte Sudoku-Gitter (Grid) an
+    // und muss die Gesamtanzahl der vorgenommenen Änderungen zurückgeben
     @Override
     public int apply(Grid grid) {
         Logger.debug("------ ClaimingTripleRule: apply() ------");
         int totalChangesMade = 0;
-
+        // Prüfe Zeilen
         for (int row = 0; row < 9; row++) {
             Field[] currentRow = grid.getRow(row);
             for (int candidate = 1; candidate <= 9; candidate++) {
@@ -45,7 +46,7 @@ public class ClaimingTripleRule extends AbstractClaimingRule { // Erbt!
             }
         }
 
-        // 2. Prüfe Spalten (analog)
+        // Prüfe Spalten
         for (int col = 0; col < 9; col++) {
             Field[] currentCol = grid.getColumn(col);
             for (int candidate = 1; candidate <= 9; candidate++) {

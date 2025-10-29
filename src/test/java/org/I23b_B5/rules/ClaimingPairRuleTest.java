@@ -2,7 +2,6 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
-import org.I23b_B5.rules.ClaimingPairRule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -21,26 +20,28 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class ClaimingPairRuleTest {
-
+    //simuliertes Sudoku-Gitter-Objekt
     @Mock
     private Grid mockGrid;
 
-    // --- KORREKTUR HIER ---
-    // Alle Felder, die in den Tests verwendet werden, müssen hier gemockt werden
+    //Erstelle mehrere simulierte Sudoku-Feld-Objekte
     @Mock
-    private Field fieldR0C0, fieldR0C1, fieldR1C2, // Für Test 1
-            fieldR3C3, fieldR4C3, fieldR3C4, // Für Test 2
-            fieldR3C0;                      // Für Test 3 (hatte gefehlt)
+    private Field fieldR0C0, fieldR0C1, fieldR1C2,
+            fieldR3C3, fieldR4C3, fieldR3C4,
+            fieldR3C0;
 
+    //Erstelle die tatsächliche zu testende Klasse und injiziert alle Mock-Objekte
     @InjectMocks
     ClaimingPairRule rule;
 
+    //Hilfsmethode zur Erstellung einer Liste von Kandidaten
     private List<Integer> candidates(Integer... nums) {
         return new ArrayList<>(Arrays.asList(nums));
     }
-
+    //wird vor jedem einzelnen Test ausgeführt, um eine einheitliche Ausgangssituation zu schaffen
     @BeforeEach
     void setupCommonMocks() {
+        //Setzt alle Mock-Objekte zurück, damit keine Konfigurationen oder Zählvorgänge aus vorherigen Tests den aktuellen Test beeinflussen
         reset(mockGrid, fieldR0C0, fieldR0C1, fieldR1C2,
                 fieldR3C3, fieldR4C3, fieldR3C4, fieldR3C0);
         // Standardmäßig leere Arrays zurückgeben
@@ -57,7 +58,7 @@ public class ClaimingPairRuleTest {
         lenient().when(mockGrid.calculateBox(3, 3)).thenReturn(4);
         lenient().when(mockGrid.calculateBox(4, 3)).thenReturn(4);
         lenient().when(mockGrid.calculateBox(3, 4)).thenReturn(4);
-        lenient().when(mockGrid.calculateBox(3, 0)).thenReturn(3); // Mock für Test 3
+        lenient().when(mockGrid.calculateBox(3, 0)).thenReturn(3);
     }
 
     /**
@@ -65,7 +66,6 @@ public class ClaimingPairRuleTest {
      */
     @Test
     public void apply_WhenClaimingPairExistsInRow_ShouldRemoveOthersInBox(){
-        // SETUP:
         lenient().when(fieldR0C0.getValue()).thenReturn(0);
         lenient().when(fieldR0C0.getRow()).thenReturn(0);
         lenient().when(fieldR0C0.getColumn()).thenReturn(0);
@@ -142,7 +142,6 @@ public class ClaimingPairRuleTest {
      */
     @Test
     public void apply_WhenNoClaimingSituationExists_ShouldDoNothing() {
-        // SETUP:
         // Spalte 0 hat Kandidat '4' in (0,0) [Box 0] und (3,0) [Box 3]
         lenient().when(fieldR0C0.getValue()).thenReturn(0);
         lenient().when(fieldR0C0.getRow()).thenReturn(0);

@@ -15,7 +15,7 @@ import java.util.List;
 public abstract class AbstractClaimingRule implements IRule {
 
     /**
-     * Die konkrete Implementierung (z.B. für Pairs oder Triples)
+     * Die konkrete Implementierung (für Pairs oder Triples)
      * muss diese Methode bereitstellen.
      */
     @Override
@@ -46,7 +46,7 @@ public abstract class AbstractClaimingRule implements IRule {
 
     /**
      * Entfernt einen Kandidaten aus allen Feldern einer Box,
-     * AUSSER denen, die in der 'claiming' Zeile ODER Spalte liegen.
+     * außer denen, die in der 'claiming' Zeile oder Spalte liegen.
      * (protected, damit erbende Klassen sie nutzen können)
      */
     protected int removeCandidateFromBox(Field[] boxFields, int candidate, int claimingRow, int claimingCol) {

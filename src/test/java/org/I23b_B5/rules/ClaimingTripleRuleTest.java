@@ -2,7 +2,6 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
-import org.I23b_B5.rules.ClaimingTripleRule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,23 +19,25 @@ import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class ClaimingTripleRuleTest {
-
+    //simuliertes Sudoku-Gitter-Objekt
     @Mock
     private Grid mockGrid;
 
+    // Erstelle mehrere simulierte Sudoku-Feld-Objekte.
     // Mehr Felder für das Triple-Szenario
     @Mock
-    private Field fieldR0C0, fieldR0C1, fieldR0C2, fieldR1C0, fieldR1C1, fieldR2C0, fieldR3C0;
+    private Field fieldR0C0, fieldR0C1, fieldR0C2, fieldR1C0, fieldR1C1, fieldR2C0;
 
-    // Ziele auf die Triple-Regel
+    //Erstelle die tatsächliche zu testende Klasse und injiziert alle Mock-Objekte
     @InjectMocks
     ClaimingTripleRule rule;
 
-    // Helper zum Erstellen von Kandidatenlisten
+    //Hilfsmethode zur Erstellung einer Liste von Kandidaten
     private List<Integer> candidates(Integer... nums) {
         return new ArrayList<>(Arrays.asList(nums));
     }
 
+    //wird vor jedem einzelnen Test ausgeführt, um eine einheitliche Ausgangssituation zu schaffen
     @BeforeEach
     void setupCommonMocks() {
         // Grundlegende Mocks
@@ -58,7 +59,7 @@ public class ClaimingTripleRuleTest {
 
     /**
      * Testet den Claiming-Triple-Fall in einer ZEILE.
-     * Alle Kandidaten für '5' in Zeile 0 liegen in DREI Feldern in Box 0.
+     * Alle Kandidaten für '5' in Zeile 0 liegen in drei Feldern in Box 0.
      * '5' sollte aus anderen Feldern in Box 0 entfernt werden.
      */
     @Test
@@ -96,7 +97,7 @@ public class ClaimingTripleRuleTest {
         // Box 0 enthält alle relevanten Felder
         lenient().when(mockGrid.getNineBox(0)).thenReturn(new Field[]{fieldR0C0, fieldR0C1, fieldR0C2, fieldR1C1});
 
-        // Spalten (weniger relevant hier)
+        // Spalten
         lenient().when(mockGrid.getColumn(0)).thenReturn(new Field[]{fieldR0C0});
         lenient().when(mockGrid.getColumn(1)).thenReturn(new Field[]{fieldR0C1, fieldR1C1});
         lenient().when(mockGrid.getColumn(2)).thenReturn(new Field[]{fieldR0C2});
@@ -113,8 +114,8 @@ public class ClaimingTripleRuleTest {
     }
 
     /**
-     * Testet den Claiming-Triple-Fall in einer SPALTE.
-     * Alle Kandidaten für '5' in Spalte 0 liegen in DREI Feldern in Box 0.
+     * Testet den Claiming-Triple-Fall in einer Spalte.
+     * Alle Kandidaten für '5' in Spalte 0 liegen in drei Feldern in Box 0.
      * '5' sollte aus anderen Feldern in Box 0 entfernt werden.
      */
     @Test
@@ -169,27 +170,26 @@ public class ClaimingTripleRuleTest {
 
     /**
      * Testet den Fall, dass keine Claiming-Situation vorliegt (nur 2 Kandidaten).
-     * Diese Regel ist NUR für Tripel.
      */
     @Test
     public void apply_WhenOnlyClaimingPairExists_ShouldDoNothing(){
-        // Zeile 0 hat Kandidat '5' nur in (0,0), (0,1) -> beide in Box 0 (ist ein PAAR)
+        // Zeile 0 hat Kandidat '5' nur in (0,0), (0,1) -> beide in Box 0 (ist ein paar)
 
         lenient().when(fieldR0C0.getValue()).thenReturn(0);
         lenient().when(fieldR0C0.getRow()).thenReturn(0);
         lenient().when(fieldR0C0.getColumn()).thenReturn(0);
-        lenient().when(fieldR0C0.showCandidates()).thenReturn(candidates(1, 5)); // Hat 5
+        lenient().when(fieldR0C0.showCandidates()).thenReturn(candidates(1, 5));
 
         lenient().when(fieldR0C1.getValue()).thenReturn(0);
         lenient().when(fieldR0C1.getRow()).thenReturn(0);
         lenient().when(fieldR0C1.getColumn()).thenReturn(1);
-        lenient().when(fieldR0C1.showCandidates()).thenReturn(candidates(2, 5)); // Hat 5
+        lenient().when(fieldR0C1.showCandidates()).thenReturn(candidates(2, 5));
 
         // Feld in Box 0, aber nicht Zeile 0
         lenient().when(fieldR1C1.getValue()).thenReturn(0);
         lenient().when(fieldR1C1.getRow()).thenReturn(1);
         lenient().when(fieldR1C1.getColumn()).thenReturn(1);
-        lenient().when(fieldR1C1.showCandidates()).thenReturn(candidates(4, 5, 9)); // Hat 5
+        lenient().when(fieldR1C1.showCandidates()).thenReturn(candidates(4, 5, 9));
 
         lenient().when(mockGrid.getRow(0)).thenReturn(new Field[]{fieldR0C0, fieldR0C1});
         lenient().when(mockGrid.getRow(1)).thenReturn(new Field[]{fieldR1C1});
