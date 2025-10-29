@@ -37,19 +37,14 @@ public class Stats {
 
         this.solvedPuzzleStrings.add(resultLine);
     }
-    public void addSudoku(String sudoku){
-        this.solvedPuzzleStrings.add(sudoku);
-    }
+
 
 
     /**
      * Gibt die Liste aller gespeicherten Rätsel-Strings zurück,
      * damit der Formatter sie in die Datei schreiben kann.
-     * @return Eine Liste von Rätsel-Strings.
+     * return Eine Liste von Rätsel-Strings.
      */
-    public List<String> getSolvedPuzzleStrings() {
-        return this.solvedPuzzleStrings;
-    }
 
 
     public void addRuleCount(int count) {

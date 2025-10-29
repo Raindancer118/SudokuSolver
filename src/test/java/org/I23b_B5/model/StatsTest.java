@@ -29,7 +29,7 @@ public class StatsTest {
                 "0 fehlerhaft\n" +
                 "0 Regelanwendungen";
         assertEquals(expected, stats.formatSummary());
-        assertTrue(stats.getSolvedPuzzleStrings().isEmpty(), "Die Rätselliste sollte anfangs leer sein.");
+        assertTrue(stats.getSudokus().isEmpty(), "Die Rätselliste sollte anfangs leer sein.");
     }
 
     @Test
@@ -50,11 +50,11 @@ public class StatsTest {
         String puzzle2 = "0002...nicht gelöst";
 
         // Aktion
-        stats.addSudoku(puzzle1);
-        stats.addSudoku(puzzle2);
+        stats.saveSudoku(puzzle1);
+        stats.saveSudoku(puzzle2);
 
         // Prüfung
-        List<String> results = stats.getSolvedPuzzleStrings();
+        List<String> results = stats.getSudokus();
         assertEquals(2, results.size(), "Zwei Strings sollten hinzugefügt worden sein.");
         assertEquals(puzzle1, results.get(0), "Der erste String ist korrekt.");
         assertEquals(puzzle2, results.get(1), "Der zweite String ist korrekt.");
@@ -84,13 +84,13 @@ public class StatsTest {
         // Simuliert einen vollen Durchlauf
         stats.addRuleCount(500);
 
-        stats.addSudoku("0001...gelöst");
+        stats.saveSudoku("0001...gelöst");
         stats.recordStatus("gelöst");
 
-        stats.addSudoku("0002...nicht gelöst");
+        stats.saveSudoku("0002...nicht gelöst");
         stats.recordStatus("nicht gelöst");
 
-        stats.addSudoku("0003...fehlerhaft");
+        stats.saveSudoku("0003...fehlerhaft");
         stats.recordStatus("fehlerhaft");
 
         String expected = "3 Sudokus\n" +
