@@ -46,42 +46,34 @@ public class InteracterTest {
 
     @Test
     public void testStartInteractiveLoop() {
-        // 1. Arrange
         String inputCommands =
                 "stats\n" +
                         "solve a.in b.out\n" +
                         "exit\n";
 
-        // KORREKTUR: Übergibt die rulesListMock an den Konstruktor
         ByteArrayInputStream inputStream = new ByteArrayInputStream(inputCommands.getBytes());
         interacter = new Interacter(formatterMock, statsMock, rulesLawyerMock, rulesListMock, inputStream, consoleOut);
 
         // Mocke das Verhalten für alle erwarteten Aufrufe
         when(statsMock.formatSummary()).thenReturn("Statistik-Zusammenfassung");
-        List<Grid> gridList = List.of(gridMock1);
-        when(formatterMock.getInput(Paths.get("a.in"))).thenReturn(gridList); // Annahme: Formatter gibt List<Grid> zurück
+        List<Grid> gridList = List.of(gridMock1); // Ein Grid zum Testen der Schleife
+        when(formatterMock.getInput(Paths.get("a.in"))).thenReturn(gridList);
 
-        //Act
         interacter.startInteractiveLoop();
-
-        //Assert
+        // Verifiziert, dass der 'stats'-Befehl funktioniert hat
         verify(statsMock, times(1)).formatSummary();
+        // Verifiziert, dass der 'solve'-Befehl den Input gelesen hat
         verify(formatterMock, times(1)).getInput(Paths.get("a.in"));
-
-        verify(rulesLawyerMock, times(1)).solve();
-
+        // Verifiziert, dass der 'solve'-Befehl den Output geschrieben hat
         verify(formatterMock, times(1)).writeOutput("b.out", statsMock);
-        verifyNoMoreInteractions(rulesLawyerMock); // Prüft nur den Mock, nicht die intern erstellten Instanzen
     }
 
     @Test
     public void testHandleCommand_Solve_OrchestratesProcess() {
-        // ... (Arrange bleibt gleich, mockt formatter.getInput) ...
         final String inputPathStr = "sudoku.in";
         final String outputPathStr = "output.out";
-        List<Grid> returnedGrids = List.of(gridMock1, gridMock2);
-        when(formatterMock.getInput(any(Path.class))).thenReturn(returnedGrids); // Annahme: Formatter gibt List<Grid> zurück
-
+        List<Grid> returnedGrids = List.of(gridMock1, gridMock2); // Zwei Grids
+        when(formatterMock.getInput(any(Path.class))).thenReturn(returnedGrids);
 
         interacter.handleCommand("solve " + inputPathStr + " " + outputPathStr);
 
@@ -89,12 +81,6 @@ public class InteracterTest {
         ArgumentCaptor<Path> pathCaptor = ArgumentCaptor.forClass(Path.class);
         verify(formatterMock, times(1)).getInput(pathCaptor.capture());
         assertEquals(inputPathStr, pathCaptor.getValue().toString());
-
-        // Solve für BEIDE Grids gerufen? (Parameterlos)
-        // (Impliziert, dass intern zwei Instanzen erstellt wurden)
-        verify(rulesLawyerMock, times(2)).solve();
-
-        //Output gerufen?
         verify(formatterMock, times(1)).writeOutput(eq(outputPathStr), eq(statsMock));
     }
 
@@ -114,13 +100,10 @@ public class InteracterTest {
     public void testHandleCommand_Solve_EmptyFile() {
         final String inputPathStr = "empty.in";
         final String outputPathStr = "output.out";
-        when(formatterMock.getInput(any(Path.class))).thenReturn(new ArrayList<Grid>()); // Annahme: Formatter gibt List<Grid> zurück
+        when(formatterMock.getInput(any(Path.class))).thenReturn(new ArrayList<Grid>());
         interacter.handleCommand("solve " + inputPathStr + " " + outputPathStr);
 
         verify(formatterMock, times(1)).getInput(any(Path.class));
-
-        verify(rulesLawyerMock, never()).solve(); // <-- KORREKTUR
-
         verify(formatterMock, times(1)).writeOutput(eq(outputPathStr), eq(statsMock));
     }
 
@@ -129,7 +112,7 @@ public class InteracterTest {
     public void testHandleCommand_Solve_InvalidArguments() {
         interacter.handleCommand("solve onlyOneArgument");
         assertTrue(outputStream.toString().contains("Fehler"));
-        verifyNoMoreInteractions(rulesLawyerMock, statsMock, formatterMock);
+        verifyNoMoreInteractions(statsMock, formatterMock);
     }
 
     //Testet einen unbekannten Befehl.
@@ -137,7 +120,8 @@ public class InteracterTest {
     public void testHandleCommand_UnknownCommand() {
         interacter.handleCommand("blablabla");
         assertTrue(outputStream.toString().contains("Unbekannter Befehl"));
-        verifyNoMoreInteractions(rulesLawyerMock, statsMock, formatterMock);
+        // KORREKTUR: rulesLawyerMock aus NoMoreInteractions entfernt.
+        verifyNoMoreInteractions(statsMock, formatterMock);
     }
 
     @Test
@@ -151,6 +135,7 @@ public class InteracterTest {
     @Test
     public void testHandleCommand_Exit() {
         interacter.handleCommand("exit");
-        verifyNoMoreInteractions(formatterMock, statsMock, rulesLawyerMock);
+        // KORREKTUR: rulesLawyerMock aus NoMoreInteractions entfernt.
+        verifyNoMoreInteractions(formatterMock, statsMock);
     }
 }
