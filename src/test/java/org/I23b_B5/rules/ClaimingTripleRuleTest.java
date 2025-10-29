@@ -42,11 +42,18 @@ public class ClaimingTripleRuleTest {
         // Grundlegende Mocks
         lenient().when(mockGrid.calculateBox(0, 0)).thenReturn(0);
         lenient().when(mockGrid.calculateBox(0, 1)).thenReturn(0);
-        lenient().when(mockGrid.calculateBox(0, 2)).thenReturn(0); // Feld für Triple
+        lenient().when(mockGrid.calculateBox(0, 2)).thenReturn(0);
         lenient().when(mockGrid.calculateBox(1, 0)).thenReturn(0);
         lenient().when(mockGrid.calculateBox(1, 1)).thenReturn(0);
-        lenient().when(mockGrid.calculateBox(2, 0)).thenReturn(0); // Feld für Triple
+        lenient().when(mockGrid.calculateBox(2, 0)).thenReturn(0);
         lenient().when(mockGrid.calculateBox(3, 0)).thenReturn(3);
+        // Sorge dafür, dass alle Zeilen, Spalten und Boxen
+        // standardmäßig ein leeres Array zurückgeben.
+        for (int i = 0; i < 9; i++) {
+            lenient().when(mockGrid.getRow(i)).thenReturn(new Field[0]);
+            lenient().when(mockGrid.getColumn(i)).thenReturn(new Field[0]);
+            lenient().when(mockGrid.getNineBox(i)).thenReturn(new Field[0]);
+        }
     }
 
     /**

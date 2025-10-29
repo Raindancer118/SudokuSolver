@@ -45,6 +45,13 @@ public class ClaimingPairRuleTest {
         lenient().when(mockGrid.calculateBox(1, 0)).thenReturn(0);
         lenient().when(mockGrid.calculateBox(1, 1)).thenReturn(0);
         lenient().when(mockGrid.calculateBox(3, 0)).thenReturn(3);
+        // Sorge dafür, dass alle Zeilen, Spalten und Boxen
+        // standardmäßig ein leeres Array zurückgeben.
+        for (int i = 0; i < 9; i++) {
+            lenient().when(mockGrid.getRow(i)).thenReturn(new Field[0]);
+            lenient().when(mockGrid.getColumn(i)).thenReturn(new Field[0]);
+            lenient().when(mockGrid.getNineBox(i)).thenReturn(new Field[0]);
+        }
     }
 
 
@@ -55,7 +62,6 @@ public class ClaimingPairRuleTest {
      */
     @Test
     public void apply_WhenClaimingPairExistsInRow_ShouldRemoveOthersInBox(){
-        // SETUP:
         // Zeile 0 hat Kandidat '4' nur in (0,0) und (0,1) -> beide (genau 2) in Box 0
         // Feld (1,0) ist AUCH in Box 0, hat Kandidat '4', liegt aber NICHT in Zeile 0 -> hier wird entfernt
 
