@@ -68,7 +68,7 @@ public class IOTest {
             Files.writeString(path, expectedData);
             IO io = new IO();
             Logger.debug("Reading data from test file...");
-            String actualData = io.readFile(path);
+            String actualData = io.readFile(path).get(0);
             Logger.debug("Read: " + actualData);
             Logger.debug("Comparing with expected data...");
             assertEquals(expectedData, actualData);

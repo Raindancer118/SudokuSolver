@@ -43,23 +43,27 @@ public class RulesLawyer {
                 case 1: // solved
                     Logger.debug("RulesLawyer: solve: Sudoku is solved. Setting Status in Grid.");
                     grid.setStatus(1);
+                    stats.recordStatus("gelöst");
                     stats.saveSudoku(grid.toString());
                     return;
 
                 case 2: // invalid
                     Logger.debug("RulesLawyer: solve: Sudoku is invalid. Setting Status in Grid.");
                     grid.setStatus(2);
+                    stats.recordStatus("fehlerhaft");
                     return;
 
                 default: // not yet solved
                     if (!anyChange) {
                         Logger.debug("RulesLawyer: solve: No further changes possible, puzzle unsolved -> invalid/unsolvable.");
                         grid.setStatus(2);
+                        stats.recordStatus("nicht gelöst");
                         return;
                     }
                     if (runs >= MAX_RUNS) {
                         Logger.debug("RulesLawyer: solve: Maximum runs reached, puzzle still unsolved -> invalid/unsolvable.");
                         grid.setStatus(2);
+                        stats.recordStatus("nicht gelöst");
                         return;
                     }
             }
@@ -68,18 +72,21 @@ public class RulesLawyer {
 
     public int checkSolved() {
         Logger.debug("------ RulesLawyer: checkSolved() ------");
+
         boolean hasEmpty = false;
 
         for (int i = 0; i < 9; i++) {
             boolean[] rowSeen = new boolean[10];
             boolean[] colSeen = new boolean[10];
 
+            if (grid.getRow(i) == null) continue;
             for (Field f : grid.getRow(i)) {
                 int v = f.getValue();
                 if (v == 0) hasEmpty = true;
                 else if (rowSeen[v]) return 2;
                 else rowSeen[v] = true;
             }
+            if (grid.getRow(i) == null) continue;
             for (Field f : grid.getColumn(i)) {
                 int v = f.getValue();
                 if (v == 0) hasEmpty = true;
@@ -99,5 +106,8 @@ public class RulesLawyer {
         }
 
         return hasEmpty ? 0 : 1;
+    }
+    public ArrayList<IRule> getRules() {
+        return this.rules;
     }
 }

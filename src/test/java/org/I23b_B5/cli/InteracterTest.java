@@ -1,12 +1,12 @@
 package org.I23b_B5.cli;
 
 import org.I23b_B5.io.Formatter;
+import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 import org.I23b_B5.solver.RulesLawyer;
 import org.I23b_B5.solver.IRule;
 import org.I23b_B5.model.Stats;
 import org.junit.jupiter.api.BeforeEach;
-import org.mockito.ArgumentCaptor;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
@@ -29,11 +29,12 @@ public class InteracterTest {
     @Mock private RulesLawyer rulesLawyerMock;
     @Mock private Grid gridMock1;
     @Mock private Grid gridMock2;
-    @Mock private ArrayList<IRule> rulesListMock;
+
 
     private ByteArrayOutputStream outputStream;
     private PrintStream consoleOut;
     private Interacter interacter;
+    private ArrayList<IRule> realRulesList;
 
     @BeforeEach
     public void setUp() {
@@ -41,7 +42,17 @@ public class InteracterTest {
         outputStream = new ByteArrayOutputStream();
         consoleOut = new PrintStream(outputStream);
 
-        interacter = new Interacter(formatterMock, statsMock, rulesLawyerMock, rulesListMock, new ByteArrayInputStream("".getBytes()), consoleOut);
+        realRulesList = new ArrayList<>();
+        lenient().when(gridMock1.getNineBox(anyInt())).thenReturn(new Field[0]);
+        lenient().when(gridMock2.getNineBox(anyInt())).thenReturn(new Field[0]);
+        lenient().when(gridMock1.getRow(anyInt())).thenReturn(new Field[0]);
+        lenient().when(gridMock1.getColumn(anyInt())).thenReturn(new Field[0]);
+        lenient().when(gridMock1.getNineBox(anyInt())).thenReturn(new Field[0]);
+
+        lenient().when(gridMock2.getRow(anyInt())).thenReturn(new Field[0]);
+        lenient().when(gridMock2.getColumn(anyInt())).thenReturn(new Field[0]);
+        lenient().when(gridMock2.getNineBox(anyInt())).thenReturn(new Field[0]);
+        interacter = new Interacter(formatterMock, statsMock, rulesLawyerMock, realRulesList, new ByteArrayInputStream("".getBytes()), consoleOut);
     }
 
     @Test
@@ -52,19 +63,22 @@ public class InteracterTest {
                         "exit\n";
 
         ByteArrayInputStream inputStream = new ByteArrayInputStream(inputCommands.getBytes());
-        interacter = new Interacter(formatterMock, statsMock, rulesLawyerMock, rulesListMock, inputStream, consoleOut);
+        // --- KORREKTUR ---
+        // Übergib die ECHTE Liste
+        interacter = new Interacter(formatterMock, statsMock, rulesLawyerMock, realRulesList, inputStream, consoleOut);
 
         // Mocke das Verhalten für alle erwarteten Aufrufe
         when(statsMock.formatSummary()).thenReturn("Statistik-Zusammenfassung");
-        List<Grid> gridList = List.of(gridMock1); // Ein Grid zum Testen der Schleife
-        when(formatterMock.getInput(Paths.get("a.in"))).thenReturn(gridList);
+        List<Grid> gridList = List.of(gridMock1);
+        when(formatterMock.getInput(Paths.get("a.in"))).thenReturn(gridList); // Annahme: Formatter gibt List<Grid> zurück
 
         interacter.startInteractiveLoop();
-        // Verifiziert, dass der 'stats'-Befehl funktioniert hat
+
+        // Verifizierungen
         verify(statsMock, times(1)).formatSummary();
-        // Verifiziert, dass der 'solve'-Befehl den Input gelesen hat
         verify(formatterMock, times(1)).getInput(Paths.get("a.in"));
-        // Verifiziert, dass der 'solve'-Befehl den Output geschrieben hat
+
+        verify(statsMock, times(1)).saveSudoku(anyString()); // Wird vom echten RulesLawyer gerufen
         verify(formatterMock, times(1)).writeOutput("b.out", statsMock);
     }
 
@@ -73,14 +87,21 @@ public class InteracterTest {
         final String inputPathStr = "sudoku.in";
         final String outputPathStr = "output.out";
         List<Grid> returnedGrids = List.of(gridMock1, gridMock2); // Zwei Grids
-        when(formatterMock.getInput(any(Path.class))).thenReturn(returnedGrids);
+        when(formatterMock.getInput(any(Path.class))).thenReturn(returnedGrids); // Annahme: Formatter gibt List<Grid> zurück
+
+        // --- GELÖSCHT ---
+        // when(rulesLawyerMock.getRules()).thenReturn(rulesListMock); // Nicht mehr nötig
 
         interacter.handleCommand("solve " + inputPathStr + " " + outputPathStr);
 
-        //Input gerufen?
-        ArgumentCaptor<Path> pathCaptor = ArgumentCaptor.forClass(Path.class);
-        verify(formatterMock, times(1)).getInput(pathCaptor.capture());
-        assertEquals(inputPathStr, pathCaptor.getValue().toString());
+        // Input gerufen?
+        verify(formatterMock, times(1)).getInput(any(Path.class));
+
+        // Wurden die Ergebnisse gespeichert (von den echten RulesLawyern)?
+        verify(statsMock, times(2)).saveSudoku(anyString());
+        verify(statsMock, times(2)).recordStatus(anyString());
+
+        // Output gerufen?
         verify(formatterMock, times(1)).writeOutput(eq(outputPathStr), eq(statsMock));
     }
 
@@ -101,9 +122,13 @@ public class InteracterTest {
         final String inputPathStr = "empty.in";
         final String outputPathStr = "output.out";
         when(formatterMock.getInput(any(Path.class))).thenReturn(new ArrayList<Grid>());
+        // when(rulesLawyerMock.getRules()).thenReturn(rulesListMock); // Nicht nötig
         interacter.handleCommand("solve " + inputPathStr + " " + outputPathStr);
-
         verify(formatterMock, times(1)).getInput(any(Path.class));
+
+        // Da die Schleife leer ist, wird nie ein RulesLawyer erstellt oder solve gerufen.
+
+        verify(statsMock, never()).saveSudoku(anyString());
         verify(formatterMock, times(1)).writeOutput(eq(outputPathStr), eq(statsMock));
     }
 

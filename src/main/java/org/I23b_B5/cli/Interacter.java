@@ -77,16 +77,16 @@ public class Interacter {
     }
 
     public void processSolveCommand(String inputPath, String outputPath) {
-        // 1. Input: Formatter parst die Datei.
+        //Input: Formatter parst die Datei.
         List<Grid> puzzles = formatter.getInput(Paths.get(inputPath)); //
 
-        // 2. Loop: Iteriert über die Grids.
+        // Loop: Iteriert über die Grids.
         for (Grid grid : puzzles) {
             RulesLawyer specificLawyer = new RulesLawyer(this.rulesList, grid, stats);
             specificLawyer.solve();
         }
 
-        // 4. Output: Formatter schreibt die Datei.
+        // Output: Formatter schreibt die Datei.
         formatter.writeOutput(outputPath, stats);
     }
 
