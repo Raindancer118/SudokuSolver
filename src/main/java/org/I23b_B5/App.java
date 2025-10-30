@@ -1,6 +1,10 @@
 package org.I23b_B5;
 
+import org.I23b_B5.cli.Interacter;
 import org.I23b_B5.cli.Logger;
+import org.I23b_B5.io.Formatter;
+import org.I23b_B5.io.IO;
+import org.I23b_B5.model.Stats;
 import org.I23b_B5.rules.*;
 import org.I23b_B5.solver.IRule;
 
@@ -39,5 +43,14 @@ public class App
         for (IRule r : rules) {
             Logger.info("   - " + r.getClass().getSimpleName());
         }
+
+        // Creating modules
+        Logger.info("Creating modules...");
+        Stats stats = new Stats();
+        Formatter formatter = new Formatter();
+        Interacter interacter = new Interacter(formatter, stats, null, rules, System.in, System.out);
+        Logger.info("Done. Starting Application ...");
+        interacter.startInteractiveLoop();
+        Logger.info("Application stopped.");
     }
 }

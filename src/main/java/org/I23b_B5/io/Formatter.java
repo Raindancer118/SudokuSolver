@@ -51,6 +51,7 @@ public class Formatter {
             Logger.debug("Formatter: Number has been formatted to: " + this.number);
             this.sudoku = line.substring(4);
             Logger.debug("Formatter: Sudoku has been formatted to: " + this.sudoku);
+            Logger.printGrid(this.sudoku);
             Grid returnGrid = new Grid(this.number, this.sudoku);
             returnGrids.add(returnGrid);
             if (line.length() != 85) {
