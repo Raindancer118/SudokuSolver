@@ -42,10 +42,12 @@ public class PointingTripleRule extends PointingRule {
                         if(field1.getRow() == field2.getRow() && field2.getRow() == field3.getRow() && field1.getRow() == field3.getRow()){
                             Field[] fieldsToRemove = grid.getRow(field1.getRow());
                             totalChangesMade+=removeCandidate(fieldsToRemove,j,dontRemove);
+                            return totalChangesMade;
                         }
                         else if(field1.getColumn() == field2.getColumn()  && field2.getColumn() == field3.getColumn() && field1.getColumn() == field3.getColumn()){
                             Field[] fieldsToRemove = grid.getColumn(field1.getColumn());
                             totalChangesMade+=removeCandidate(fieldsToRemove,j,dontRemove);
+                            return totalChangesMade;
 
                         }
                     }
