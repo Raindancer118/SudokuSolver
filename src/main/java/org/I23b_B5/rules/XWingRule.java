@@ -23,7 +23,7 @@ public class XWingRule implements IRule {
      * Logs an easter egg message upon initialization.
      */
     public XWingRule() {
-        easterEgg();
+        // easterEgg();
     }
 
     /**
