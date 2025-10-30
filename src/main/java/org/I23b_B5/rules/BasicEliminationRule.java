@@ -3,6 +3,7 @@ package org.I23b_B5.rules;
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.I23b_B5.solver.IRule;
 
 /**
@@ -30,7 +31,7 @@ public class BasicEliminationRule implements IRule {
      */
 
     @Override
-    public int apply(Grid grid) {
+    public int apply(Grid grid, Stats counter) {
         Logger.ruleCall("------ BasicEliminationRule: apply() ------");
         Logger.methodCall("------ BasicEliminationRule: apply() ------");
         int changesMade = 0;  //Zähler der änderungen.
@@ -52,6 +53,7 @@ public class BasicEliminationRule implements IRule {
                         if (fieldInRow != currentField) {
                             if (fieldInRow.removeCandidate(valueToRemove)) {
                                 changesMade++;
+                                counter.addRuleCount(1);
                             }
                         }
                     }
@@ -60,6 +62,7 @@ public class BasicEliminationRule implements IRule {
                         if (fieldInCol != currentField) { // Kandidaten dürfen nicht im gelösten Feld entfernt werden.
                             if (fieldInCol.removeCandidate(valueToRemove)) {
                                 changesMade++;
+                                counter.addRuleCount(1);
                             }
                         }
                     }
@@ -69,6 +72,7 @@ public class BasicEliminationRule implements IRule {
                         if (fieldInBlock != currentField) { // Kandidaten dürfen nicht im gelösten Feld entfernt werden.
                             if (fieldInBlock.removeCandidate(valueToRemove)) {
                                 changesMade++;
+                                counter.addRuleCount(1);
                             }
                         }
                     }
