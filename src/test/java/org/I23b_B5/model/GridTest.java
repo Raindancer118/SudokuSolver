@@ -82,7 +82,7 @@ public class GridTest {
     //Test Method that converts to Grid to String
     @Test
     public void toStringTest() {
-        String expectedGrid = "0001530070000600195000098000060800060003400803001700020006060000280000419005000080079";
+        String expectedGrid = "0001530070000600195000098000060800060003400803001700020006060000280000419005000080079 nicht gelöst";
         assertEquals(expectedGrid, gridToTest.toString());
     }
 

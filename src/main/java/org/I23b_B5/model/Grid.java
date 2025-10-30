@@ -61,6 +61,10 @@ public class Grid {
         if (!checkSolvable()) {
             throw new IllegalArgumentException("Sudoku ist nicht lösbar");
         }
+        if (solved) {
+            setStatus(1);
+        }
+        setStatus(0);
 
     }
 
@@ -276,10 +280,11 @@ public class Grid {
         String outputString = sudokuNr;
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
-                outputString = outputString + sudokuFelder[i][j].getValue();
+                outputString = outputString + sudokuFelder[i][j].getValue() ;
             }
         }
 
+        outputString = outputString + " " + status;
         Logger.debug("Grid: toString output: " + outputString);
         return outputString;
     }
