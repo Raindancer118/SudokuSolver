@@ -3,6 +3,7 @@ package org.I23b_B5.rules;
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.I23b_B5.solver.IRule;
 
 import java.util.ArrayList;
@@ -28,37 +29,47 @@ public class HiddenTripleRule implements IRule {
      *
      * <p>Es werden alle neun Zeilen, Spalten und Boxen überprüft.
      * Sobald ein Hidden Triple identifiziert wird, werden alle anderen Kandidaten
-     * aus den Feldern des Triples entfernt.
+     * aus den Feldern des Triples entfernt und die Regel dann beendet.
      *
      * @param grid das Sudoku-Gitter, auf das die Regel angewendet wird
+     * @param counter das Zählobjekt für die Regelanwendungen
      * @return die Gesamtzahl der erfolgreichen Kandidaten-Entfernungen
      */
     @Override
-    public int apply(Grid grid) {
+    public int apply(Grid grid, Stats counter) {
         Logger.ruleCall("------ HiddenTripleRule: apply() ------");
         Logger.methodCall("------ HiddenTripleRule: apply() ------");
         int totalChangesMade = 0; //Zähler der Änderungen.
 
         // Reihen prüfen
         for (int i = 0; i < 9; i++) {
-            totalChangesMade += findHiddenTripleAndIsolateInGroup(grid.getRow(i));
+            totalChangesMade += findHiddenTripleAndIsolateInGroup(grid.getRow(i), counter);
+            if(totalChangesMade > 0) {
+                return totalChangesMade;
+            }
         }
         // Spalten prüfen
         for (int i = 0; i < 9; i++) {
-            totalChangesMade += findHiddenTripleAndIsolateInGroup(grid.getColumn(i));
+            totalChangesMade += findHiddenTripleAndIsolateInGroup(grid.getColumn(i), counter);
+            if(totalChangesMade > 0) {
+                return totalChangesMade;
+            }
         }
         // Blöcke prüfen
         for (int row = 0; row < 9; row += 3) {
             for (int col = 0; col < 9; col += 3) {
                 int blockIndex = grid.calculateBox(row, col);
-                totalChangesMade += findHiddenTripleAndIsolateInGroup(grid.getNineBox(blockIndex));
+                totalChangesMade += findHiddenTripleAndIsolateInGroup(grid.getNineBox(blockIndex), counter);
+                if(totalChangesMade > 0) {
+                    return totalChangesMade;
+                }
             }
         }
 
         return totalChangesMade;
     }
 
-    private int findHiddenTripleAndIsolateInGroup(Field[] group) {
+    private int findHiddenTripleAndIsolateInGroup(Field[] group, Stats counter) {
         Logger.methodCall("------ HiddenTripleRule: findHiddenTripleAndIsolateInGroup() ------");
 
 
@@ -66,13 +77,16 @@ public class HiddenTripleRule implements IRule {
          * Prüft eine einzelne Gruppe auf Hidden Triples und entfernt andere Kandidaten.
          *
          * @param group Array von 9 Feldern (Zeile, Spalte oder Block)
+         * @param counter Das Zählobjekt für die Regelanwendungen
          * @return Anzahl der erfolgreich entfernten Kandidaten
          */
         int changesInGroup = 0;
+        int applied = 0;
 
         for (int candidate1 = 1; candidate1 <= 7; candidate1++) {
             for (int candidate2 = candidate1 + 1; candidate2 <= 8; candidate2++) {
                 for (int candidate3 = candidate2 + 1; candidate3 <= 9; candidate3++) {
+                    applied++;
 
                     // Felder, die die jeweiligen Kandidaten enthalten
                     List<Field> locations1 = new ArrayList<>();
@@ -127,10 +141,15 @@ public class HiddenTripleRule implements IRule {
                                 }
                             }
                         }
+                        if(changesInGroup > 0){
+                            counter.addRuleCount(applied);
+                            return changesInGroup;
+                        }
                     }
                 }
             }
         }
+        counter.addRuleCount(applied);
         return changesInGroup;
     }
 }
