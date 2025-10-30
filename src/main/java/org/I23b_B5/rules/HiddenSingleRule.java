@@ -3,6 +3,7 @@ package org.I23b_B5.rules;
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.I23b_B5.solver.IRule;
 
 import java.util.*;
@@ -26,37 +27,47 @@ public class HiddenSingleRule implements IRule {
      *
      * <p>Es werden alle neun Zeilen, Spalten und Boxen überprüft.
      * Sobald ein Naked Triple identifiziert wird, werden dessen Kandidaten
-     * aus allen anderen Feldern der entsprechenden Gruppe entfernt.
+     * aus allen anderen Feldern der entsprechenden Gruppe entfernt und die Regel beendet.
      *
      * @param grid Das Sudoku-Grid, auf dem die Regel angewendet wird
+     * @param counter Das Zählobjekt für die Regelanwendungen
      * @return Die Gesamtzahl der erfolgreich entfernten Kandidaten
      */
     @Override
-    public int apply(Grid grid) {
+    public int apply(Grid grid, Stats counter) {
         Logger.ruleCall("------ HiddenSingleRule: apply() ------");
         Logger.methodCall("------ HiddenSingleRule: apply() ------");
         int totalChangesMade = 0; //Zähler der Änderungen.
 
         // Reihen prüfen
         for (int i = 0; i < 9; i++) {
-            totalChangesMade += findHiddenSingleAndIsolateInGroup(grid.getRow(i));
+            totalChangesMade += findHiddenSingleAndIsolateInGroup(grid.getRow(i), counter);
+            if(totalChangesMade > 0) {
+                return totalChangesMade;
+            }
         }
         // Spalten prüfen
         for (int i = 0; i < 9; i++) {
-            totalChangesMade += findHiddenSingleAndIsolateInGroup(grid.getColumn(i));
+            totalChangesMade += findHiddenSingleAndIsolateInGroup(grid.getColumn(i), counter);
+            if(totalChangesMade > 0) {
+                return totalChangesMade;
+            }
         }
         // Blöcke prüfen
         for (int row = 0; row < 9; row += 3) {
             for (int col = 0; col < 9; col += 3) {
                 int blockIndex = grid.calculateBox(row, col);
-                totalChangesMade += findHiddenSingleAndIsolateInGroup(grid.getNineBox(blockIndex));
+                totalChangesMade += findHiddenSingleAndIsolateInGroup(grid.getNineBox(blockIndex), counter);
+                if(totalChangesMade > 0) {
+                    return totalChangesMade;
+                }
             }
         }
 
         return totalChangesMade;
     }
 
-    private int findHiddenSingleAndIsolateInGroup(Field[] group) {
+    private int findHiddenSingleAndIsolateInGroup(Field[] group, Stats counter) {
         Logger.methodCall("------ HiddenSingleRule: findHiddenSingleAndIsolateInGroup() ------");
 
         /**
@@ -66,12 +77,15 @@ public class HiddenSingleRule implements IRule {
          * werden alle anderen Kandidaten aus diesem Feld entfernt.
          *
          * @param group Array von Feldern, die überprüft werden sollen
+         * @param counter Das Zählobjekt für die Regelanwendungen
          * @return Anzahl der erfolgreich entfernten Kandidaten
          */
         int changesInGroup = 0;
+        int applied = 0;
 
         // Prüfe jeden Kandidaten von 1 bis 9
         for (int candidate = 1; candidate <= 9; candidate++) {
+            applied++;
             Field targetField = null;
             int occurs = 0;
 
@@ -95,8 +109,13 @@ public class HiddenSingleRule implements IRule {
                         changesInGroup++;
                     }
                 }
+                if(changesInGroup > 0){
+                    counter.addRuleCount(applied);
+                    return changesInGroup;
+                }
             }
         }
+        counter.addRuleCount(applied);
         return changesInGroup;
     }
 }
