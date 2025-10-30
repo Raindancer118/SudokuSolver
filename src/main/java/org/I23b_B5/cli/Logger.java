@@ -65,14 +65,17 @@ public class Logger {
         if (!debugMode) return;
         PrintStream out = System.out;
         if (raw == null) {
-            throw new IllegalArgumentException("Input is null");
+            Logger.error("Input is null");
+            return;
         }
         String s = raw.replaceAll("\\s+", "");
         if (s.length() != 81) {
-            throw new IllegalArgumentException("Expected length 81, got " + s.length());
+            Logger.error("Expected length 81, got " + s.length());
+            return;
         }
         if (!s.matches("[0-9]{81}")) {
-            throw new IllegalArgumentException("Only digits 0-9 are allowed");
+            Logger.error("Only digits 0-9 are allowed");
+            return;
         }
         for (int r = 0; r < 9; r++) {
             if (r > 0 && r % 3 == 0) {
@@ -82,7 +85,7 @@ public class Logger {
             for (int c = 0; c < 9; c++) {
                 if (c > 0 && c % 3 == 0) line.append(" | ");
                 char ch = s.charAt(r * 9 + c);
-                line.append(ch == '0' ? '0' : ch);
+                line.append(ch);
                 if (c % 3 != 2) line.append(' ');
             }
             out.println(line);
