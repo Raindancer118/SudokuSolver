@@ -22,110 +22,43 @@ public class RulesLawyer {
 
     public void solve() {
         Logger.debug("------ RulesLawyer: solve() ------");
-        final int MAX_RUNS = 100;
-
-        if (rules == null || rules.isEmpty()) {
-            Logger.debug("RulesLawyer: No rules configured.");
-            grid.setStatus(2);
-            stats.recordStatus("nicht gelöst");
-            return;
-        }
-
-        int currentIndex = 0;
+        final int MAX_RUNS = 100; // Sicherheitsnetz
+        int runs = 0;
 
         while (runs < MAX_RUNS) {
-
-            int initialState = checkSolved();
-            if (initialState == 1) { // Gelöst
-                Logger.debug("RulesLawyer: Sudoku is solved.");
-                grid.setStatus(1);
-                stats.recordStatus("gelöst");
-                stats.saveSudoku(grid.toString());
-                return;
-            } else if (initialState == 2) { // Ungültig
-                Logger.debug("RulesLawyer: Sudoku is invalid.");
-                grid.setStatus(2);
-                stats.recordStatus("fehlerhaft");
-                stats.saveSudoku(grid.toString());
-                return;
-            }
-
             runs++;
-            int changesInFullCycle = 0;
+            boolean changeMadeInThisPass = false;
 
-            for (int step = 0; step < rules.size(); step++) {
-                IRule rule = rules.get(currentIndex);
+            for (IRule rule : rules) {
+                int changes = rule.apply(grid);
 
-                int totalChangesForRule = 0;
-                int changes;
-
-                while ((changes = rule.apply(grid)) > 0) {
-                    totalChangesForRule += changes;
+                if (changes > 0) {
                     Logger.debug("RulesLawyer: Rule '" + rule.getClass().getSimpleName() + "' made " + changes + " changes.");
                     Logger.debug("Grid state after " + rule.getClass().getSimpleName() + ": " + grid.toString());
-                    try {
-                        stats.addRuleCount(changes);
-                    } catch (Throwable ignored) {}
-
-                    int stateAfter = checkSolved();
-                    if (stateAfter == 2) {
-                        Logger.error("RulesLawyer: Sudoku became invalid. Aborting.");
-                        grid.setStatus(2);
-                        stats.recordStatus("fehlerhaft");
-                        stats.saveSudoku(grid.toString());
-                        return;
-                    } else if (stateAfter == 1) {
-                        Logger.debug("RulesLawyer: Sudoku solved during round.");
-                        grid.setStatus(1);
-                        stats.recordStatus("gelöst");
-                        stats.saveSudoku(grid.toString());
-                        return;
-                    }
+                    stats.addRuleCount(changes);
+                    changeMadeInThisPass = true;
+                    break;
                 }
-
-                if (totalChangesForRule > 0) {
-                    changesInFullCycle += totalChangesForRule;
-                }
-
-                currentIndex = (currentIndex + 1) % rules.size();
             }
 
-            if (changesInFullCycle == 0) {
-                int state = checkSolved();
-                if (state == 1) {
+            if (!changeMadeInThisPass) {
+                if (checkSolved() == 1) {
                     Logger.debug("RulesLawyer: Sudoku is solved.");
                     grid.setStatus(1);
-                    stats.recordStatus("gelöst");
-                    stats.saveSudoku(grid.toString());
-                    return;
-                } else if (state == 2) {
-                    Logger.debug("RulesLawyer: Sudoku is invalid.");
-                    grid.setStatus(2);
-                    stats.recordStatus("fehlerhaft");
-                    stats.saveSudoku(grid.toString());
-                    return;
                 } else {
                     Logger.debug("RulesLawyer: No further changes possible, puzzle unsolved.");
-                    grid.setStatus(2);
-                    stats.recordStatus("nicht gelöst");
-                    return;
+                    grid.setStatus(0);
                 }
+                stats.recordStatus(grid.getStatus());
+                stats.saveSudoku(grid.toString());
+                return; // Beende den Lösungsprozess
             }
-        }
 
-        Logger.debug("RulesLawyer: Maximum runs reached, stopping.");
-        int finalState = checkSolved();
-        if (finalState == 1) {
-            grid.setStatus(1);
-            stats.recordStatus("gelöst");
-            stats.saveSudoku(grid.toString());
-        } else if (finalState == 2) {
-            grid.setStatus(2);
-            stats.recordStatus("fehlerhaft");
-            stats.saveSudoku(grid.toString());
-        } else {
-            grid.setStatus(2);
-            stats.recordStatus("nicht gelöst");
+            if (checkSolved() == 2) {
+                Logger.error("RulesLawyer: Sudoku became invalid. Aborting.");
+                grid.setStatus(2);
+                return;
+            }
         }
     }
 

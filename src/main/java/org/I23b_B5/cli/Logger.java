@@ -6,7 +6,9 @@ public class Logger {
 
     private static boolean debugMode = true;
     private static boolean logRuleCalls = true;
+    private static boolean logMethodCalls = true;
     private static final String LIGHT_BLUE = "\u001B[94m";
+    private static final String ORANGE = "\u001B[38;5;208m";
     private static final String RESET = "\u001B[0m";
 
     public static void log(String message) {
@@ -32,6 +34,13 @@ public class Logger {
         if (!logRuleCalls) return;
         System.out.println(LIGHT_BLUE + "- - - - - - - - - - - - - - - - - - - - - - - - -");
         System.out.println("[RULE]" + " " + message);
+        System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - -" + RESET);
+    }
+
+    public static void methodCall(String message) {
+        if (!logMethodCalls) return;
+        System.out.println(ORANGE + "- - - - - - - - - - - - - - - - - - - - - - - - -");
+        System.out.println("[METHOD]" + " " + message);
         System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - -" + RESET);
     }
 
