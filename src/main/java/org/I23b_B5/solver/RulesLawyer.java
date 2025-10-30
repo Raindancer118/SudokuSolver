@@ -34,6 +34,22 @@ public class RulesLawyer {
         int currentIndex = 0;
 
         while (runs < MAX_RUNS) {
+
+            int initialState = checkSolved();
+            if (initialState == 1) { // Gelöst
+                Logger.debug("RulesLawyer: Sudoku is solved.");
+                grid.setStatus(1);
+                stats.recordStatus("gelöst");
+                stats.saveSudoku(grid.toString());
+                return;
+            } else if (initialState == 2) { // Ungültig
+                Logger.debug("RulesLawyer: Sudoku is invalid.");
+                grid.setStatus(2);
+                stats.recordStatus("fehlerhaft");
+                stats.saveSudoku(grid.toString());
+                return;
+            }
+
             runs++;
             int changesInFullCycle = 0;
 
