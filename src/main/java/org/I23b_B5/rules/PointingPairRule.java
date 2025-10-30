@@ -1,5 +1,6 @@
 package org.I23b_B5.rules;
 
+import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 
@@ -14,6 +15,7 @@ import java.util.List;
 public class PointingPairRule extends PointingRule {
 
     public int apply(Grid grid) {
+        Logger.ruleCall("------ PointingPairRule: apply() ------");
         int totalChangesMade = 0; //Zähler der änderungen.
         // 9block druchgehen
         // jedes Feld in eine Map packen mit dem Kandidaten als key. Map besteht aus key: Kandidat und value: Field List

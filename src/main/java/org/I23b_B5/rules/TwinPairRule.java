@@ -1,6 +1,7 @@
 package org.I23b_B5.rules;
 
 
+import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Grid;
 import org.I23b_B5.solver.IRule;
 import org.I23b_B5.model.Field;
@@ -37,6 +38,7 @@ public class TwinPairRule implements IRule {
 
     @Override
     public int apply(Grid grid) {
+        Logger.ruleCall("------ TwinPairRule: apply() ------");
         int totalChangesMade = 0; // Zähler für die Gesamtzahl der Änderungen
 
         // Prüfe alle 9 Zeilen

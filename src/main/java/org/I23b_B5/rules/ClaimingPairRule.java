@@ -15,7 +15,7 @@ public class ClaimingPairRule extends AbstractClaimingRule {
     // und muss die Gesamtanzahl der vorgenommenen Änderungen zurückgeben
     @Override
     public int apply(Grid grid) {
-        Logger.debug("------ ClaimingPairRule: apply() ------");
+        Logger.ruleCall("------ ClaimingPairRule: apply() ------");
         int totalChangesMade = 0;
 
         // Prüfe Zeilen

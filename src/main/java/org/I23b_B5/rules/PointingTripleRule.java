@@ -1,5 +1,6 @@
 package org.I23b_B5.rules;
 
+import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 
@@ -20,6 +21,7 @@ public class PointingTripleRule extends PointingRule {
     }
 
     public int apply(Grid grid) {
+        Logger.ruleCall("------ PointingTripleRule: apply() ------");
         int totalChangesMade = 0; //Zähler der änderungen.
         //Analog zu PointingPair
 

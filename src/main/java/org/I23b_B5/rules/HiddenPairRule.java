@@ -37,6 +37,7 @@ public class HiddenPairRule implements IRule {
 
     @Override
     public int apply(Grid grid) {
+        System.out.println("------ HiddenPairRule: apply() ------");
         int totalChangesMade = 0; //Zähler der Änderungen.
 
 

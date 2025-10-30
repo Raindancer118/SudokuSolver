@@ -34,6 +34,7 @@ public class XWingRule implements IRule {
      */
     @Override
     public int apply(Grid grid) {
+        Logger.ruleCall("------ XWingRule: apply() ------");
         int totalChanges = 0;
         for (int candidate = 1; candidate <= 9; candidate++) {
             totalChanges += findXWingInRows(grid, candidate);

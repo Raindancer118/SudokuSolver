@@ -32,6 +32,7 @@ public class HiddenSingleRule implements IRule {
      */
     @Override
     public int apply(Grid grid) {
+        System.out.println("------ HiddenSingleRule: apply() ------");
         int totalChangesMade = 0; //Zähler der Änderungen.
 
         // Reihen prüfen

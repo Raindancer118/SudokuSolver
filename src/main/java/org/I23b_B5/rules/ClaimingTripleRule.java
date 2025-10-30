@@ -15,7 +15,7 @@ public class ClaimingTripleRule extends AbstractClaimingRule {
     // und muss die Gesamtanzahl der vorgenommenen Änderungen zurückgeben
     @Override
     public int apply(Grid grid) {
-        Logger.debug("------ ClaimingTripleRule: apply() ------");
+        Logger.ruleCall("------ ClaimingTripleRule: apply() ------");
         int totalChangesMade = 0;
         // Prüfe Zeilen
         for (int row = 0; row < 9; row++) {

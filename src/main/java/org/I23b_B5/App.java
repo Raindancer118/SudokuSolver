@@ -18,25 +18,33 @@ public class App
 {
     public static void main( String[] args )
     {
-        XWingRule rule = new XWingRule();
         BasicEliminationRule rule1 = new BasicEliminationRule();
-        HiddenPairRule rule2 = new HiddenPairRule();
-        HiddenSingleRule rule3 = new HiddenSingleRule();
+        HiddenSingleRule rule2 = new HiddenSingleRule();
+        HiddenPairRule rule3 = new HiddenPairRule();
         HiddenTripleRule rule4 = new HiddenTripleRule();
         NakedTripleRule rule5 = new NakedTripleRule();
         TwinPairRule rule6 = new TwinPairRule();
+        ClaimingPairRule rule7 = new ClaimingPairRule();
+        ClaimingTripleRule rule8 = new ClaimingTripleRule();
+        PointingTripleRule rule9 = new PointingTripleRule();
+        PointingPairRule rule10 = new PointingPairRule();
+        XWingRule rule11 = new XWingRule();
 
         // ArrayList for storing and passing the rules
         ArrayList<IRule> rules = new ArrayList<>();
 
         // Adding the rules to the ArrayList
-        rules.add(rule);
         rules.add(rule1);
         rules.add(rule2);
         rules.add(rule3);
         rules.add(rule4);
         rules.add(rule5);
         rules.add(rule6);
+        rules.add(rule7);
+        rules.add(rule8);
+        rules.add(rule9);
+        rules.add(rule10);
+        rules.add(rule11);
 
         // Printing what rules are being used
         Logger.info("Added rules: ");

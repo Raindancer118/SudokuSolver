@@ -281,8 +281,6 @@ public class Grid {
             }
         }
 
-        Logger.printGrid(outputString.substring(4));
-
         outputString = outputString + " " + status;
         Logger.debug("Grid: toString output: " + outputString);
         return outputString;

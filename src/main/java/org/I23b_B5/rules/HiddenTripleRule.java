@@ -34,6 +34,7 @@ public class HiddenTripleRule implements IRule {
      */
     @Override
     public int apply(Grid grid) {
+        System.out.println("------ HiddenTripleRule: apply() ------");
         int totalChangesMade = 0; //Zähler der Änderungen.
 
         // Reihen prüfen
