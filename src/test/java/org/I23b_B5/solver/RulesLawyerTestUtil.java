@@ -6,15 +6,18 @@ import java.util.ArrayList;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+/**
+ * Utility class for mocking a Grid object and its associated methods for testing purposes.
+ * Provides methods to create mocked Grid instances, rows, columns, nine-boxes, and fields.
+ */
 public class RulesLawyerTestUtil {
-    /*
-    I'm using this class as a util to mock an entire Grid object since I have to mock it for RulesLawyer tests.
-    I need to be able to access 81 mocked grid fields, so I need a fckin class for it.
-    Also, no, I'm not okay & please kill me.
-    Thanks for giving your attention to this incredibly important matter.
-     */
 
-    // creating a mocked grid from a fixed sudoku string since I really don't want to make it dynamic rn
+    /**
+     * Creates a mocked Grid object with predefined values and behavior.
+     * The mocked Grid includes 81 fields and methods for accessing rows, columns, and nine-boxes.
+     *
+     * @return A mocked Grid object.
+     */
     public static Grid mockGrid() {
         String doneString = "0002123456789456789123789123456234567891567891234891234567345678912678912345912345678 gelöst";
         Grid mockGrid = mock(Grid.class);
@@ -30,7 +33,12 @@ public class RulesLawyerTestUtil {
         return mockGrid;
     }
 
-    // Mock grid.getrow method
+    /**
+     * Mocks the getRow method of the Grid object to return rows of fields.
+     *
+     * @param mockGrid The mocked Grid object.
+     * @param fields   The list of mocked fields.
+     */
     public static void mockGridRows(Grid mockGrid, ArrayList<Field> fields) {
         for (int i = 0; i < 9; i++) {
             Field[] rowFields = new Field[9];
@@ -41,8 +49,13 @@ public class RulesLawyerTestUtil {
         }
     }
 
-    // Mock grid.getcolumn method
-    public  static void mockGridCols(Grid mockGrid, ArrayList<Field> fields) {
+    /**
+     * Mocks the getColumn method of the Grid object to return columns of fields.
+     *
+     * @param mockGrid The mocked Grid object.
+     * @param fields   The list of mocked fields.
+     */
+    public static void mockGridCols(Grid mockGrid, ArrayList<Field> fields) {
         for (int i = 0; i < 9; i++) {
             Field[] colFields = new Field[9];
             for (int j = 0; j < 9; j++) {
@@ -52,7 +65,12 @@ public class RulesLawyerTestUtil {
         }
     }
 
-    // Mock grid.getNineBox method
+    /**
+     * Mocks the getNineBox method of the Grid object to return nine-boxes of fields.
+     *
+     * @param mockGrid The mocked Grid object.
+     * @param fields   The list of mocked fields.
+     */
     public static void mockGridBoxes(Grid mockGrid, ArrayList<Field> fields) {
         for (int box = 0; box < 9; box++) {
             Field[] boxFields = new Field[9];
@@ -72,8 +90,14 @@ public class RulesLawyerTestUtil {
         }
     }
 
-    // ---------- FIELD FACTORY ----------
-    // Mocking Field
+    /**
+     * Creates a mocked Field object with predefined row, column, and value.
+     *
+     * @param row    The row index of the field.
+     * @param column The column index of the field.
+     * @param value  The value of the field.
+     * @return A mocked Field object.
+     */
     public static Field mockField(int row, int column, int value) {
         Field mockField = mock(Field.class);
         when(mockField.getRow()).thenReturn(row);
@@ -83,7 +107,12 @@ public class RulesLawyerTestUtil {
         return mockField;
     }
 
-    // Mocking all 81 Fields for the Grid
+    /**
+     * Creates a list of 81 mocked Field objects representing a Sudoku grid.
+     * The fields are initialized with predefined values.
+     *
+     * @return A list of mocked Field objects.
+     */
     public static ArrayList<Field> mockFields() {
         ArrayList<Field> fields = new ArrayList<>();
         for (int i = 0; i < 9; i++) {
@@ -95,5 +124,4 @@ public class RulesLawyerTestUtil {
         }
         return fields;
     }
-
 }
