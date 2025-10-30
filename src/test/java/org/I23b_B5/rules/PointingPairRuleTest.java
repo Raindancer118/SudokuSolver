@@ -2,6 +2,7 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -28,6 +29,9 @@ public class PointingPairRuleTest {
     @Mock
     private Field field1, field2, field3;
 
+    @Mock
+    private Stats mockStats;
+    
     @InjectMocks
     PointingPairRule rule;
 
@@ -65,11 +69,12 @@ public class PointingPairRuleTest {
 
 
         //Testing
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid,mockStats);
 
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3).removeCandidate(4);
+        verify(mockStats).addRuleCount(1);
 
         assertEquals(1, changes);
 
@@ -108,7 +113,7 @@ public class PointingPairRuleTest {
 
 
         //Testing
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid,mockStats);
 
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
@@ -153,7 +158,7 @@ public class PointingPairRuleTest {
 
 
         //Testing
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid,mockStats);
 
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());

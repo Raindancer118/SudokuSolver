@@ -2,6 +2,7 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -27,6 +28,9 @@ public class PointingTripleRuleTest {
     @Mock
     private Field field1, field2, field3,  field4;
 
+    @Mock
+    private Stats mockStats;
+    
     @InjectMocks
     PointingTripleRule rule;
 
@@ -71,7 +75,7 @@ public class PointingTripleRuleTest {
 
 
         //Testing
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid,mockStats);
 
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
@@ -121,7 +125,7 @@ public class PointingTripleRuleTest {
 
 
         //Testing
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid,mockStats);
 
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
@@ -169,7 +173,7 @@ public class PointingTripleRuleTest {
 
 
         //Testing
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid,mockStats);
 
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());

@@ -3,6 +3,7 @@ package org.I23b_B5.rules;
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.I23b_B5.solver.IRule;
 
 import java.util.ArrayList;
@@ -15,7 +16,7 @@ import java.util.List;
  */
 abstract public class PointingRule implements IRule {
 
-    abstract public int apply(Grid grid);
+    abstract public int apply(Grid grid, Stats counter);
 
     /**
      * Sort fields by candidate hash map.
