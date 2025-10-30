@@ -39,10 +39,12 @@ public class PointingPairRule extends PointingRule {
                         if (field1.getRow() == field2.getRow()) {
                             Field[] fieldsToRemove = grid.getRow(field1.getRow());
                             totalChangesMade += removeCandidate(fieldsToRemove, j, dontRemove);
+                            return totalChangesMade;
                         }
                         else if (field1.getColumn() == field2.getColumn()) {
                             Field[] fieldsToRemove = grid.getColumn(field1.getColumn());
                             totalChangesMade += removeCandidate(fieldsToRemove, j, dontRemove);
+                            return totalChangesMade;
 
                         }
                     }
