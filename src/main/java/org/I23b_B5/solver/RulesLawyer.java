@@ -15,13 +15,14 @@ public class RulesLawyer {
     private int runs;
 
     public RulesLawyer(ArrayList<IRule> rules, Grid grid, Stats stats) {
+        Logger.methodCall("------ RulesLawyer-Constructor (ArrayList<IRule> rules, Grid grid, Stats stats) ------");
         this.rules = rules;
         this.grid = grid;
         this.stats = stats;
     }
 
     public void solve() {
-        Logger.debug("------ RulesLawyer: solve() ------");
+        Logger.methodCall("------ RulesLawyer: solve() ------");
         final int MAX_RUNS = 100; // Sicherheitsnetz
         int runs = 0;
 
@@ -63,7 +64,7 @@ public class RulesLawyer {
     }
 
     public int checkSolved() {
-        Logger.debug("------ RulesLawyer: checkSolved() ------");
+        Logger.methodCall("------ RulesLawyer: checkSolved() ------");
 
         boolean hasEmpty = false;
 

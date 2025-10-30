@@ -14,17 +14,17 @@ public class Formatter {
     private IO io; // This warning is not a warning; IntelliJ does not get that this variable can be set via the constructor.
 
     public Formatter (IO io) {
-        Logger.debug("------ Formatter-Constructor (IO io) ------");
+        Logger.methodCall("------ Formatter-Constructor (IO io) ------");
         this.io = io;
     }
 
     public Formatter () {
-        Logger.debug("------ Formatter-Constructor () ------");
+        Logger.methodCall("------ Formatter-Constructor () ------");
         this.io = new IO();
     }
 
     public void writeOutput (String filename, Stats stats) {
-        Logger.debug("------ Formatter: writeOutput("+filename+", Grid grid, Stats stats) ------");
+        Logger.methodCall("------ Formatter: writeOutput("+filename+", Grid grid, Stats stats) ------");
         String sudokus = "";
         for (String sudokuString : stats.getSudokus()) {
             Logger.debug("Formatter: Sudoku from stats: " + sudokuString);
@@ -41,7 +41,7 @@ public class Formatter {
     }
 
     public List<Grid> getInput (Path path) {
-        Logger.debug("------ Formatter: getInput(" + path.toString() + ") ------");
+        Logger.methodCall("------ Formatter: getInput(" + path.toString() + ") ------");
         ArrayList<String> input = io.readFile(path);
         List<Grid> returnGrids = new ArrayList<>();
         for (int i = 0; i < input.size(); i++) {
@@ -68,12 +68,12 @@ public class Formatter {
     }
 
     public String getNumber() {
-        Logger.debug("------ Formatter: getNumber() ------");
+        Logger.methodCall("------ Formatter: getNumber() ------");
         return this.number;
     }
 
     public String getSudoku() {
-        Logger.debug("------ Formatter: getSudoku() ------");
+        Logger.methodCall("------ Formatter: getSudoku() ------");
         return this.sudoku;
     }
 }

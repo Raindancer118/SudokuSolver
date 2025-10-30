@@ -42,6 +42,7 @@ public class NakedTripleRule implements IRule {
     @Override
     public int apply(Grid grid) {
         Logger.ruleCall("------ NakedTripleRule: apply() ------");
+        Logger.methodCall("------ NakedTripleRule: apply() ------");
         int totalChangesMade = 0; // Zähler für die Gesamtzahl der Änderungen
 
         // Prüfe alle 9 Zeilen
@@ -66,6 +67,8 @@ public class NakedTripleRule implements IRule {
     }
 
     private int findNakedTriplesInGroup(Field[] group) {
+        Logger.methodCall("------ NakedTripleRule: findNakedTriplesInGroup() ------");
+
 
         /**
          * Sucht innerhalb einer gegebenen Gruppe (Zeile, Spalte oder Box)

@@ -1,5 +1,6 @@
 package org.I23b_B5.rules;
 
+import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 import org.I23b_B5.solver.IRule;
@@ -23,6 +24,7 @@ abstract public class PointingRule implements IRule {
      * @return the hash map
      */
     protected HashMap<Integer, List<Field>> sortFieldsByCandidate(Field[] nineBox){
+        Logger.methodCall("------ PointingRule: sortFieldsByCandidate() ------");
         HashMap<Integer, List<Field>> fieldsSortedByCandidate = new HashMap<>();
 
         for (int j = 0; j < nineBox.length; j++) {

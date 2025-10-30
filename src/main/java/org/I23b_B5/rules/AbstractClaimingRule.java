@@ -27,6 +27,7 @@ public abstract class AbstractClaimingRule implements IRule {
      * (protected, damit erbende Klassen sie nutzen können)
      */
     protected List<Field> findFieldsWithCandidate(Field[] group, int candidate) {
+        Logger.methodCall("------ AbstractClaimingRule: findFieldsWithCandidate() ------");
         List<Field> foundFields = new ArrayList<>();
 
         if (group == null) {
@@ -50,6 +51,7 @@ public abstract class AbstractClaimingRule implements IRule {
      * (protected, damit erbende Klassen sie nutzen können)
      */
     protected int removeCandidateFromBox(Field[] boxFields, int candidate, int claimingRow, int claimingCol) {
+        Logger.methodCall("------ AbstractClaimingRule: removeCandidateFromBox() ------");
         int changesMade = 0;
 
         // Null-Check

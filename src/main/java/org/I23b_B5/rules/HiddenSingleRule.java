@@ -34,6 +34,7 @@ public class HiddenSingleRule implements IRule {
     @Override
     public int apply(Grid grid) {
         Logger.ruleCall("------ HiddenSingleRule: apply() ------");
+        Logger.methodCall("------ HiddenSingleRule: apply() ------");
         int totalChangesMade = 0; //Zähler der Änderungen.
 
         // Reihen prüfen
@@ -56,6 +57,7 @@ public class HiddenSingleRule implements IRule {
     }
 
     private int findHiddenSingleAndIsolateInGroup(Field[] group) {
+        Logger.methodCall("------ HiddenSingleRule: findHiddenSingleAndIsolateInGroup() ------");
 
         /**
          * Prüft ein Array von Feldern (Gruppe: Zeile, Spalte oder Block) auf Hidden Singles.

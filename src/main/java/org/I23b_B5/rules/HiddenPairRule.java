@@ -39,6 +39,7 @@ public class HiddenPairRule implements IRule {
     @Override
     public int apply(Grid grid) {
         Logger.ruleCall("------ HiddenPairRule: apply() ------");
+        Logger.methodCall("------ HiddenPairRule: apply() ------");
         int totalChangesMade = 0; //Zähler der Änderungen.
 
 
@@ -62,6 +63,7 @@ public class HiddenPairRule implements IRule {
     }
 
     private int findHiddenPairAndIsolateInGroup(Field[] group) {
+        Logger.methodCall("------ HiddenPairRule: findHiddenPairAndIsolateInGroup() ------");
 
         /**
          * Durchsucht eine Gruppe (Zeile, Spalte oder Box) nach Hidden Pairs

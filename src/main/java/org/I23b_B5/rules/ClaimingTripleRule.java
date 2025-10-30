@@ -16,6 +16,7 @@ public class ClaimingTripleRule extends AbstractClaimingRule {
     @Override
     public int apply(Grid grid) {
         Logger.ruleCall("------ ClaimingTripleRule: apply() ------");
+        Logger.methodCall("------ ClaimingTripleRule: apply() ------");
         int totalChangesMade = 0;
         // Prüfe Zeilen
         for (int row = 0; row < 9; row++) {

@@ -28,6 +28,7 @@ public class Interacter {
     public Interacter(Formatter formatter, Stats stats, RulesLawyer rulesLawyer, ArrayList<IRule> rulesList, InputStream inputStream, PrintStream printStream) {
         // Initialisiert alle Attribute mit den übergebenen Objekten
         // Stellt die Verbindung zur Konsole (inputStream/printStream) über Scanner/out her
+        Logger.methodCall("------ Interacter-Constructor (Formatter formatter, Stats stats, RulesLawyer rulesLawyer, ArrayList<IRule> rulesList, InputStream inputStream, PrintStream printStream) ------");
         this.formatter = formatter;
         this.stats = stats;
         this.rulesLawyer = rulesLawyer;
@@ -40,8 +41,9 @@ public class Interacter {
 
     // Diese Methode ist Schleife für die Benutzerinteraktion
     public void startInteractiveLoop() {
+        Logger.methodCall("------ Interacter: startInteractiveLoop() ------");
         // Gibt eine Willkommensnachricht und die verfügbaren Befehle aus
-        out.println("Sudoku-Löser. Verfügbare Befehle: 'solve <in> <out>', 'stats', 'exit'.");
+        out.println("Interacter: Sudoku-Löser. Verfügbare Befehle: 'solve <in> <out>', 'stats', 'exit'.");
         while (this.running) {
             // Prüft, ob neue Eingaben vorhanden sind
             if (scanner.hasNextLine()) {
@@ -55,13 +57,14 @@ public class Interacter {
                 this.running = false;
             }
         }
-        out.println("Anwendung wird beendet.");
+        Logger.info("Interacter: Anwendung wird beendet.");
     }
 
 
 
     // Diese Methode unterscheidet die Befehle des Users
     public void handleCommand(String commandLine) {
+        Logger.methodCall("------ Interacter: handleCommand() ------");
         // Zerlegt die Eingabezeile anhand von Leerzeichen in einzelne Teile
         String[] parts = commandLine.trim().split("\\s+");
         // Extrahiert den eigentlichen Befehl
@@ -74,7 +77,7 @@ public class Interacter {
                 if (parts.length == 3) {
                     processSolveCommand(parts[1], parts[2]);
                 } else {
-                    out.println("Fehler: 'solve' benötigt einen Eingabe- und einen Ausgabepfad.");
+                    Logger.error("Interacter: Fehler: 'solve' benötigt einen Eingabe- und einen Ausgabepfad.");
                 }
                 break;
             case "stats":
@@ -87,7 +90,7 @@ public class Interacter {
                 break;
             default:
                 // Gibt eine Fehlermeldung für unbekannte Befehle aus
-                out.println("Unbekannter Befehl: " + command);
+                Logger.error("Interacter: Unknown command: "+ command);
         }
     }
 

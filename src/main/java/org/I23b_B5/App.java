@@ -18,6 +18,7 @@ public class App
 {
     public static void main( String[] args )
     {
+        setLoggerValues();
         BasicEliminationRule rule1 = new BasicEliminationRule();
         HiddenSingleRule rule2 = new HiddenSingleRule();
         HiddenPairRule rule3 = new HiddenPairRule();
@@ -60,5 +61,12 @@ public class App
         Logger.info("Done. Starting Application ...");
         interacter.startInteractiveLoop();
         Logger.info("Application stopped.");
+    }
+
+    private static void setLoggerValues() {
+        Logger.setDebugMode(true);
+        Logger.setLogRuleCalls(true);
+        Logger.setLogMethodCalls(true);
+        Logger.setLogFrequentMethodCalls(false);
     }
 }
