@@ -26,6 +26,10 @@ public class RulesLawyer {
         final int MAX_RUNS = 100; // Sicherheitsnetz
         int runs = 0;
 
+        if (grid.getStatus() == "fehlerhaft") {
+            return;
+        }
+
         while (runs < MAX_RUNS) {
             runs++;
             boolean changeMadeInThisPass = false;

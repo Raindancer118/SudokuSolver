@@ -46,8 +46,14 @@ public class Grid {
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
                 int stringIndex = (i * 9) + j;
+                int currentValue = 0;
                 String currentNumber = sudokuString.substring(stringIndex, stringIndex + 1);
-                int currentValue = Integer.parseInt(currentNumber);
+                try {
+                    currentValue = Integer.parseInt(currentNumber);
+                } catch (NumberFormatException e) {
+                    currentValue = 0;
+                    setStatus(2);
+                }
                 sudokuFelder[i][j] = new Field(i, j, currentValue);
                 Logger.debug(stringIndex + " " + currentValue);
             }
@@ -145,6 +151,7 @@ public class Grid {
      */
     public Boolean checkSolved() {
         Logger.methodCall("------ Grid: checkSolved() ------");
+        if (getStatus() == "fehlerhaft") return true;
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
                 Field currentField = sudokuFelder[i][j];
