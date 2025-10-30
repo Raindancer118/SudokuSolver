@@ -2,6 +2,7 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -34,6 +35,10 @@ public class NakedTripleRuleTest {
     // Mock der Felder.
     @Mock
     private Field field1, field2, field3, otherField1, otherField2;
+
+    // Mock des Stats
+    @Mock
+    private Stats mockStats;
 
     // Zu testende Klasse.
     @InjectMocks
@@ -75,7 +80,7 @@ public class NakedTripleRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
@@ -129,7 +134,7 @@ public class NakedTripleRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
@@ -191,7 +196,7 @@ public class NakedTripleRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
@@ -236,7 +241,7 @@ public class NakedTripleRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
@@ -278,7 +283,7 @@ public class NakedTripleRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
@@ -324,7 +329,7 @@ public class NakedTripleRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
@@ -368,7 +373,7 @@ public class NakedTripleRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
