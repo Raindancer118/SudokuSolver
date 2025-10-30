@@ -35,12 +35,11 @@ public class RulesLawyer {
             boolean changeMadeInThisPass = false;
 
             for (IRule rule : rules) {
-                int changes = rule.apply(grid);
+                int changes = rule.apply(grid, stats);
 
                 if (changes > 0) {
                     Logger.debug("RulesLawyer: Rule '" + rule.getClass().getSimpleName() + "' made " + changes + " changes.");
                     Logger.debug("Grid state after " + rule.getClass().getSimpleName() + ": " + grid.toString());
-                    stats.addRuleCount(changes);
                     changeMadeInThisPass = true;
                     break;
                 }
