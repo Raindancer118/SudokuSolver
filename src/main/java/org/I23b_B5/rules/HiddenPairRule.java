@@ -3,6 +3,7 @@ package org.I23b_B5.rules;
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.I23b_B5.solver.IRule;
 
 import java.util.ArrayList;
@@ -30,14 +31,15 @@ public class HiddenPairRule implements IRule {
      *
      * <p>Es werden alle neun Zeilen, Spalten und Boxen überprüft.
      * Sobald ein Hidden Pair identifiziert wird, werden alle anderen Kandidaten
-     * aus den Feldern des Pairs entfernt.
+     * aus den Feldern des Pairs entfernt. Nach dem ersten Fund eines Pairs wird abgebrochen.
      *
      * @param grid das Sudoku-Grid, auf dem die Regel angewendet wird
+     * @param counter Das Zählobjekt für die Regelanwendungen
      * @return die Gesamtanzahl der Kandidaten, die erfolgreich entfernt wurden
      */
 
     @Override
-    public int apply(Grid grid) {
+    public int apply(Grid grid, Stats counter) {
         Logger.ruleCall("------ HiddenPairRule: apply() ------");
         Logger.methodCall("------ HiddenPairRule: apply() ------");
         int totalChangesMade = 0; //Zähler der Änderungen.
@@ -45,24 +47,32 @@ public class HiddenPairRule implements IRule {
 
         // Reihen prüfen
         for (int i = 0; i < 9; i++) {
-            totalChangesMade += findHiddenPairAndIsolateInGroup(grid.getRow(i));
+            totalChangesMade += findHiddenPairAndIsolateInGroup(grid.getRow(i), counter);
+            if(totalChangesMade > 0){
+                return totalChangesMade;
+            }
         }
         // Spalten prüfen
         for (int i = 0; i < 9; i++) {
-            totalChangesMade += findHiddenPairAndIsolateInGroup(grid.getColumn(i));
+            totalChangesMade += findHiddenPairAndIsolateInGroup(grid.getColumn(i), counter);
+            if(totalChangesMade > 0){
+                return totalChangesMade;
+            }
         }
         // Boxen prüfen
         for (int row = 0; row < 9; row += 3) {
             for (int col = 0; col < 9; col += 3) {
                 int blockIndex = grid.calculateBox(row, col);
-                totalChangesMade += findHiddenPairAndIsolateInGroup(grid.getNineBox(blockIndex));
+                totalChangesMade += findHiddenPairAndIsolateInGroup(grid.getNineBox(blockIndex), counter);
+                if(totalChangesMade > 0){
+                    return totalChangesMade;
+                }
             }
         }
-
         return totalChangesMade;
     }
 
-    private int findHiddenPairAndIsolateInGroup(Field[] group) {
+    private int findHiddenPairAndIsolateInGroup(Field[] group, Stats counter) {
         Logger.methodCall("------ HiddenPairRule: findHiddenPairAndIsolateInGroup() ------");
 
         /**
@@ -70,14 +80,17 @@ public class HiddenPairRule implements IRule {
          * und entfernt überflüssige Kandidaten aus den betroffenen Feldern.
          *
          * @param group Das zu prüfende Feld-Array
+         * @param counter Das Zählobjekt für die Regelanwendungen
          * @return Anzahl der vorgenommenen Änderungen, also der entfernten Kandidaten.
          */
 
         int changesInGroup = 0;
+        int applied = 0; // Zähler der Regelanwendungen
 
         // Alle möglichen Kandidatenpaare durchlaufen (1–9)
         for (int candidate1 = 1; candidate1 <= 8; candidate1++) {
             for (int candidate2 = candidate1 + 1; candidate2 <= 9; candidate2++) {
+                applied++;
 
                 List<Field> locations1 = new ArrayList<>(); // Felder mit candidate1
                 List<Field> locations2 = new ArrayList<>(); // Felder mit candidate2
@@ -118,9 +131,14 @@ public class HiddenPairRule implements IRule {
                             }
                         }
                     }
+                    if(changesInGroup > 0) {
+                        counter.addRuleCount(applied);
+                        return changesInGroup;
+                    }
                 }
             }
         }
+        counter.addRuleCount(applied);
         return changesInGroup;
     }
 }
