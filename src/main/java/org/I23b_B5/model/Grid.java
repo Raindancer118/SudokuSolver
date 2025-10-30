@@ -41,9 +41,6 @@ public class Grid {
         //this.sudokuNr = sudoku.substring(0, 4);
         //String sudokuString =  sudoku.substring(4);
 
-        if (!hasOnlyDigits(sudokuString)) {
-            Logger.error("Sudoku darf nur Zahlen von 0-9 enthalten");
-        }
 
         // Füllen des 2D-Arrays mit Field-Objekten
         for (int i = 0; i < 9; i++) {
@@ -56,71 +53,9 @@ public class Grid {
             }
         }
 
-        if (!checkSolvable()) {
-            Logger.error("Sudoku ist nicht lösbar");
-        }
-        if (solved) {
-            setStatus(1);
-        }
-        setStatus(0);
 
     }
 
-    /**
-     * Has only digits boolean.
-     * checks if the sudoku string contains only digits
-     * @param sudokuString the sudoku string
-     * @return the boolean
-     */
-    private boolean hasOnlyDigits(String sudokuString) {
-        for (int i = 0; i < sudokuString.length(); i++) {
-            char currentChar = sudokuString.charAt(i);
-            if (!Character.isDigit(currentChar)) {
-                return false;
-            }
-
-        }
-        return true;
-    }
-
-
-    /**
-     * Check solvable boolean.
-     * checks if the sudoku is solvable by checking for duplicates in rows, columns and nineboxes
-     * @return the boolean
-     */
-    private boolean checkSolvable() {
-        for (int i = 0; i < 9; i++) {
-            Field[] currentNinebox = getNineBox(i);
-            Field[] currentRow = getRow(i);
-            Field[] currentColumn = getColumn(i);
-            ArrayList<Integer> seenInNinebox = new ArrayList<>();
-            ArrayList<Integer> seenInRow = new ArrayList<>();
-            ArrayList<Integer> seenInColumn = new ArrayList<>();
-            for (int j = 0; j < 9; j++) {
-                // check Ninebox for duplicates except 0
-                if (seenInNinebox.contains(currentNinebox[j].getValue() ) && currentNinebox[j].getValue() != 0) {
-                    return false;
-                }
-                seenInNinebox.add(currentNinebox[j].getValue());
-                // check Row for duplicates except 0
-                if (seenInRow.contains(currentRow[j].getValue()) && currentRow[j].getValue() != 0) {
-                    return false;
-                }
-                seenInRow.add(currentRow[j].getValue());
-                // check Column for duplicates except 0
-                if (seenInColumn.contains(currentColumn[j].getValue()) && currentColumn[j].getValue() != 0) {
-                    return false;
-                }
-                seenInColumn.add(currentColumn[j].getValue());
-            }
-            seenInNinebox.clear();
-            seenInRow.clear();
-            seenInColumn.clear();
-        }
-
-    return true;
-    }
 
 
     /**
