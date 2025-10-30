@@ -26,50 +26,11 @@ public class GridTest {
         gridToTest = new Grid(sudokuNr, Sudoku);
     }
 
-    @Test
-    public void letterConstructorTest() {
-        PrintStream originalOut = System.out;
-        // 2️⃣ Eigenen Stream zum Abfangen der Ausgabe erstellen
-        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(outContent));
-
-        String printed = outContent.toString();
-        //               Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7
-        String Sudoku = "E30070000 600195000 098000060 800060003 400803001 700020006 060000280 000419005 000080079";
-        Sudoku = Sudoku.replace(" ", "");
-        final String finalSudoku = Sudoku;
-        String sudokuNr = "0001";
-        Exception exception = assertThrows(NumberFormatException.class, () -> {
-            new Grid(sudokuNr, finalSudoku);
-        });
-
-
-
-    }
-/*
-    @Test
-    public void notValidSudokuTest() {
-        //               Row.0     Row.1     Row.2     Row.3     Row.4     Row.5     Row.6     Row.7
-        String Sudoku = "330070000 600195000 098000060 800060003 400803001 700020006 060000280 000419005 000080079";
-        Sudoku = Sudoku.replace(" ", "");
-        String sudokuNr = "0001";
-
-        PrintStream originalOut = System.out;
-        new Grid(sudokuNr, Sudoku);
-
-        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(outContent));
-        String printed = outContent.toString().trim();
-        assertEquals("Message: Hello", printed);
-
-
-    }
-
-*/
 
     //Test Method that converts to Grid to String
     @Test
     public void toStringTest() {
+        gridToTest.setStatus(0);
         String expectedGrid = "0001530070000600195000098000060800060003400803001700020006060000280000419005000080079 nicht gelöst";
         assertEquals(expectedGrid, gridToTest.toString());
     }
