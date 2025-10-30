@@ -7,19 +7,34 @@ import org.I23b_B5.model.Stats;
 
 import java.util.ArrayList;
 
+/**
+ * The RulesLawyer class is responsible for applying a set of rules to solve a Sudoku puzzle.
+ * It manages the solving process, tracks the number of iterations, and updates the puzzle's status.
+ */
 public class RulesLawyer {
 
-    private ArrayList<IRule> rules;
-    private Grid grid;
-    private Stats stats;
-    private int runs;
+    private ArrayList<IRule> rules; // List of rules to be applied to the Sudoku grid.
+    private Grid grid; // The Sudoku grid to be solved.
+    private Stats stats; // Statistics object to record solving progress and results.
+    private int runs; // Counter for the number of solving iterations.
 
+    /**
+     * Constructs a RulesLawyer instance with the specified rules, grid, and statistics.
+     *
+     * @param rules The list of rules to apply to the Sudoku grid.
+     * @param grid  The Sudoku grid to solve.
+     * @param stats The statistics object to record solving progress and results.
+     */
     public RulesLawyer(ArrayList<IRule> rules, Grid grid, Stats stats) {
         this.rules = rules;
         this.grid = grid;
         this.stats = stats;
     }
 
+    /**
+     * Solves the Sudoku puzzle by applying the rules iteratively.
+     * Updates the grid's status based on the solving progress.
+     */
     public void solve() {
         Logger.debug("------ RulesLawyer: solve() ------");
         final int MAX_RUNS = 20;
@@ -70,6 +85,11 @@ public class RulesLawyer {
         }
     }
 
+    /**
+     * Checks the current state of the Sudoku grid.
+     *
+     * @return 1 if the grid is solved, 2 if the grid is invalid, or 0 if the grid is not yet solved.
+     */
     public int checkSolved() {
         Logger.debug("------ RulesLawyer: checkSolved() ------");
 
@@ -107,6 +127,12 @@ public class RulesLawyer {
 
         return hasEmpty ? 0 : 1;
     }
+
+    /**
+     * Retrieves the list of rules used by the RulesLawyer.
+     *
+     * @return The list of rules.
+     */
     public ArrayList<IRule> getRules() {
         return this.rules;
     }
