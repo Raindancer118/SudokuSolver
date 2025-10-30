@@ -7,11 +7,6 @@ import org.I23b_B5.model.Stats;
 
 import java.util.ArrayList;
 
-/**
- * Implements the solver orchestration by applying a set of rules to a Sudoku grid.
- * The class repeatedly applies each rule until no further changes occur, the puzzle
- * becomes invalid, or it is solved.
- */
 public class RulesLawyer {
 
     private final ArrayList<IRule> rules;
@@ -25,21 +20,28 @@ public class RulesLawyer {
         this.stats = stats;
     }
 
-    /**
-     * Applies the configured rules iteratively to the grid.
-     */
     public void solve() {
         Logger.debug("------ RulesLawyer: solve() ------");
         final int MAX_RUNS = 100;
 
+        if (rules == null || rules.isEmpty()) {
+            Logger.debug("RulesLawyer: No rules configured.");
+            grid.setStatus(2);
+            stats.recordStatus("nicht gelöst");
+            return;
+        }
+
+        int currentIndex = 0;
+
         while (runs < MAX_RUNS) {
             runs++;
-            boolean changeMadeInThisPass = false;
+            int changesInFullCycle = 0;
 
-            for (IRule rule : rules) {
+            for (int step = 0; step < rules.size(); step++) {
+                IRule rule = rules.get(currentIndex);
+
                 int totalChangesForRule = 0;
                 int changes;
-
                 do {
                     changes = rule.apply(grid);
                     if (changes > 0) {
@@ -50,24 +52,31 @@ public class RulesLawyer {
                             stats.addRuleCount(changes);
                         } catch (Throwable ignored) {}
 
-                        // Wenn während der Anwendung ein ungültiger Zustand entsteht → speichern & abbrechen
-                        if (checkSolved() == 2) {
+                        int stateAfter = checkSolved();
+                        if (stateAfter == 2) {
                             Logger.error("RulesLawyer: Sudoku became invalid. Aborting.");
                             grid.setStatus(2);
                             stats.recordStatus("fehlerhaft");
-                            stats.saveSudoku(grid.toString()); // neu: fehlerhafte Sudokus speichern
+                            stats.saveSudoku(grid.toString());
+                            return;
+                        } else if (stateAfter == 1) {
+                            Logger.debug("RulesLawyer: Sudoku solved during round.");
+                            grid.setStatus(1);
+                            stats.recordStatus("gelöst");
+                            stats.saveSudoku(grid.toString());
                             return;
                         }
                     }
                 } while (changes > 0);
 
                 if (totalChangesForRule > 0) {
-                    changeMadeInThisPass = true;
-                    break; // beginne äußere while-Schleife wieder bei der ersten Regel
+                    changesInFullCycle += totalChangesForRule;
                 }
+
+                currentIndex = (currentIndex + 1) % rules.size();
             }
 
-            if (!changeMadeInThisPass) {
+            if (changesInFullCycle == 0) {
                 int state = checkSolved();
                 if (state == 1) {
                     Logger.debug("RulesLawyer: Sudoku is solved.");
@@ -79,11 +88,10 @@ public class RulesLawyer {
                     Logger.debug("RulesLawyer: Sudoku is invalid.");
                     grid.setStatus(2);
                     stats.recordStatus("fehlerhaft");
-                    stats.saveSudoku(grid.toString()); // neu: fehlerhafte Sudokus speichern
+                    stats.saveSudoku(grid.toString());
                     return;
                 } else {
                     Logger.debug("RulesLawyer: No further changes possible, puzzle unsolved.");
-                    // Festgefahren/ungelöst: Status 2 ("nicht gelöst"), aber NICHT speichern
                     grid.setStatus(2);
                     stats.recordStatus("nicht gelöst");
                     return;
@@ -100,20 +108,13 @@ public class RulesLawyer {
         } else if (finalState == 2) {
             grid.setStatus(2);
             stats.recordStatus("fehlerhaft");
-            stats.saveSudoku(grid.toString()); // neu: fehlerhafte Sudokus speichern
+            stats.saveSudoku(grid.toString());
         } else {
-            // festgefahren → nicht speichern
             grid.setStatus(2);
             stats.recordStatus("nicht gelöst");
         }
     }
 
-    /**
-     * Verifies whether the grid is solved, invalid, or still incomplete.
-     * Robust gegenüber null/kurzen Arrays; prüft Zeilen/Spalten unabhängig.
-     *
-     * @return 1 solved; 2 invalid; 0 incomplete
-     */
     public int checkSolved() {
         Logger.debug("------ RulesLawyer: checkSolved() ------");
 
