@@ -40,11 +40,9 @@ public class Grid {
         this.sudokuFelder = new Field[9][9];
         //this.sudokuNr = sudoku.substring(0, 4);
         //String sudokuString =  sudoku.substring(4);
-        if (sudokuString.length() != 81) {
-            throw new IllegalArgumentException("Sudoku muss 81 Zahlen haben");
-        }
+
         if (!hasOnlyDigits(sudokuString)) {
-            throw new IllegalArgumentException("Sudoku darf nur Zahlen von 0-9 enthalten");
+            Logger.error("Sudoku darf nur Zahlen von 0-9 enthalten");
         }
 
         // Füllen des 2D-Arrays mit Field-Objekten
@@ -59,7 +57,7 @@ public class Grid {
         }
 
         if (!checkSolvable()) {
-            throw new IllegalArgumentException("Sudoku ist nicht lösbar");
+            Logger.error("Sudoku ist nicht lösbar");
         }
         if (solved) {
             setStatus(1);
@@ -78,7 +76,6 @@ public class Grid {
         for (int i = 0; i < sudokuString.length(); i++) {
             char currentChar = sudokuString.charAt(i);
             if (!Character.isDigit(currentChar)) {
-                Logger.error("Sudoku darf nur Zahlen von 0-9 enthalten");
                 return false;
             }
 
