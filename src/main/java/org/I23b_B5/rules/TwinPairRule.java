@@ -3,6 +3,7 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.I23b_B5.solver.IRule;
 import org.I23b_B5.model.Field;
 
@@ -30,40 +31,50 @@ public class TwinPairRule implements IRule {
      *
      * <p>Es werden alle neun Zeilen, Spalten und Boxen überprüft.
      * Sobald ein Twin Pair identifiziert wird, werden diese beiden Kandidaten
-     * aus allen anderen Feldern der entsprechenden Gruppe entfernt.
+     * aus allen anderen Feldern der entsprechenden Gruppe entfernt und die Regel gestoppt.
      *
      * @param grid das Sudoku-Gitter, auf das die Regel angewendet wird
+     * @param counter das Zählobjekt für die Regelanwendungen
      * @return die Gesamtzahl der erfolgreichen Kandidaten-Entfernungen
      */
 
     @Override
-    public int apply(Grid grid) {
+    public int apply(Grid grid, Stats counter) {
         Logger.ruleCall("------ TwinPairRule: apply() ------");
         Logger.methodCall("------ TwinPairRule: apply() ------");
         int totalChangesMade = 0; // Zähler für die Gesamtzahl der Änderungen
 
         // Prüfe alle 9 Zeilen
         for (int i = 0; i < 9; i++) {
-            totalChangesMade += findTwinPairsInGroup(grid.getRow(i));
+            totalChangesMade += findTwinPairsInGroup(grid.getRow(i), counter);
+            if(totalChangesMade > 0) {
+                return totalChangesMade;
+            }
         }
 
         // Prüfe alle 9 Spalten
         for (int i = 0; i < 9; i++) {
-            totalChangesMade += findTwinPairsInGroup(grid.getColumn(i));
+            totalChangesMade += findTwinPairsInGroup(grid.getColumn(i), counter);
+            if(totalChangesMade > 0) {
+                return totalChangesMade;
+            }
         }
 
         // Prüfe alle 9 Blöcke
         for (int row = 0; row < 9; row += 3) {
             for (int col = 0; col < 9; col += 3) {
                 int blockIndex = grid.calculateBox(row, col);
-                totalChangesMade += findTwinPairsInGroup(grid.getNineBox(blockIndex));
+                totalChangesMade += findTwinPairsInGroup(grid.getNineBox(blockIndex), counter);
+                if(totalChangesMade > 0) {
+                    return totalChangesMade;
+                }
             }
         }
 
         return totalChangesMade; // Gib die Gesamtzahl der Änderungen zurück
     }
 
-    private int findTwinPairsInGroup(Field[] group) {
+    private int findTwinPairsInGroup(Field[] group, Stats counter) {
         Logger.methodCall("------ TwinPairRule: findTwinPairsInGroup() ------");
 
 
@@ -72,9 +83,12 @@ public class TwinPairRule implements IRule {
          * nach Twin Pairs und entfernt deren Kandidaten aus den übrigen Feldern.
          *
          * @param group die Felder einer Sudoku-Gruppe
+         * @param stats das Zählobjekt für die Regelanwendungen
          * @return die Anzahl der vorgenommenen Änderungen, also der entfernten Kandidaten
          */
         int changesInGroup = 0; // Zähler für Änderungen innerhalb dieser Gruppe
+        int applied = 0; // Zähler für die Regelanwendungen
+
         List<Field> potentialPairFields = new ArrayList<>(); // Liste für Felder, die potenziell ein Paar bilden könnten
 
         // Identifiziere alle Felder in der Gruppe, die genau zwei Kandidaten haben.
@@ -87,12 +101,15 @@ public class TwinPairRule implements IRule {
 
         // Wenn es weniger als zwei potenzielle Felder gibt, kann kein Paar existieren.
         if (potentialPairFields.size() < 2) {
+            counter.addRuleCount(0);
             return 0; // Keine Änderungen in dieser Gruppe möglich
         }
 
         // Vergleiche die potenziellen Felder paarweise, um ein echtes Twin Pair zu finden.
         for (int i = 0; i < potentialPairFields.size(); i++) {
             for (int j = i + 1; j < potentialPairFields.size(); j++) {
+                applied++;
+
                 Field field1 = potentialPairFields.get(i);
                 Field field2 = potentialPairFields.get(j);
 
@@ -104,7 +121,7 @@ public class TwinPairRule implements IRule {
                     // Ein Twin Pair gefunden.
                     List<Integer> pairValues = candidates1;
 
-                    // 4. Eliminiere die Kandidaten des Paares aus allen anderen Feldern in der Gruppe.
+                    // Eliminiere die Kandidaten des Paares aus allen anderen Feldern in der Gruppe.
                     for (Field fieldToClean : group) {
                         // Die Felder des Paares selbst dürfen nicht verändert werden.
                         if (fieldToClean != null && fieldToClean != field1 && fieldToClean != field2) {
@@ -116,9 +133,14 @@ public class TwinPairRule implements IRule {
                             }
                         }
                     }
+                    if(changesInGroup > 0) {
+                        counter.addRuleCount(applied);
+                        return changesInGroup;
+                    }
                 }
             }
         }
-        return changesInGroup; // Gib die Anzahl der Änderungen in dieser Gruppe zurück
+        counter.addRuleCount(applied);
+        return changesInGroup;
     }
 }
