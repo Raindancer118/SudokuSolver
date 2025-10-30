@@ -14,33 +14,11 @@ import java.util.ArrayList;
  */
 public class RulesLawyer {
 
-    /**
-     * The list of rules to be applied to the grid.
-     */
     private final ArrayList<IRule> rules;
-
-    /**
-     * The Sudoku grid being solved.
-     */
     private final Grid grid;
-
-    /**
-     * Statistics collector for solution metrics and outcomes.
-     */
     private final Stats stats;
-
-    /**
-     * Counter for how many passes (runs) have been executed.
-     */
     private int runs;
 
-    /**
-     * Constructs a RulesLawyer with the provided rules, grid and stats collector.
-     *
-     * @param rules list of rule implementations to apply
-     * @param grid  the Sudoku grid to operate on
-     * @param stats statistics collector used to record progress and outcome
-     */
     public RulesLawyer(ArrayList<IRule> rules, Grid grid, Stats stats) {
         this.rules = rules;
         this.grid = grid;
@@ -49,14 +27,6 @@ public class RulesLawyer {
 
     /**
      * Applies the configured rules iteratively to the grid.
-     * <p>
-     * The method limits the number of overall runs to prevent infinite loops.
-     * For each rule it repeatedly applies the rule until it makes no more changes.
-     * If any rule makes changes, the outer loop restarts from the first rule.
-     * If the grid becomes invalid (conflict detected), the process aborts and
-     * the status is recorded as invalid. If no further changes are possible,
-     * the method checks whether the puzzle is solved or remains unsolved and
-     * records the final status accordingly.
      */
     public void solve() {
         Logger.debug("------ RulesLawyer: solve() ------");
@@ -80,10 +50,12 @@ public class RulesLawyer {
                             stats.addRuleCount(changes);
                         } catch (Throwable ignored) {}
 
+                        // Wenn während der Anwendung ein ungültiger Zustand entsteht → speichern & abbrechen
                         if (checkSolved() == 2) {
                             Logger.error("RulesLawyer: Sudoku became invalid. Aborting.");
                             grid.setStatus(2);
                             stats.recordStatus("fehlerhaft");
+                            stats.saveSudoku(grid.toString()); // neu: fehlerhafte Sudokus speichern
                             return;
                         }
                     }
@@ -91,7 +63,7 @@ public class RulesLawyer {
 
                 if (totalChangesForRule > 0) {
                     changeMadeInThisPass = true;
-                    break;
+                    break; // beginne äußere while-Schleife wieder bei der ersten Regel
                 }
             }
 
@@ -107,12 +79,13 @@ public class RulesLawyer {
                     Logger.debug("RulesLawyer: Sudoku is invalid.");
                     grid.setStatus(2);
                     stats.recordStatus("fehlerhaft");
+                    stats.saveSudoku(grid.toString()); // neu: fehlerhafte Sudokus speichern
                     return;
                 } else {
                     Logger.debug("RulesLawyer: No further changes possible, puzzle unsolved.");
-                    grid.setStatus(0);
+                    // Festgefahren/ungelöst: Status 2 ("nicht gelöst"), aber NICHT speichern
+                    grid.setStatus(2);
                     stats.recordStatus("nicht gelöst");
-                    stats.saveSudoku(grid.toString());
                     return;
                 }
             }
@@ -123,24 +96,23 @@ public class RulesLawyer {
         if (finalState == 1) {
             grid.setStatus(1);
             stats.recordStatus("gelöst");
+            stats.saveSudoku(grid.toString());
         } else if (finalState == 2) {
             grid.setStatus(2);
             stats.recordStatus("fehlerhaft");
+            stats.saveSudoku(grid.toString()); // neu: fehlerhafte Sudokus speichern
         } else {
-            grid.setStatus(0);
+            // festgefahren → nicht speichern
+            grid.setStatus(2);
             stats.recordStatus("nicht gelöst");
         }
-        stats.saveSudoku(grid.toString());
     }
 
     /**
      * Verifies whether the grid is solved, invalid, or still incomplete.
-     * <p>
-     * The method checks rows, columns and 3x3 boxes for duplicates or invalid values.
+     * Robust gegenüber null/kurzen Arrays; prüft Zeilen/Spalten unabhängig.
      *
-     * @return 1 if the grid is fully solved and valid;
-     *         2 if the grid contains invalid values or duplicates (invalid);
-     *         0 if the grid contains at least one empty field and no conflicts (incomplete).
+     * @return 1 solved; 2 invalid; 0 incomplete
      */
     public int checkSolved() {
         Logger.debug("------ RulesLawyer: checkSolved() ------");
@@ -152,42 +124,39 @@ public class RulesLawyer {
             boolean[] colSeen = new boolean[10];
 
             Field[] row = grid.getRow(i);
-            Field[] col = grid.getColumn(i);
-
-            if (row == null || col == null) continue;
-
-            for (Field f : row) {
-                int v = f.getValue();
-                if (v == 0) {
-                    hasEmpty = true;
-                    continue;
+            if (row != null) {
+                for (Field f : row) {
+                    if (f == null) continue;
+                    int v = f.getValue();
+                    if (v == 0) { hasEmpty = true; continue; }
+                    if (v < 0 || v > 9) {
+                        Logger.debug("Invalid value detected in row " + i + ": " + v);
+                        return 2;
+                    }
+                    if (rowSeen[v]) {
+                        Logger.debug("Duplicate detected in row " + i + ": " + v);
+                        return 2;
+                    }
+                    rowSeen[v] = true;
                 }
-                if (v < 0 || v > 9) {
-                    Logger.debug("Invalid value detected in row " + i + ": " + v);
-                    return 2;
-                }
-                if (rowSeen[v]) {
-                    Logger.debug("Duplicate detected in row " + i + ": " + v);
-                    return 2;
-                }
-                rowSeen[v] = true;
             }
 
-            for (Field f : col) {
-                int v = f.getValue();
-                if (v == 0) {
-                    hasEmpty = true;
-                    continue;
+            Field[] col = grid.getColumn(i);
+            if (col != null) {
+                for (Field f : col) {
+                    if (f == null) continue;
+                    int v = f.getValue();
+                    if (v == 0) { hasEmpty = true; continue; }
+                    if (v < 0 || v > 9) {
+                        Logger.debug("Invalid value detected in column " + i + ": " + v);
+                        return 2;
+                    }
+                    if (colSeen[v]) {
+                        Logger.debug("Duplicate detected in column " + i + ": " + v);
+                        return 2;
+                    }
+                    colSeen[v] = true;
                 }
-                if (v < 0 || v > 9) {
-                    Logger.debug("Invalid value detected in column " + i + ": " + v);
-                    return 2;
-                }
-                if (colSeen[v]) {
-                    Logger.debug("Duplicate detected in column " + i + ": " + v);
-                    return 2;
-                }
-                colSeen[v] = true;
             }
         }
 
@@ -197,11 +166,9 @@ public class RulesLawyer {
             if (nine == null) continue;
 
             for (Field f : nine) {
+                if (f == null) continue;
                 int v = f.getValue();
-                if (v == 0) {
-                    hasEmpty = true;
-                    continue;
-                }
+                if (v == 0) { hasEmpty = true; continue; }
                 if (v < 0 || v > 9) {
                     Logger.debug("Invalid value detected in box " + box + ": " + v);
                     return 2;
@@ -223,11 +190,6 @@ public class RulesLawyer {
         }
     }
 
-    /**
-     * Returns the list of configured rules.
-     *
-     * @return the list of IRule instances used by this solver
-     */
     public ArrayList<IRule> getRules() {
         return this.rules;
     }
