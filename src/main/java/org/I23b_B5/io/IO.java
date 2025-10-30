@@ -21,6 +21,7 @@ public class IO {
      * @throws IOException If an I/O error occurs while writing to the file.
      */
     public void writeFile(String data, Path path) {
+        Logger.methodCall("------ IO: writeFile() ------");
         try {
             Logger.debug("Attempting to write to file: " + path.toString());
             Files.writeString(path, data);
@@ -39,6 +40,7 @@ public class IO {
      * @throws IOException If an I/O error occurs while reading the file.
      */
     public ArrayList<String> readFile(Path path) {
+        Logger.methodCall("------ IO: readFile() ------");
         ArrayList<String> content = new ArrayList<>();
         try {
             Logger.debug("Attempting to read data from: " + path.toString());

@@ -22,6 +22,7 @@ public class PointingTripleRule extends PointingRule {
 
     public int apply(Grid grid) {
         Logger.ruleCall("------ PointingTripleRule: apply() ------");
+        Logger.methodCall("------ PointingTripleRule: apply() ------");
         int totalChangesMade = 0; //Zähler der änderungen.
         //Analog zu PointingPair
 

@@ -36,6 +36,7 @@ public class HiddenTripleRule implements IRule {
     @Override
     public int apply(Grid grid) {
         Logger.ruleCall("------ HiddenTripleRule: apply() ------");
+        Logger.methodCall("------ HiddenTripleRule: apply() ------");
         int totalChangesMade = 0; //Zähler der Änderungen.
 
         // Reihen prüfen
@@ -58,6 +59,8 @@ public class HiddenTripleRule implements IRule {
     }
 
     private int findHiddenTripleAndIsolateInGroup(Field[] group) {
+        Logger.methodCall("------ HiddenTripleRule: findHiddenTripleAndIsolateInGroup() ------");
+
 
         /**
          * Prüft eine einzelne Gruppe auf Hidden Triples und entfernt andere Kandidaten.

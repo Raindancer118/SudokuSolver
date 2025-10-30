@@ -34,6 +34,7 @@ public class XWingRule implements IRule {
      */
     @Override
     public int apply(Grid grid) {
+        Logger.methodCall("------ XWingRule: apply() ------");
         Logger.ruleCall("------ XWingRule: apply() ------");
         int totalChanges = 0;
         for (int candidate = 1; candidate <= 9; candidate++) {
@@ -53,6 +54,7 @@ public class XWingRule implements IRule {
      *         the values are lists of rows or columns where the pattern occurs.
      */
     private Map<List<Integer>, List<Integer>> findPatterns(Grid grid, int candidate, boolean searchRows) {
+        Logger.methodCall("------ XWingRule: findPatterns() ------");
         Map<List<Integer>, List<Integer>> patterns = new HashMap<>();
 
         for (int outer = 0; outer < 9; outer++) {
@@ -82,6 +84,7 @@ public class XWingRule implements IRule {
      * @return The number of changes made to the grid.
      */
     private int findXWingInRows(Grid grid, int candidate) {
+        Logger.methodCall("------ XWingRule: findXWingInRows() ------");
         Map<List<Integer>, List<Integer>> rowPatterns = findPatterns(grid, candidate, true);
         int changes = 0;
 
@@ -112,6 +115,7 @@ public class XWingRule implements IRule {
      * @return The number of changes made to the grid.
      */
     private int findXWingInColumns(Grid grid, int candidate) {
+        Logger.methodCall("------ XWingRule: findXWingInColumns() ------");
         Map<List<Integer>, List<Integer>> colPatterns = findPatterns(grid, candidate, false);
         int changes = 0;
 
@@ -146,6 +150,7 @@ public class XWingRule implements IRule {
      * @return The number of changes made to the grid.
      */
     private int eliminateCandidateInLine(Grid grid, int candidate, boolean inRow, int fixedIndex, int skip1, int skip2) {
+        Logger.methodCall("------ XWingRule: eliminateCandidateInLine() ------");
         int changesMade = 0;
         String logPrefix = inRow ? "(Col-based)" : "(Row-based)";
 
@@ -178,6 +183,7 @@ public class XWingRule implements IRule {
      * @return The number of changes made to the grid.
      */
     private int eliminateInColumns(Grid grid, int candidate, int r1, int r2, int c1, int c2) {
+        Logger.methodCall("------ XWingRule: eliminateInColumns() ------");
         int changesMade = eliminateCandidateInLine(grid, candidate, false, c1, r1, r2);
         changesMade += eliminateCandidateInLine(grid, candidate, false, c2, r1, r2);
         return changesMade;
@@ -195,6 +201,7 @@ public class XWingRule implements IRule {
      * @return The number of changes made to the grid.
      */
     private int eliminateInRows(Grid grid, int candidate, int r1, int r2, int c1, int c2) {
+        Logger.methodCall("------ XWingRule: eliminateInRows() ------");
         int changesMade = eliminateCandidateInLine(grid, candidate, true, r1, c1, c2);
         changesMade += eliminateCandidateInLine(grid, candidate, true, r2, c1, c2);
         return changesMade;

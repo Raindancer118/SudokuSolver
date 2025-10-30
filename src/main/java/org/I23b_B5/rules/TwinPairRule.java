@@ -39,6 +39,7 @@ public class TwinPairRule implements IRule {
     @Override
     public int apply(Grid grid) {
         Logger.ruleCall("------ TwinPairRule: apply() ------");
+        Logger.methodCall("------ TwinPairRule: apply() ------");
         int totalChangesMade = 0; // Zähler für die Gesamtzahl der Änderungen
 
         // Prüfe alle 9 Zeilen
@@ -63,6 +64,8 @@ public class TwinPairRule implements IRule {
     }
 
     private int findTwinPairsInGroup(Field[] group) {
+        Logger.methodCall("------ TwinPairRule: findTwinPairsInGroup() ------");
+
 
         /**
          * Sucht innerhalb einer gegebenen Gruppe (Zeile, Spalte oder Box)

@@ -6,7 +6,11 @@ public class Logger {
 
     private static boolean debugMode = true;
     private static boolean logRuleCalls = true;
+    private static boolean logMethodCalls = true;
+    private static boolean logFrequentMethodCalls = false;
     private static final String LIGHT_BLUE = "\u001B[94m";
+    private static final String ORANGE = "\u001B[38;5;208m";
+    private static final String SOFT_ORANGE = "\u001B[38;5;215m";
     private static final String RESET = "\u001B[0m";
 
     public static void log(String message) {
@@ -35,22 +39,43 @@ public class Logger {
         System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - -" + RESET);
     }
 
+    public static void methodCall(String message) {
+        if (!logMethodCalls) return;
+        System.out.println(ORANGE + "- - - - - - - - - - - - - - - - - - - - - - - - -");
+        System.out.println("[METHOD]" + " " + message);
+        System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - -" + RESET);
+    }
+
+    public static void frequentMethodCall(String message) {
+        if (!logFrequentMethodCalls) return;
+        System.out.println(SOFT_ORANGE + "- - - - - - - - - - - - - - - - - - - - - - - - -");
+        System.out.println("[METHOD]" + " " + message);
+        System.out.println("- - - - - - - - - - - - - - - - - - - - - - - - -" + RESET);
+    }
+
     public static void setDebugMode(boolean debugMode) {
         Logger.debugMode = debugMode;
     }
+    public static void setLogRuleCalls(boolean logRuleCalls) {Logger.logRuleCalls = logRuleCalls;}
+    public static void setLogMethodCalls(boolean logMethodCalls) {Logger.logMethodCalls = logMethodCalls;}
+    public static void setLogFrequentMethodCalls(boolean logFrequentMethodCalls) {Logger.logFrequentMethodCalls = logFrequentMethodCalls;}
+
 
     public static void printGrid(String raw) {
         if (!debugMode) return;
         PrintStream out = System.out;
         if (raw == null) {
-            throw new IllegalArgumentException("Input is null");
+            Logger.error("Input is null");
+            return;
         }
         String s = raw.replaceAll("\\s+", "");
         if (s.length() != 81) {
-            throw new IllegalArgumentException("Expected length 81, got " + s.length());
+            Logger.error("Expected length 81, got " + s.length());
+            return;
         }
         if (!s.matches("[0-9]{81}")) {
-            throw new IllegalArgumentException("Only digits 0-9 are allowed");
+            Logger.error("Only digits 0-9 are allowed");
+            return;
         }
         for (int r = 0; r < 9; r++) {
             if (r > 0 && r % 3 == 0) {
@@ -60,35 +85,7 @@ public class Logger {
             for (int c = 0; c < 9; c++) {
                 if (c > 0 && c % 3 == 0) line.append(" | ");
                 char ch = s.charAt(r * 9 + c);
-                line.append(ch == '0' ? '0' : ch);
-                if (c % 3 != 2) line.append(' ');
-            }
-            out.println(line);
-        }
-    }
-
-    public static void printInvalidGrid(String raw) {
-        if (!debugMode) return;
-        PrintStream out = System.out;
-        if (raw == null) {
-            throw new IllegalArgumentException("Input is null");
-        }
-        String s = raw.replaceAll("\\s+", "");
-        if (s.length() != 81) {
-            throw new IllegalArgumentException("Expected length 81, got " + s.length());
-        }
-        if (!s.matches("[0-9]{81}")) {
-            throw new IllegalArgumentException("Only digits 0-9 are allowed");
-        }
-        for (int r = 0; r < 9; r++) {
-            if (r > 0 && r % 3 == 0) {
-                out.println("------+-------+------");
-            }
-            StringBuilder line = new StringBuilder(20);
-            for (int c = 0; c < 9; c++) {
-                if (c > 0 && c % 3 == 0) line.append(" | ");
-                char ch = s.charAt(r * 9 + c);
-                line.append(ch == '0' ? '0' : ch);
+                line.append(ch);
                 if (c % 3 != 2) line.append(' ');
             }
             out.println(line);

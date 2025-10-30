@@ -16,6 +16,7 @@ public class PointingPairRule extends PointingRule {
 
     public int apply(Grid grid) {
         Logger.ruleCall("------ PointingPairRule: apply() ------");
+        Logger.methodCall("------ PointingPairRule: apply() ------");
         int totalChangesMade = 0; //Zähler der änderungen.
         // 9block druchgehen
         // jedes Feld in eine Map packen mit dem Kandidaten als key. Map besteht aus key: Kandidat und value: Field List

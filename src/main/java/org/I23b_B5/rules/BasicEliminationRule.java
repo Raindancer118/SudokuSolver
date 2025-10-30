@@ -32,6 +32,7 @@ public class BasicEliminationRule implements IRule {
     @Override
     public int apply(Grid grid) {
         Logger.ruleCall("------ BasicEliminationRule: apply() ------");
+        Logger.methodCall("------ BasicEliminationRule: apply() ------");
         int changesMade = 0;  //Zähler der änderungen.
 
         // Durch jedes Feld Iterieren.
