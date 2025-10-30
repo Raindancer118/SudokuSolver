@@ -1,6 +1,7 @@
 package org.I23b_B5.solver;
 
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 
 /**
  * Das Interface {@code IRule} beschreibt das Grundverhalten einer Sudoku-Regel.
@@ -29,5 +30,5 @@ public interface IRule {
      * @param grid das Sudoku-Gitter, auf das die Regel angewendet werden soll
      * @return die Anzahl der vorgenommenen Änderungen
      */
-    int apply (Grid grid);
+    int apply (Grid grid, Stats counter);
 }
