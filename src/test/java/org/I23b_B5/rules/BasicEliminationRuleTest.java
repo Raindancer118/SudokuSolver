@@ -34,6 +34,7 @@ public class BasicEliminationRuleTest {
     @Mock
     private Field solvedField, solvedField2, emptyField1, emptyField2, basicEmptyField;
 
+    // Mock der Stats
     @Mock
     private Stats mockStats;
 
