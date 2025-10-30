@@ -58,32 +58,30 @@ public class RulesLawyer {
 
                 int totalChangesForRule = 0;
                 int changes;
-                do {
-                    changes = rule.apply(grid);
-                    if (changes > 0) {
-                        totalChangesForRule += changes;
-                        Logger.debug("RulesLawyer: Rule '" + rule.getClass().getSimpleName() + "' made " + changes + " changes.");
-                        Logger.debug("Grid state after " + rule.getClass().getSimpleName() + ": " + grid.toString());
-                        try {
-                            stats.addRuleCount(changes);
-                        } catch (Throwable ignored) {}
 
-                        int stateAfter = checkSolved();
-                        if (stateAfter == 2) {
-                            Logger.error("RulesLawyer: Sudoku became invalid. Aborting.");
-                            grid.setStatus(2);
-                            stats.recordStatus("fehlerhaft");
-                            stats.saveSudoku(grid.toString());
-                            return;
-                        } else if (stateAfter == 1) {
-                            Logger.debug("RulesLawyer: Sudoku solved during round.");
-                            grid.setStatus(1);
-                            stats.recordStatus("gelöst");
-                            stats.saveSudoku(grid.toString());
-                            return;
-                        }
+                while ((changes = rule.apply(grid)) > 0) {
+                    totalChangesForRule += changes;
+                    Logger.debug("RulesLawyer: Rule '" + rule.getClass().getSimpleName() + "' made " + changes + " changes.");
+                    Logger.debug("Grid state after " + rule.getClass().getSimpleName() + ": " + grid.toString());
+                    try {
+                        stats.addRuleCount(changes);
+                    } catch (Throwable ignored) {}
+
+                    int stateAfter = checkSolved();
+                    if (stateAfter == 2) {
+                        Logger.error("RulesLawyer: Sudoku became invalid. Aborting.");
+                        grid.setStatus(2);
+                        stats.recordStatus("fehlerhaft");
+                        stats.saveSudoku(grid.toString());
+                        return;
+                    } else if (stateAfter == 1) {
+                        Logger.debug("RulesLawyer: Sudoku solved during round.");
+                        grid.setStatus(1);
+                        stats.recordStatus("gelöst");
+                        stats.saveSudoku(grid.toString());
+                        return;
                     }
-                } while (changes > 0);
+                }
 
                 if (totalChangesForRule > 0) {
                     changesInFullCycle += totalChangesForRule;
