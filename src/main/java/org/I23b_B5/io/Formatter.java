@@ -51,11 +51,15 @@ public class Formatter {
             Logger.debug("Formatter: Number has been formatted to: " + this.number);
             this.sudoku = line.substring(4);
             Logger.debug("Formatter: Sudoku has been formatted to: " + this.sudoku);
+            Logger.printGrid(this.sudoku);
             Grid returnGrid = new Grid(this.number, this.sudoku);
             returnGrids.add(returnGrid);
             if (line.length() != 85) {
                 Logger.error("Formatter: Input length is incorrect. Expected 85 characters but got " + line.length());
                 returnGrid.setStatus(2);
+            }
+            if (!line.matches("\\d+")) {
+                Logger.error("Formatter: Input contains non-digit characters. Sudoku String can only contain digits.");
             }
         }
         Logger.info("Formatter: getInput: Read" + returnGrids.size() + " Sudokus from file.");
