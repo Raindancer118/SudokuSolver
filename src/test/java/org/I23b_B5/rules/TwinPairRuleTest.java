@@ -2,6 +2,7 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -33,6 +34,10 @@ public class TwinPairRuleTest {
     // Mock der Felder
     @Mock
     private Field pairField1, pairField2, otherField1, otherField2, irrelevantField;
+
+    // Mock der Stats
+    @Mock
+    private Stats mockStats;
 
     // Zu testende Klasse
     @InjectMocks
@@ -69,7 +74,7 @@ public class TwinPairRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
@@ -124,7 +129,7 @@ public class TwinPairRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
@@ -180,7 +185,7 @@ public class TwinPairRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
@@ -225,7 +230,7 @@ public class TwinPairRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
@@ -258,7 +263,7 @@ public class TwinPairRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
@@ -297,7 +302,7 @@ public class TwinPairRuleTest {
         // ACT
 
         // Test auf Regel anwenden.
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // ASSERT
 
