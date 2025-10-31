@@ -73,7 +73,7 @@ public class RulesLawyerTest {
         rules.add(stuckRule);
         RulesLawyer stuckLawyer = new RulesLawyer(rules, stuckGrid, stuckStats);
 
-        when(stuckRule.apply(stuckGrid, any(Stats.class))).thenReturn(0);
+        when(stuckRule.apply(eq(stuckGrid), any(Stats.class))).thenReturn(0);
         when(mField.getValue()).thenReturn(0);
         ArrayList<Field> validRowList = new ArrayList<>(Collections.singletonList(mField));
         Field[] validRowArray = validRowList.toArray(new Field[0]);
