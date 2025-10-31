@@ -2,6 +2,7 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,6 +28,10 @@ public class ClaimingTripleRuleTest {
     // Mehr Felder für das Triple-Szenario
     @Mock
     private Field fieldR0C0, fieldR0C1, fieldR0C2, fieldR1C0, fieldR1C1, fieldR2C0;
+
+    // Mocken der Stats
+    @Mock
+    private Stats mockStats;
 
     //Erstelle die tatsächliche zu testende Klasse und injiziert alle Mock-Objekte
     @InjectMocks
@@ -102,7 +107,7 @@ public class ClaimingTripleRuleTest {
         lenient().when(mockGrid.getColumn(1)).thenReturn(new Field[]{fieldR0C1, fieldR1C1});
         lenient().when(mockGrid.getColumn(2)).thenReturn(new Field[]{fieldR0C2});
 
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
 
         verify(fieldR0C0, never()).removeCandidate(anyInt());
@@ -158,7 +163,7 @@ public class ClaimingTripleRuleTest {
         lenient().when(mockGrid.getRow(1)).thenReturn(new Field[]{fieldR1C0, fieldR1C1});
         lenient().when(mockGrid.getRow(2)).thenReturn(new Field[]{fieldR2C0});
 
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         verify(fieldR0C0, never()).removeCandidate(anyInt());
         verify(fieldR1C0, never()).removeCandidate(anyInt());
@@ -195,7 +200,7 @@ public class ClaimingTripleRuleTest {
         lenient().when(mockGrid.getRow(1)).thenReturn(new Field[]{fieldR1C1});
         lenient().when(mockGrid.getNineBox(0)).thenReturn(new Field[]{fieldR0C0, fieldR0C1, fieldR1C1});
 
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // VERIFY: Nichts darf entfernt werden, da es kein Triple ist
         verify(fieldR0C0, never()).removeCandidate(anyInt());

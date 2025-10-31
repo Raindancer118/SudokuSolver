@@ -31,6 +31,7 @@ public class ClaimingPairRuleTest {
             fieldR3C3, fieldR4C3, fieldR3C4,
             fieldR3C0;
 
+    // Mocken der Stats
     @Mock
     private Stats mockStats;
 
