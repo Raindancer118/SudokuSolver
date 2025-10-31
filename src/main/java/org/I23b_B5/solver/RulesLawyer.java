@@ -27,6 +27,7 @@ public class RulesLawyer {
         int runs = 0;
 
         if (grid.getStatus() == "fehlerhaft") {
+            stats.recordStatus("fehlerhaft");
             return;
         }
 
