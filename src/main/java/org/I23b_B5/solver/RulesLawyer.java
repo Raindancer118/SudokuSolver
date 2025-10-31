@@ -33,6 +33,15 @@ public class RulesLawyer {
 
         while (runs < MAX_RUNS) {
             runs++;
+
+            if (checkSolved() == 1) {
+                Logger.debug("RulesLawyer: Grid is already solved at the start of a new pass. Stopping early.");
+                grid.setStatus(1);
+                stats.recordStatus("gelöst");
+                stats.saveSudoku(grid.toString());
+                return;
+            }
+
             boolean changeMadeInThisPass = false;
 
             for (IRule rule : rules) {
