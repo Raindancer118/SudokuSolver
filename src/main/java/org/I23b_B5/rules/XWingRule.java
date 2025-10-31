@@ -3,6 +3,7 @@ package org.I23b_B5.rules;
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.I23b_B5.solver.IRule;
 
 import java.util.ArrayList;
@@ -30,16 +31,24 @@ public class XWingRule implements IRule {
      * Applies the X-Wing rule to the given Sudoku grid.
      *
      * @param grid The Sudoku grid to which the rule is applied.
+     * @param counter das Zählobjekt für die Regelanwendungen
      * @return The total number of changes made to the grid.
      */
     @Override
-    public int apply(Grid grid) {
+    public int apply(Grid grid, Stats counter) {
         Logger.methodCall("------ XWingRule: apply() ------");
         Logger.ruleCall("------ XWingRule: apply() ------");
         int totalChanges = 0;
         for (int candidate = 1; candidate <= 9; candidate++) {
-            totalChanges += findXWingInRows(grid, candidate);
-            totalChanges += findXWingInColumns(grid, candidate);
+            totalChanges += findXWingInRows(grid, candidate, counter);
+            if(totalChanges > 0){
+                return totalChanges;
+            }
+
+            totalChanges += findXWingInColumns(grid, candidate, counter);
+            if(totalChanges > 0){
+                return totalChanges;
+            }
         }
         return totalChanges;
     }
@@ -81,12 +90,14 @@ public class XWingRule implements IRule {
      *
      * @param grid The Sudoku grid to search for X-Wing patterns.
      * @param candidate The candidate number to search for.
+     * @param counter das Zählobjekt für die Regelanwendungen
      * @return The number of changes made to the grid.
      */
-    private int findXWingInRows(Grid grid, int candidate) {
+    private int findXWingInRows(Grid grid, int candidate, Stats counter) {
         Logger.methodCall("------ XWingRule: findXWingInRows() ------");
         Map<List<Integer>, List<Integer>> rowPatterns = findPatterns(grid, candidate, true);
         int changes = 0;
+        int applied = 0;
 
         for (Map.Entry<List<Integer>, List<Integer>> entry : rowPatterns.entrySet()) {
             List<Integer> cols = entry.getKey();
@@ -94,16 +105,22 @@ public class XWingRule implements IRule {
             if (rows.size() >= 2) {
                 for (int i = 0; i < rows.size(); i++) {
                     for (int j = i + 1; j < rows.size(); j++) {
+                        applied++;
                         int r1 = rows.get(i);
                         int r2 = rows.get(j);
                         int c1 = cols.get(0);
                         int c2 = cols.get(1);
                         Logger.debug("XWingRule: Found ROW X-Wing for candidate " + candidate + " in rows " + r1 + ", " + r2 + " and columns " + c1 + ", " + c2);
                         changes += eliminateInColumns(grid, candidate, r1, r2, c1, c2);
+                        if(changes > 0){
+                            counter.addRuleCount(applied);
+                            return changes;
+                        }
                     }
                 }
             }
         }
+        counter.addRuleCount(applied);
         return changes;
     }
 
@@ -112,12 +129,14 @@ public class XWingRule implements IRule {
      *
      * @param grid The Sudoku grid to search for X-Wing patterns.
      * @param candidate The candidate number to search for.
+     * @param counter das Zählobjekt für die Regelanwendungen
      * @return The number of changes made to the grid.
      */
-    private int findXWingInColumns(Grid grid, int candidate) {
+    private int findXWingInColumns(Grid grid, int candidate, Stats counter) {
         Logger.methodCall("------ XWingRule: findXWingInColumns() ------");
         Map<List<Integer>, List<Integer>> colPatterns = findPatterns(grid, candidate, false);
         int changes = 0;
+        int applied = 0;
 
         for (Map.Entry<List<Integer>, List<Integer>> entry : colPatterns.entrySet()) {
             List<Integer> rows = entry.getKey();
@@ -125,16 +144,22 @@ public class XWingRule implements IRule {
             if (cols.size() >= 2) {
                 for (int i = 0; i < cols.size(); i++) {
                     for (int j = i + 1; j < cols.size(); j++) {
+                        applied++;
                         int c1 = cols.get(i);
                         int c2 = cols.get(j);
                         int r1 = rows.get(0);
                         int r2 = rows.get(1);
                         Logger.debug("XWingRule: Found COLUMN X-Wing for candidate " + candidate + " in columns " + c1 + ", " + c2 + " and rows " + r1 + ", " + r2);
                         changes += eliminateInRows(grid, candidate, r1, r2, c1, c2);
+                        if(changes > 0){
+                            counter.addRuleCount(applied);
+                            return changes;
+                        }
                     }
                 }
             }
         }
+        counter.addRuleCount(applied);
         return changes;
     }
 
