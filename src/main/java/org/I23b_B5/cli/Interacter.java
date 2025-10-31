@@ -13,18 +13,39 @@ import org.I23b_B5.model.Stats;
 import org.I23b_B5.solver.IRule;
 import org.I23b_B5.solver.RulesLawyer;
 
-
+/**
+ * The Interacter assumes the role of the **control layer** (Controller) of the application
+ * and is the sole interface for user interaction.
+ * Its main responsibility lies in handling all user interaction via the console
+ * and coordinating the business workflow (solving a Sudoku puzzle).
+ */
 public class Interacter {
+    /** The Formatter for processing input and output files. */
     private final Formatter formatter;
+    /** The Stats object for storing rule applications and results. */
     private final Stats stats;
+    /** The RulesLawyer that coordinates the Sudoku solving logic. */
     private final RulesLawyer rulesLawyer;
-    private final Scanner scanner; // Zum Lesen von Benutzereingaben
+    /** The Scanner for reading user input from the console. */
+    private final Scanner scanner;
+    /** The PrintStream for console output. */
     private final PrintStream out;
+    /** The list of Sudoku solving rules to be applied. */
     private final ArrayList<IRule> rulesList;
-
+    /** Flag that controls the state of the interactive loop. */
     private boolean running;
 
-
+    /**
+     * Constructor for the Interacter class. Initializes all components
+     * and establishes the connection to the console streams.
+     *
+     * @param formatter The object for formatting input and output.
+     * @param stats The statistics object for recording rule applications.
+     * @param rulesLawyer The RulesLawyer to control the solving process.
+     * @param rulesList The list of solving rules to use.
+     * @param inputStream The input stream (typically {@code System.in}).
+     * @param printStream The output stream (typically {@code System.out}).
+     */
     public Interacter(Formatter formatter, Stats stats, RulesLawyer rulesLawyer, ArrayList<IRule> rulesList, InputStream inputStream, PrintStream printStream) {
         // Initialisiert alle Attribute mit den übergebenen Objekten
         // Stellt die Verbindung zur Konsole (inputStream/printStream) über Scanner/out her
@@ -36,22 +57,25 @@ public class Interacter {
         this.scanner = new Scanner(inputStream);
         this.out = printStream;
 
-        this.running = true; // Flag für die interaktive Schleife
+        this.running = true; // Flag for the loop
     }
 
-    // Diese Methode ist Schleife für die Benutzerinteraktion
+    /**
+     * Starts the main loop for processing user input via the console.
+     * The loop runs until the user enters the 'exit' command or the input stream ends.
+     */
     public void startInteractiveLoop() {
         Logger.methodCall("------ Interacter: startInteractiveLoop() ------");
-        // Gibt eine Willkommensnachricht und die verfügbaren Befehle aus
+        // Displays a welcome message and the available commands
         out.println("Interacter: Sudoku-Löser. Verfügbare Befehle: 'solve <in> <out>', 'stats', 'exit'.");
         while (this.running) {
-            // Prüft, ob neue Eingaben vorhanden sind
+            // Checks whether new entries are available
             if (scanner.hasNextLine()) {
-                // Liest die gesamte Zeile, die der Benutzer eingegeben hat.
+                // Reads the entire line entered by the user
                 String line = scanner.nextLine();
-                // Ignoriert leere Eingaben
+                // Ignores empty entries
                 if (line.trim().isEmpty()) continue;
-                // Delegiert die Verarbeitung des Befehls an die nächste Methode
+                // Delegates the processing of the command to the next method
                 handleCommand(line);
             } else {
                 this.running = false;
@@ -62,17 +86,22 @@ public class Interacter {
 
 
 
-    // Diese Methode unterscheidet die Befehle des Users
+    /**
+     * Processes a command entered by the user.
+     * Parses the command line and executes the corresponding action.
+     *
+     * @param commandLine The complete command line entered by the user.
+     */
     public void handleCommand(String commandLine) {
         Logger.methodCall("------ Interacter: handleCommand() ------");
-        // Zerlegt die Eingabezeile anhand von Leerzeichen in einzelne Teile
+        // Splits the input line into individual parts based on spaces
         String[] parts = commandLine.trim().split("\\s+");
-        // Extrahiert den eigentlichen Befehl
+        // Extracts the actual command
         String command = parts[0].toLowerCase();
 
         switch (command) {
-            // Prüft, ob genau 3 Teile vorhanden sind (Befehl, Input-Pfad, Output-Pfad).
-            // Wenn ja, ruft es processSolveCommand auf. Wenn nein, gibt es eine Fehlermeldung aus.
+            // Checks whether exactly 3 parts are present (command, input path, output path).
+            // If so, it calls processSolveCommand. If not, it outputs an error message.
             case "solve":
                 if (parts.length == 3) {
                     processSolveCommand(parts[1], parts[2]);
@@ -81,35 +110,41 @@ public class Interacter {
                 }
                 break;
             case "stats":
-                // Ruft printStats() auf
+                // Calls printStats()
                 printStats();
                 break;
             case "exit":
-                // Setzt this.running auf false, was die Schleife beendet
+                // Sets this.running to false, which ends the loop
                 this.running = false;
                 break;
             default:
-                // Gibt eine Fehlermeldung für unbekannte Befehle aus
+                // Displays an error message for unknown commands
                 Logger.error("Interacter: Unknown command: "+ command);
         }
     }
 
-    // Diese Methode koordiniert den Sudoku-Lösungsprozess für eine gegebene Datei.
+    /**
+     * Coordinates the Sudoku solving process for the puzzles contained in the input file.
+     *
+     * @param inputPath The path to the file containing the Sudoku puzzles.
+     * @param outputPath The path to the file where the results (statistics) should be written.
+     */
     public void processSolveCommand(String inputPath, String outputPath) {
-        //Input: Formatter parst die Datei.
+        // Input: Formatter parses the file
         List<Grid> puzzles = formatter.getInput(Paths.get(inputPath)); //
 
-        // Loop: Iteriert über die Grids.
+        // Loop: Iterates over the grids
         for (Grid grid : puzzles) {
             RulesLawyer specificLawyer = new RulesLawyer(this.rulesList, grid, stats);
             specificLawyer.solve();
         }
 
-        // Output: Formatter schreibt die Datei.
+        // Output: Formatter writes the file
         formatter.writeOutput(outputPath, stats);
     }
-
-    // Ruft die formatierte Zusammenfassung von der Stats-Klasse ab
+    /**
+     * Retrieves the formatted summary from the Stats class
+     */
     public void printStats() {
         out.println(stats.formatSummary());
     }
