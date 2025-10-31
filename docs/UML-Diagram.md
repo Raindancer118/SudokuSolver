@@ -58,35 +58,35 @@ classDiagram
 
     class RulesLawyer {
       -ArrayList~IRule~ rules
-      +solve(Grid)
+      +solve(Grid, Stats)
       -checkIfSolved(Grid)  int
     }
 
     class IRule {
       <<interface>>
-      +apply(Grid grid)  int
+      +apply(Grid grid, Stats counter)  int
     }
     
     class BasicEliminationRule {
-      +apply(Grid grid)  int
+      +apply(Grid grid, Stats counter)  int
     }
     
     class TwinPairRule {
-        +apply(Grid grid)  int
-        +findTwinPairsInGroup(List<Field> group)  int
+        +apply(Grid grid, Stats counter)  int
+        +findTwinPairsInGroup(List<Field> group, Stats counter)  int
     }
     
     class PointingPairsRule {
-        +apply(Grid)  int
+        +apply(Grid, Stats)  int
     }
     
     class PointingTriplesRule {
-        +apply(Grid)  int
+        +apply(Grid, Stats)  int
     }
     
     class PointingRule {
     <<Abstract>>
-        +apply(Grid)  int
+        +apply(Grid, Stats)  int
         #sortFieldsByCandidate( Array~Field~ )  HashMap<Integer, List<Field>>
         #removeCandidate(Field[] fields, int candidate, List<Field> dontRemove) int
     }
@@ -127,14 +127,14 @@ classDiagram
 
 
     note for IRule "Erweiterbarkeit durch das Strategy Pattern
-        Die Klassen BasicEliminationRule und TwinPairRule sind beispielhafte Implementierungen der IRule-Schnittstelle.
+        Die Klassen BasicEliminationRule,  TwinPairRule und PointingRule sind beispielhafte Implementierungen der IRule-Schnittstelle.
         Diese Architektur folgt dem Strategy Pattern, welches die Kernanforderung an die Erweiterbarkeit des Systems sicherstellt.
         Das Hinzufügen einer neuen Lösungsregel, beispielsweise einer HiddenSingleRule, erfolgt nach demselben einfachen Muster:
         1. Eine neue Klasse (HiddenSingleRule) wird erstellt.
         2. Diese Klasse implementiert das IRule-Interface.
-        3. Die apply(Grid grid)-Methode wird mit der spezifischen Logik der neuen Regel implementiert.
+        3. Die apply(Grid grid, Stats counter)-Methode wird mit der spezifischen Logik der neuen Regel implementiert.
         Durch diesen Aufbau kann eine neue Regel hinzugefügt werden, ohne dass bestehender Code in anderen Klassen 
-        (wie dem RuleLawyer oder dem Grid)geändert werden muss. Die neue Regel wird lediglich bei der Initialisierung des Programms 
+        (wie dem RuleLawyer oder dem Grid) geändert werden muss. Die neue Regel wird lediglich bei der Initialisierung des Programms 
         zur Liste der aktiven Regeln hinzugefügt. Dies gewährleistet die geforderte hohe Wart- und Erweiterbarkeit der Software."
 
     style Interacter fill:#2c3e50, stroke:#000
