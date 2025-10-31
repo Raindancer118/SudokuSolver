@@ -132,8 +132,9 @@ public class GridTest {
         Grid gridToTest = new Grid(sudokuNr, Sudoku);
         assertTrue(gridToTest.checkSolved());
     }
+    //Test Method that calculates the NineBox number from row and column
     @Test
-    public void calculateBox() {
+    public void calculateBoxTest() {
 
         int returnBox = gridToTest.calculateBox(0, 0);
         assertEquals(0, returnBox);
@@ -144,7 +145,7 @@ public class GridTest {
         returnBox = gridToTest.calculateBox(3, 6);
         assertEquals(5, returnBox);
     }
-
+    //Test Method that checks the status setter and getter
     @Test
     public void statusTest(){
         gridToTest.setStatus(0);

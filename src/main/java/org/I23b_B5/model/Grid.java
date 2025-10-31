@@ -3,8 +3,6 @@ package org.I23b_B5.model;
 
 import org.I23b_B5.cli.Logger;
 
-import java.util.ArrayList;
-
 /**
  * The type Grid.
  * Manages Sudoku grid and interactions with the grid
@@ -13,7 +11,7 @@ public class Grid {
     /**
      * The Sudoku felder.
      */
-    private Field[][] sudokuFelder;
+    private Field[][] sudokuFields;
     /**
      * The Solved.
      */
@@ -37,7 +35,7 @@ public class Grid {
         Logger.methodCall("------ Grid-Constructor (SudokuNr: " + sudokuNr + ", Sudoku: " + sudoku + " ------");
         this.sudokuNr = sudokuNr;
         String sudokuString = sudoku;
-        this.sudokuFelder = new Field[9][9];
+        this.sudokuFields = new Field[9][9];
         //this.sudokuNr = sudoku.substring(0, 4);
         //String sudokuString =  sudoku.substring(4);
 
@@ -54,7 +52,7 @@ public class Grid {
                     currentValue = 0;
                     setStatus(2);
                 }
-                sudokuFelder[i][j] = new Field(i, j, currentValue);
+                sudokuFields[i][j] = new Field(i, j, currentValue);
                 Logger.debug(stringIndex + " " + currentValue);
             }
         }
@@ -83,7 +81,7 @@ public class Grid {
      */
     public Field getField(int row, int column) {
         Logger.frequentMethodCall("------ Grid: getField(Row: " + row + ", Column: " + column + ") ------");
-        return sudokuFelder[row][column];
+        return sudokuFields[row][column];
     }
 
     /**
@@ -96,7 +94,7 @@ public class Grid {
         Logger.frequentMethodCall("------ Grid: getRow(Row: " + row + ") ------");
         Field[] outputRow = new Field[9];
         for (int i = 0; i < 9; i++) {
-            outputRow[i] = sudokuFelder[row][i];
+            outputRow[i] = sudokuFields[row][i];
         }
         return outputRow;
     }
@@ -111,7 +109,7 @@ public class Grid {
         Logger.frequentMethodCall("------ Grid: getColumn(Row: " + column + ") ------");
         Field[] outputColumn = new Field[9];
         for (int i = 0; i < 9; i++) {
-            outputColumn[i] = sudokuFelder[i][column];
+            outputColumn[i] = sudokuFields[i][column];
         }
         return outputColumn;
     }
@@ -135,7 +133,7 @@ public class Grid {
         int index = 0;
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
-                outputNineBox[index] = sudokuFelder[startRow + i][startColumn + j];
+                outputNineBox[index] = sudokuFields[startRow + i][startColumn + j];
                 index++;
             }
         }
@@ -154,7 +152,7 @@ public class Grid {
         if (getStatus() == "fehlerhaft") return true;
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
-                Field currentField = sudokuFelder[i][j];
+                Field currentField = sudokuFields[i][j];
                 if (currentField.getValue() == 0) {
                     solved = false;
                     status = "nicht gelöst";
@@ -169,6 +167,9 @@ public class Grid {
 
     /**
      * Sets status.
+     * 0 = nicht gelöst
+     * 1 = gelöst
+     * 2 = fehlerhaft
      *
      * @param statusCode the status code
      */
@@ -198,6 +199,7 @@ public class Grid {
      * @param column the column
      * @return the int
      */
+
     public int calculateBox(int row, int column) {
         Logger.methodCall("------ Grid: calculateBox(Row: " + row + ", Column: " + column + ") ------");
         int boxRow = row / 3;
@@ -220,7 +222,7 @@ public class Grid {
         String outputString = sudokuNr;
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
-                outputString = outputString + sudokuFelder[i][j].getValue() ;
+                outputString = outputString + sudokuFields[i][j].getValue() ;
             }
         }
 

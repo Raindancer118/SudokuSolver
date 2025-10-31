@@ -26,7 +26,7 @@ public class Field {
      */
     private int value;
     /**
-     * The Candidates.
+     * Stores a list of possible integer candidates for this field.
      */
     private ArrayList<Integer> candidates;
 
@@ -84,7 +84,7 @@ public class Field {
     }
 
     /**
-     * get an unmodifiableList of candidates.
+     * gets an unmodifiable view of the candidates.
      *
      * @return the list
      */
@@ -96,10 +96,10 @@ public class Field {
     }
 
     /**
-     * Remove candidate and get a boolean for success.
+     * Remove candidate, if one candidate is left, sets it as value.
      *
      * @param candidate the candidate
-     * @return the boolean for successful
+     * @return the true for successful removal, false if candidate was not present
      */
     public boolean removeCandidate(int candidate) {
         Logger.frequentMethodCall("------ Field: removeCandidate(Candidate: " + candidate + ") ------");
