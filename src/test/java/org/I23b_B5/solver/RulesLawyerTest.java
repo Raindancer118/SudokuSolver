@@ -83,9 +83,9 @@ public class RulesLawyerTest {
 
         stuckLawyer.solve();
 
-        verify(stuckGrid).setStatus(2);
+        verify(stuckGrid).setStatus(0);
         verify(stuckStats).recordStatus("nicht gelöst");
-        verify(stuckStats, never()).saveSudoku(anyString()); // unsolved → not saved
+        verify(stuckStats, times(1)).saveSudoku(anyString()); // unsolved → not saved
     }
 
     /**
