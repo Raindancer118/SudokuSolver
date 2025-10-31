@@ -59,13 +59,6 @@ public class PointingTripleRuleTest {
         //setup mockGrid
         //getNineBox setup
         when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2,  field3});
-        when(mockGrid.getNineBox(6)).thenReturn(new Field[]{field4});
-
-        for (int i = 0; i <9; i++){
-            if (i != 0 && i != 6){
-                when(mockGrid.getNineBox(i)).thenReturn(new Field[]{});
-            }
-        }
 
         //getColumn setup
         when(mockGrid.getColumn(0)).thenReturn(new Field[]{field1, field2, field3, field4});
@@ -109,13 +102,8 @@ public class PointingTripleRuleTest {
         //setup mockGrid
         //getNineBox setup
         when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2, field3});
-        when(mockGrid.getNineBox(2)).thenReturn(new Field[]{field4});
 
-        for (int i = 0; i <9; i++){
-            if (i != 0 && i != 2){
-                when(mockGrid.getNineBox(i)).thenReturn(new Field[]{});
-            }
-        }
+
 
 
 
