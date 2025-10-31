@@ -12,8 +12,17 @@ import java.util.List;
 
 /**
  * The type Pointing pair rule.
+ * Triggert when 2 Fields in the same NineBox have the same candidate and are in the same row or column.
+ * Sorts the Fields of every NineBox in a Map with the candidate as key and a list of fields as value.
+ * If a candidate has 2 fields in the list, it checks if they are in the same row or column.
+ * If so, it removes the candidate from all other fields in that row or column.
  */
 public class PointingPairRule extends PointingRule {
+
+    /**
+     * @inheritDoc
+     */
+
 
     public int apply(Grid grid, Stats counter) {
         Logger.ruleCall("------ PointingPairRule: apply() ------");
@@ -24,6 +33,7 @@ public class PointingPairRule extends PointingRule {
         // jedes Feld in eine Map packen mit dem Kandidaten als key. Map besteht aus key: Kandidat und value: Field List
         // jeden Kandidaten auf 2 felder überprüfen und dann auf identische reihe oder feld. (2 als variable setzten und eine PontingRule klasse bauen die dann an Pair und Triple erbt).
         // den Kandidaten aus der Reihe/Spalte entfernen.
+
 
         for (int i = 0; i < 9; i++) {
             //Loop through all NineBoxes
@@ -37,6 +47,7 @@ public class PointingPairRule extends PointingRule {
                     List<Field> fields = fieldsSortedByCandidate.get(j);
                     if (fields.size() == 2) {
                         //if a Candidate has 2 fields or if 2 fields have the same candidate
+                        //setup the 2 Fields
                         Field field1 = fields.get(0);
                         Field field2 = fields.get(1);
                         List<Field> dontRemove = new ArrayList<>(Arrays.asList(field1, field2));

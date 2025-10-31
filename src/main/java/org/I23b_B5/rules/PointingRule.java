@@ -13,16 +13,26 @@ import java.util.List;
 
 /**
  * The type Pointing rule.
+ * Supporting methods for pointingTripleRule and pointingPairRule
  */
 abstract public class PointingRule implements IRule {
+
+    /**
+     * to Apply the Rule
+     *
+     * @param grid for the rule to be applied on
+     * @return int with the number of changes made
+     */
+
+
 
     abstract public int apply(Grid grid, Stats counter);
 
     /**
-     * Sort fields by candidate hash map.
+     * Groups fields of a nine-box by their candidates
      *
      * @param nineBox the nine box
-     * @return the hash map
+     * @return a HashMap with the candidate as key and a list of Fields as value
      */
     protected HashMap<Integer, List<Field>> sortFieldsByCandidate(Field[] nineBox){
         Logger.methodCall("------ PointingRule: sortFieldsByCandidate() ------");
@@ -35,9 +45,11 @@ abstract public class PointingRule implements IRule {
             for (int k = 0; k < candidates.size(); k++) {
                 //Loop through Candidates of Field
                 int currentCandidate = candidates.get(k);
+                // Add Field to the correct candidate list in the HashMap
                 if (fieldsSortedByCandidate.containsKey(currentCandidate)) {
                     fieldsSortedByCandidate.get(currentCandidate).add(currentField);
                 }
+                // If candidate is not in the HashMap yet, create a new list and add the Field
                 else {
                     List<Field> newFieldArray = new ArrayList<>();
                     newFieldArray.add(currentField);
@@ -70,6 +82,7 @@ abstract public class PointingRule implements IRule {
             }
 
             List<Integer> fieldCandidates = currentField.showCandidates();
+            // loop through candidates of field
             for (int j = 0; j < fieldCandidates.size(); j++) {
                 if (fieldCandidates.get(j) == candidate) {
                     if (currentField.removeCandidate(candidate) == true){
