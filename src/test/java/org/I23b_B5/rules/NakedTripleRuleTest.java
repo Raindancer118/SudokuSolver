@@ -66,10 +66,6 @@ public class NakedTripleRuleTest {
 
         // Verhalten des Grids simulieren.
         when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3, otherField1, otherField2});
-        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
-        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
-        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
         // Erfolgreiches entfernen simulieren.
         when(otherField1.removeCandidate(1)).thenReturn(true);
@@ -120,10 +116,7 @@ public class NakedTripleRuleTest {
 
         // Verhalten des Grids simulieren.
         when(mockGrid.getColumn(0)).thenReturn(new Field[]{field1, field2, field3, otherField1, otherField2});
-        when(mockGrid.getColumn(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getRow(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(0);
-        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
         // Erfolgreiches entfernen simulieren.
         when(otherField1.removeCandidate(1)).thenReturn(true);
@@ -174,16 +167,7 @@ public class NakedTripleRuleTest {
 
         // Verhalten des Grids simulieren.
         when(mockGrid.calculateBox(0, 0)).thenReturn(0);
-        when(mockGrid.calculateBox(0, 3)).thenReturn(1);
-        when(mockGrid.calculateBox(0, 6)).thenReturn(2);
-        when(mockGrid.calculateBox(3, 0)).thenReturn(3);
-        when(mockGrid.calculateBox(3, 3)).thenReturn(4);
-        when(mockGrid.calculateBox(3, 6)).thenReturn(5);
-        when(mockGrid.calculateBox(6, 0)).thenReturn(6);
-        when(mockGrid.calculateBox(6, 3)).thenReturn(7);
-        when(mockGrid.calculateBox(6, 6)).thenReturn(8);
         when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2, field3, otherField1, otherField2});
-        when(mockGrid.getNineBox(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getRow(anyInt())).thenReturn(new Field[]{});
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
 
