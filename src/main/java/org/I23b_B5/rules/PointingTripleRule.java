@@ -28,7 +28,8 @@ public class PointingTripleRule extends PointingRule {
     public int apply(Grid grid, Stats counter) {
         Logger.ruleCall("------ PointingTripleRule: apply() ------");
         Logger.methodCall("------ PointingTripleRule: apply() ------");
-        int totalChangesMade = 0; //Zähler der änderungen.
+        int totalChangesMade = 0; //Zähler der Änderungen.
+        int applied = 0; // Zähler der Regelanwendungen
         //Analog zu PointingPair
 
         for (int i= 0; i<9; i++) {
@@ -37,6 +38,7 @@ public class PointingTripleRule extends PointingRule {
             HashMap<Integer, List<Field>> fieldsSortedByCandidate = sortFieldsByCandidate(currentNineBox);
 
             for(int j=1;j<=9;j++){
+                applied++;
                 //Loop through all candidates of currentNineBox/fieldsSortedByCandidate
                 if (fieldsSortedByCandidate.containsKey(j)) {
                     List<Field> fields = fieldsSortedByCandidate.get(j);
@@ -51,31 +53,20 @@ public class PointingTripleRule extends PointingRule {
                         if(field1.getRow() == field2.getRow() && field2.getRow() == field3.getRow() && field1.getRow() == field3.getRow()){
                             Field[] fieldsToRemove = grid.getRow(field1.getRow());
                             totalChangesMade+=removeCandidate(fieldsToRemove,j,dontRemove);
-                            counter.addRuleCount(1);
-                            return totalChangesMade;
                         }
                         else if(field1.getColumn() == field2.getColumn()  && field2.getColumn() == field3.getColumn() && field1.getColumn() == field3.getColumn()){
                             Field[] fieldsToRemove = grid.getColumn(field1.getColumn());
                             totalChangesMade+=removeCandidate(fieldsToRemove,j,dontRemove);
-                            counter.addRuleCount(2);
-                            return totalChangesMade;
-
                         }
-                        else {
-                            counter.addRuleCount(2);
+                        if(totalChangesMade > 0){
+                            counter.addRuleCount(applied);
+                            return totalChangesMade;
                         }
                     }
                 }
-
             }
-
-
         }
-
-
-
+        counter.addRuleCount(applied);
         return totalChangesMade;
     }
-
-
 }
