@@ -2,6 +2,7 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,6 +28,9 @@ public class XWingRuleTest {
 
     private Field[][] mockFields;
 
+    @Mock
+    private Stats mStats;
+
     @InjectMocks
     private XWingRule mXWingRule;
 
@@ -47,7 +51,7 @@ public class XWingRuleTest {
 
     @Test
     public void testApply() {
-        mXWingRule.apply(mGrid);
+        mXWingRule.apply(mGrid, mStats);
     }
 
     @Test
@@ -68,7 +72,7 @@ public class XWingRuleTest {
         int victimRow = 5;
         int victimCol = c1;
         when(mockFields[victimRow][victimCol].showCandidates()).thenReturn(Arrays.asList(candidate, 8, 9));
-        mXWingRule.apply(mGrid);
+        mXWingRule.apply(mGrid, mStats);
         verify(mockFields[victimRow][victimCol]).removeCandidate(candidate);
     }
 
@@ -90,13 +94,13 @@ public class XWingRuleTest {
         int victimRow = r1;
         int victimCol = 5;
         when(mockFields[victimRow][victimCol].showCandidates()).thenReturn(Arrays.asList(candidate, 8, 9));
-        mXWingRule.apply(mGrid);
+        mXWingRule.apply(mGrid, mStats);
         verify(mockFields[victimRow][victimCol]).removeCandidate(candidate);
     }
 
     @Test
     public void doesNotEliminateCandidatesWithoutXWing() {
-        mXWingRule.apply(mGrid);
+        mXWingRule.apply(mGrid, mStats);
         for (int r = 0; r < 9; r++) {
             for (int c = 0; c < 9; c++) {
                 verify(mockFields[r][c], never()).removeCandidate(anyInt());
@@ -127,7 +131,7 @@ public class XWingRuleTest {
                 when(mockFields[r][c2].removeCandidate(candidate)).thenReturn(true);
             }
         }
-        int changes = mXWingRule.apply(mGrid);
+        int changes = mXWingRule.apply(mGrid, mStats);
         assertEquals(14, changes);
     }
 }
