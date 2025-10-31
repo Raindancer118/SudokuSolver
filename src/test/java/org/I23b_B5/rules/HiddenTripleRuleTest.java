@@ -64,11 +64,7 @@ public class HiddenTripleRuleTest {
         when(field5.showCandidates()).thenReturn(new ArrayList<>(Set.of(5, 6, 7)));
 
         // Verhalten des Grids simulieren.
-        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3, field4, field5});
-        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(1);
-        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
         // Erfolgreiches entfernen simulieren.
         when(field1.removeCandidate(2)).thenReturn(true);
@@ -123,10 +119,7 @@ public class HiddenTripleRuleTest {
 
         // Verhalten des Grids simulieren.
         when(mockGrid.getRow(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.getColumn(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getColumn(0)).thenReturn(new Field[]{field1, field2, field3, field4, field5});
-        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(1);
-        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
         // Erfolgreiches entfernen simulieren.
         when(field1.removeCandidate(2)).thenReturn(true);
