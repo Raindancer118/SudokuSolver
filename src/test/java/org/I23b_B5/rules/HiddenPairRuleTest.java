@@ -62,11 +62,7 @@ public class HiddenPairRuleTest {
         when(field4.showCandidates()).thenReturn(new ArrayList<>(Set.of(1, 4, 6)));
 
         // Verhalten des Grids simulieren.
-        when(mockGrid.getRow(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getRow(0)).thenReturn(new Field[]{field1, field2, field3, field4});
-        when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(1);
-        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
         // Erfolgreiches entfernen simulieren.
         when(field1.removeCandidate(1)).thenReturn(true);
@@ -118,10 +114,7 @@ public class HiddenPairRuleTest {
 
         // Verhalten des Grids simulieren.
         when(mockGrid.getRow(anyInt())).thenReturn(new Field[]{});
-        when(mockGrid.getColumn(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getColumn(0)).thenReturn(new Field[]{field1, field2, field3, field4});
-        when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(1);
-        when(mockGrid.getNineBox(anyInt())).thenReturn(new Field[]{});
 
         // Erfolgreiches entfernen simulieren.
         when(field1.removeCandidate(1)).thenReturn(true);
@@ -176,7 +169,6 @@ public class HiddenPairRuleTest {
         when(mockGrid.getColumn(anyInt())).thenReturn(new Field[]{});
         when(mockGrid.calculateBox(anyInt(), anyInt())).thenReturn(1);
         when(mockGrid.calculateBox(0,0)).thenReturn(0);
-        when(mockGrid.getNineBox(not(eq(0)))).thenReturn(new Field[]{});
         when(mockGrid.getNineBox(0)).thenReturn(new Field[]{field1, field2, field3, field4});
 
         // Erfolgreiches entfernen simulieren.
