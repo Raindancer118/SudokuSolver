@@ -12,14 +12,18 @@ import java.util.List;
 
 /**
  * The type Pointing triple rule.
+ * Triggert when 3 Fields in the same NineBox have the same candidate and are in the same row or column.
+ * Sorts the Fields of every NineBox in a Map with the candidate as key and a list of fields as value.
+ * If a candidate has 3 fields in the list, it checks if they are in the same row or column.
+ * If so, it removes the candidate from all other fields in that row or column.
  */
 public class PointingTripleRule extends PointingRule {
+
+
     /**
-     * Instantiates a new Pointing triple rule.
+     * @inheritDoc
      */
-    public PointingTripleRule() {
-        super();
-    }
+
 
     public int apply(Grid grid, Stats counter) {
         Logger.ruleCall("------ PointingTripleRule: apply() ------");
@@ -37,6 +41,7 @@ public class PointingTripleRule extends PointingRule {
                 if (fieldsSortedByCandidate.containsKey(j)) {
                     List<Field> fields = fieldsSortedByCandidate.get(j);
                     if(fields.size() == 3){
+                        //setup the 3 Fields
                         Field field1 = fields.get(0);
                         Field field2 = fields.get(1);
                         Field field3 = fields.get(2);
