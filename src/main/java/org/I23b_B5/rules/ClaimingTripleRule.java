@@ -3,6 +3,7 @@ package org.I23b_B5.rules;
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 
 import java.util.List;
 
@@ -14,14 +15,17 @@ public class ClaimingTripleRule extends AbstractClaimingRule {
     // wird vom Solver aufgerufen, wendet die Regel auf das gesamte Sudoku-Gitter (Grid) an
     // und muss die Gesamtanzahl der vorgenommenen Änderungen zurückgeben
     @Override
-    public int apply(Grid grid) {
+    public int apply(Grid grid, Stats counter) {
         Logger.ruleCall("------ ClaimingTripleRule: apply() ------");
         Logger.methodCall("------ ClaimingTripleRule: apply() ------");
         int totalChangesMade = 0;
+        int applied = 0;
+
         // Prüfe Zeilen
         for (int row = 0; row < 9; row++) {
             Field[] currentRow = grid.getRow(row);
             for (int candidate = 1; candidate <= 9; candidate++) {
+                applied++;
                 // Nutze die geerbte Hilfsmethode
                 List<Field> candidateFields = findFieldsWithCandidate(currentRow, candidate);
 
@@ -42,6 +46,10 @@ public class ClaimingTripleRule extends AbstractClaimingRule {
                         Field[] targetBox = grid.getNineBox(box1);
                         // Nutze die geerbte Hilfsmethode zum Entfernen
                         totalChangesMade += removeCandidateFromBox(targetBox, candidate, row, -1);
+                        if (totalChangesMade > 0){
+                            counter.addRuleCount(applied);
+                            return totalChangesMade;
+                        }
                     }
                 }
             }
@@ -51,6 +59,7 @@ public class ClaimingTripleRule extends AbstractClaimingRule {
         for (int col = 0; col < 9; col++) {
             Field[] currentCol = grid.getColumn(col);
             for (int candidate = 1; candidate <= 9; candidate++) {
+                applied++;
                 // Nutze die geerbte Hilfsmethode
                 List<Field> candidateFields = findFieldsWithCandidate(currentCol, candidate);
 
@@ -70,12 +79,17 @@ public class ClaimingTripleRule extends AbstractClaimingRule {
                         Field[] targetBox = grid.getNineBox(box1);
                         // Nutze die geerbte Hilfsmethode zum Entfernen
                         totalChangesMade += removeCandidateFromBox(targetBox, candidate, -1, col);
+                        if (totalChangesMade > 0){
+                            counter.addRuleCount(applied);
+                            return totalChangesMade;
+                        }
                     }
                 }
             }
         }
 
         Logger.debug("ClaimingTripleRule: Total changes made = " + totalChangesMade);
+        counter.addRuleCount(applied);
         return totalChangesMade;
     }
 }
