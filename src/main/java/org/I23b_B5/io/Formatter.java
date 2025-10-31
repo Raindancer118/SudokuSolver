@@ -52,12 +52,13 @@ public class Formatter {
             this.sudoku = line.substring(4);
             Logger.debug("Formatter: Sudoku has been formatted to: " + this.sudoku);
             Logger.printGrid(this.sudoku);
-            Grid returnGrid = new Grid(this.number, this.sudoku);
-            returnGrids.add(returnGrid);
-            if (line.length() != 85) {
+            Grid returnGrid = null;
+            if (line.length() == 85) {
                 Logger.error("Formatter: Input length is incorrect. Expected 85 characters but got " + line.length());
-                returnGrid.setStatus(2);
+                returnGrid = new Grid(this.number, this.sudoku);
             }
+            returnGrids.add(returnGrid);
+
             if (!line.matches("\\d+")) {
                 Logger.error("Formatter: Input contains non-digit characters. Sudoku String can only contain digits.");
             }

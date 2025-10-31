@@ -26,7 +26,7 @@ public class RulesLawyer {
         final int MAX_RUNS = 100; // Sicherheitsnetz
         int runs = 0;
 
-        if (grid.getStatus() == "fehlerhaft") {
+        if ( grid == null || grid.getStatus() == "fehlerhaft" ) {
             stats.recordStatus("fehlerhaft");
             return;
         }
