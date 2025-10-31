@@ -2,6 +2,7 @@ package org.I23b_B5.rules;
 
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,6 +30,9 @@ public class ClaimingPairRuleTest {
     private Field fieldR0C0, fieldR0C1, fieldR1C2,
             fieldR3C3, fieldR4C3, fieldR3C4,
             fieldR3C0;
+
+    @Mock
+    private Stats mockStats;
 
     //Erstelle die tatsächliche zu testende Klasse und injiziert alle Mock-Objekte
     @InjectMocks
@@ -90,7 +94,7 @@ public class ClaimingPairRuleTest {
         System.out.println("DEBUG: fieldR0C1 coords = " + fieldR0C1.getRow() + "," + fieldR0C1.getColumn());
         System.out.println("DEBUG: claiming row = " + 0);
         // TEST
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // VERIFY
         verify(fieldR0C0, never()).removeCandidate(anyInt());
@@ -127,7 +131,7 @@ public class ClaimingPairRuleTest {
         lenient().when(mockGrid.getNineBox(4)).thenReturn(new Field[]{fieldR3C3, fieldR4C3, fieldR3C4});
 
         // TEST
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // VERIFY
         verify(fieldR3C3, never()).removeCandidate(anyInt());
@@ -158,7 +162,7 @@ public class ClaimingPairRuleTest {
         lenient().when(mockGrid.getColumn(0)).thenReturn(new Field[]{fieldR0C0, fieldR3C0});
 
         // TEST
-        int changes = rule.apply(mockGrid);
+        int changes = rule.apply(mockGrid, mockStats);
 
         // VERIFY
         verify(fieldR0C0, never()).removeCandidate(anyInt());
