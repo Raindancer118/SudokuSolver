@@ -49,18 +49,17 @@ public class RulesLawyer {
                 if (checkSolved() == 1) {
                     Logger.debug("RulesLawyer: Sudoku is solved.");
                     grid.setStatus(1);
+                    stats.recordStatus("gelöst");
+                } else if ( checkSolved() == 2 ) {
+                    Logger.debug("RulesLawyer: Sudoku became invalid. Aborting.");
+                    grid.setStatus(2);
+                    stats.recordStatus("fehlerhaft");
                 } else {
                     Logger.debug("RulesLawyer: No further changes possible, puzzle unsolved.");
                     grid.setStatus(0);
+                    stats.recordStatus("nicht gelöst");
                 }
-                stats.recordStatus(grid.getStatus());
                 stats.saveSudoku(grid.toString());
-                return; // Beende den Lösungsprozess
-            }
-
-            if (checkSolved() == 2) {
-                Logger.error("RulesLawyer: Sudoku became invalid. Aborting.");
-                grid.setStatus(2);
                 return;
             }
         }
