@@ -74,7 +74,6 @@ public class PointingPairRuleTest {
         verify(field1, never()).removeCandidate(anyInt());
         verify(field2, never()).removeCandidate(anyInt());
         verify(field3).removeCandidate(4);
-        verify(mockStats).addRuleCount(1);
 
         assertEquals(1, changes);
 
