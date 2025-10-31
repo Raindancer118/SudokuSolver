@@ -3,6 +3,7 @@ package org.I23b_B5.rules;
 import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
+import org.I23b_B5.model.Stats;
 import org.I23b_B5.solver.IRule;
 
 import java.util.ArrayList;
@@ -19,7 +20,7 @@ public abstract class AbstractClaimingRule implements IRule {
      * muss diese Methode bereitstellen.
      */
     @Override
-    public abstract int apply(Grid grid);
+    public abstract int apply(Grid grid, Stats counter);
 
     /**
      * Findet alle Felder in einer gegebenen Gruppe (Zeile/Spalte),
