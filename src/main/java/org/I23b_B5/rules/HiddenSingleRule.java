@@ -15,6 +15,16 @@ import java.util.*;
  * nur in einem Feld vorkommt. In diesem Fall kann dieses Feld auf diesen Wert
  * reduziert werden und alle anderen Kandidaten werden entfernt.
  *
+ * <p>Die Klasse wird über das {@link IRule}-Interface vom Regel-Controller {@code RulesLawyer}
+ * aufgerufen und arbeitet direkt auf dem {@link Grid} und dessen {@link Field}-Objekten.
+ * Über das übergebene {@link Stats}-Objekt wird die Anzahl der Regelanwendungen an das Statistikmodul
+ * weitergegeben. Der {@link Logger} dokumentiert alle Regel- und Methodenaufrufe,
+ * um den Lösungsprozess nachvollziehbar zu machen.
+ *
+ * <p>Nach der ersten erfolgreichen Anwendung wird die Regel abgebrochen,
+ * sodass das Regelwerk erneut von oben beginnt. Dies sorgt dafür,
+ * dass das Gitter konsistent bleibt, bevor komplexere Regeln aktiv werden.
+ *
  * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
  * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
  * Alle zugehörigen Unit-Tests befinden sich in {@code HiddenSingleRuleTest}.
@@ -42,6 +52,7 @@ public class HiddenSingleRule implements IRule {
         // Reihen prüfen
         for (int i = 0; i < 9; i++) {
             totalChangesMade += findHiddenSingleAndIsolateInGroup(grid.getRow(i), counter);
+            // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
             if(totalChangesMade > 0) {
                 return totalChangesMade;
             }
@@ -49,6 +60,7 @@ public class HiddenSingleRule implements IRule {
         // Spalten prüfen
         for (int i = 0; i < 9; i++) {
             totalChangesMade += findHiddenSingleAndIsolateInGroup(grid.getColumn(i), counter);
+            // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
             if(totalChangesMade > 0) {
                 return totalChangesMade;
             }
@@ -58,12 +70,14 @@ public class HiddenSingleRule implements IRule {
             for (int col = 0; col < 9; col += 3) {
                 int blockIndex = grid.calculateBox(row, col);
                 totalChangesMade += findHiddenSingleAndIsolateInGroup(grid.getNineBox(blockIndex), counter);
+                // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
                 if(totalChangesMade > 0) {
                     return totalChangesMade;
                 }
             }
         }
 
+        // Regel beenden bei nicht erfolgreicher Prüfung
         return totalChangesMade;
     }
 
@@ -80,8 +94,8 @@ public class HiddenSingleRule implements IRule {
          * @param counter Das Zählobjekt für die Regelanwendungen
          * @return Anzahl der erfolgreich entfernten Kandidaten
          */
-        int changesInGroup = 0;
-        int applied = 0;
+        int changesInGroup = 0; // Zähler der Änderungen in der Gruppe
+        int applied = 0; // Zähler der Regelanwendungen
 
         // Prüfe jeden Kandidaten von 1 bis 9
         for (int candidate = 1; candidate <= 9; candidate++) {
@@ -95,10 +109,11 @@ public class HiddenSingleRule implements IRule {
                     occurs++;
                     targetField = field;
                 }
+                // Bei mehr als einem Feld, Regel abbrechen
                 if (occurs > 1) break;
             }
 
-            // Kandidat kommt nur einmal vor → Hidden Single
+            // Kandidat kommt nur einmal vor, dann Hidden Single
             if (occurs == 1 && targetField != null) {
                 Set<Integer> candidatesToRemove = new HashSet<>(targetField.showCandidates());
                 candidatesToRemove.remove(candidate);
@@ -109,12 +124,14 @@ public class HiddenSingleRule implements IRule {
                         changesInGroup++;
                     }
                 }
+                // Regel beenden bei erfolgreicher Prüfung und Entfernung von Kandidaten
                 if(changesInGroup > 0){
                     counter.addRuleCount(applied);
                     return changesInGroup;
                 }
             }
         }
+        // Regelanwendungen addieren und Menge der entfernten Kandidaten zurückgeben bei nicht erfolgreicher Prüfung
         counter.addRuleCount(applied);
         return changesInGroup;
     }
