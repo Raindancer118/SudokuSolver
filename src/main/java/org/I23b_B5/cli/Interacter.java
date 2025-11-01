@@ -43,6 +43,10 @@ public class Interacter {
     private final PrintStream out;
     /** Die Liste der anzuwendenden Sudoku-Lösungsregeln. */
     private final ArrayList<IRule> rulesList;
+    /** ANSI-Farbcode für grüne Hervorhebung in der Konsole. */
+    private static final String GREEN = "\u001B[32m";
+    /** ANSI-Code zum Zurücksetzen der Farbe.*/
+    private static final String RESET = "\u001B[0m";
     /** Flag, das den Status der interaktiven Schleife steuert. */
     private boolean running;
 
@@ -80,12 +84,14 @@ public class Interacter {
         // Zeigt eine Willkommensmeldung und die verfügbaren Befehle an.
         out.println("Interacter: Sudoku-Löser. Verfügbare Befehle: 'solve <in> <out>', 'stats', 'exit'.");
         while (this.running) {
+            out.print(GREEN);
             // Überprüft, ob neue Einträge verfügbar sind
             if (scanner.hasNextLine()) {
                 // Liest die gesamte vom Benutzer eingegebene Zeile.
                 String line = scanner.nextLine();
                 // Ignoriert leere Einträge
                 if (line.trim().isEmpty()) continue;
+                out.print(RESET);
                 // Delegiert die Verarbeitung des Befehls an die nächste Methode.
                 handleCommand(line);
             } else {
