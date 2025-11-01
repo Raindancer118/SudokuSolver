@@ -99,7 +99,7 @@ public class HiddenSingleRule implements IRule {
 
         // Prüfe jeden Kandidaten von 1 bis 9
         for (int candidate = 1; candidate <= 9; candidate++) {
-            applied++;
+            applied++; // Regel anwenden hochzählen
             Field targetField = null;
             int occurs = 0;
 
