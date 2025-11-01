@@ -62,11 +62,10 @@ public class ClaimingTripleRuleTest {
         }
     }
 
-    /**
-     * Testet den Claiming-Triple-Fall in einer ZEILE.
-     * Alle Kandidaten für '5' in Zeile 0 liegen in drei Feldern in Box 0.
-     * '5' sollte aus anderen Feldern in Box 0 entfernt werden.
-     */
+     // Testet den Claiming-Triple-Fall in einer ZEILE.
+     // Alle Kandidaten für '5' in Zeile 0 liegen in drei Feldern in Box 0.
+     // '5' sollte aus anderen Feldern in Box 0 entfernt werden.
+
     @Test
     public void apply_WhenClaimingTripleExistsInRow_ShouldRemoveOthersInBox(){
         // Zeile 0 hat Kandidat '5' nur in (0,0), (0,1), (0,2) -> alle (genau 3) in Box 0
@@ -118,11 +117,11 @@ public class ClaimingTripleRuleTest {
         assertEquals(1, changes);
     }
 
-    /**
-     * Testet den Claiming-Triple-Fall in einer Spalte.
-     * Alle Kandidaten für '5' in Spalte 0 liegen in drei Feldern in Box 0.
-     * '5' sollte aus anderen Feldern in Box 0 entfernt werden.
-     */
+
+     // Testet den Claiming-Triple-Fall in einer Spalte.
+     // Alle Kandidaten für '5' in Spalte 0 liegen in drei Feldern in Box 0.
+     // '5' sollte aus anderen Feldern in Box 0 entfernt werden.
+
     @Test
     public void apply_WhenClaimingTripleExistsInColumn_ShouldRemoveOthersInBox(){
         // Spalte 0 hat Kandidat '5' nur in (0,0), (1,0), (2,0) -> alle (genau 3) in Box 0
@@ -173,9 +172,9 @@ public class ClaimingTripleRuleTest {
         assertEquals(1, changes);
     }
 
-    /**
-     * Testet den Fall, dass keine Claiming-Situation vorliegt (nur 2 Kandidaten).
-     */
+
+     // Testet den Fall, dass keine Claiming-Situation vorliegt (nur 2 Kandidaten).
+
     @Test
     public void apply_WhenOnlyClaimingPairExists_ShouldDoNothing(){
         // Zeile 0 hat Kandidat '5' nur in (0,0), (0,1) -> beide in Box 0 (ist ein paar)

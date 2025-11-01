@@ -66,9 +66,9 @@ public class ClaimingPairRuleTest {
         lenient().when(mockGrid.calculateBox(3, 0)).thenReturn(3);
     }
 
-    /**
-     * Testet Claiming Pair in ZEILE 0.
-     */
+
+    // Testet Claiming Pair in ZEILE 0.
+
     @Test
     public void apply_WhenClaimingPairExistsInRow_ShouldRemoveOthersInBox(){
         lenient().when(fieldR0C0.getValue()).thenReturn(0);
@@ -105,9 +105,9 @@ public class ClaimingPairRuleTest {
     }
 
 
-    /**
-     * Testet Claiming Pair in SPALTE 3.
-     */
+
+     // Testet Claiming Pair in SPALTE 3.
+
     @Test
     public void apply_WhenClaimingPairExistsInColumn_ShouldRemoveOthersInBox(){
         // SETUP:
@@ -142,9 +142,9 @@ public class ClaimingPairRuleTest {
     }
 
 
-    /**
-     * Testet den Fall, dass keine Claiming-Situation vorliegt.
-     */
+
+     // Testet den Fall, dass keine Claiming-Situation vorliegt.
+
     @Test
     public void apply_WhenNoClaimingSituationExists_ShouldDoNothing() {
         // Spalte 0 hat Kandidat '4' in (0,0) [Box 0] und (3,0) [Box 3]

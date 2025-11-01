@@ -5,11 +5,9 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Testet die Stats-Klasse.
- * Prüft die Zähler, die Speicherung von Rätsel-Strings und die
- * String-basierte Statusaufzeichnung.
- */
+// Testet die Stats-Klasse.
+// Prüft die Zähler, die Speicherung von Rätsel-Strings und die
+// String-basierte Statusaufzeichnung.
 public class StatsTest {
     private Stats stats;
 
