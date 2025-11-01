@@ -3,7 +3,12 @@ classDiagram
     class Interacter {
       -Formatter formatter
       -Stats stats
+      -RulesLawyer rulesLawyer  
+      -Scanner scanner         
+      -PrintStream out         
+      -ArrayList~IRule~ rulesList 
       -boolean running
+      +constructor(Formatter, Stats, RulesLawyer, ArrayList~IRule~, InputStream, PrintStream) 
       +startInteractiveLoop()
       +handleCommand(String)
       +processSolveCommand(String, String)
@@ -83,6 +88,19 @@ classDiagram
     class PointingTriplesRule {
         +apply(Grid, Stats)  int
     }
+    class AbstractClaimingRule { 
+    <<Abstract>>
+        +apply(Grid, Stats)  int
+        #findFieldsWithCandidate(Array~Field~, int) List~Field~ 
+        #removeCandidateFromBox(Array~Field~, int, int, int) int 
+
+    class ClaimingPairRule { 
+      +apply(Grid grid, Stats counter)  int
+    }
+
+    class ClaimingTripleRule { 
+      +apply(Grid grid, Stats counter)  int
+    }
     
     class PointingRule {
     <<Abstract>>
@@ -96,11 +114,14 @@ classDiagram
       -int solvedPuzzles
       -int notSolvedPuzzles
       -int failedPuzzles
+      -List~String~ solvedPuzzleStrings 
+      +constructor() 
       +addRuleCount(int)
       +recordSolvedPuzzle()
       +recordNotSolvedPuzzle()
       +recordFailedPuzzle()
       +formatSummary()  String
+      +saveSudoku(String) 
     }
 
 
