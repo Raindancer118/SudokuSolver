@@ -9,23 +9,22 @@ import java.util.List;
 
 
 /**
- * Concrete implementation of the Claiming Rule
- * for cases where a candidate appears exactly twice (a pair) in a row or a column.
+ * Konkrete Umsetzung der Claiming Rule für Fälle,
+ * in denen ein Kandidat genau dreimal in einer Zeile oder Spalte vorkommt.
  * <p>
- * If two candidate positions for a number are restricted to the same 3x3 box
- * within a row or column, the candidate can be eliminated from the rest of that box.
- * This class inherits common utility methods from {@link AbstractClaimingRule}.
+ * Wenn zwei Kandidatenpositionen für eine Zahl auf dasselbe 3x3-Feld innerhalb einer Zeile oder Spalte beschränkt sind,
+ * kann der Kandidat aus dem Rest dieses Feldes eliminiert werden.
+ * Diese Klasse erbt allgemeine Hilfsmethoden von {@link AbstractClaimingRule}.
  */
 public class ClaimingPairRule extends AbstractClaimingRule {
     /**
-     * Applies the Claiming Pair rule to the entire Sudoku grid.
+     * Wendet die Claiming Pair rule auf das gesamte Sudoku-Raster an.
      * <p>
-     * This method is called by the solver, applies the rule to the entire grid,
-     * and must return the total number of changes made.
-     *
-     * @param grid The Sudoku grid to which the rule is applied.
-     * @param counter The stats object for tracking rule applications.
-     * @return The total number of candidates eliminated from the grid.
+     * Diese Methode wird vom Solver aufgerufen,
+     * wendet die Regel auf das gesamte Gitter an und muss die Gesamtzahl der vorgenommenen Änderungen zurückgeben.
+     * @param grid Das Sudoku-Raster, auf das die Regel angewendet wird.
+     * @param counter Das Statistikobjekt zum Nachverfolgen von Regelanwendungen.
+     * @return Die Gesamtzahl der Kandidaten, die aus der Startaufstellung ausgeschieden sind.
      */
     @Override
     public int apply(Grid grid, Stats counter) {
@@ -34,15 +33,15 @@ public class ClaimingPairRule extends AbstractClaimingRule {
         int totalChangesMade = 0;
         int applied = 0;
 
-        // check rows
+        // Zeilen überprüfen
         for (int row = 0; row < 9; row++) {
             Field[] currentRow = grid.getRow(row);
             for (int candidate = 1; candidate <= 9; candidate++) {
                 applied++;
-                // Use the inherited helper method
+                // Verwenden Sie die geerbte Hilfsmethode, um Felder mit dem Kandidaten zu finden
                 List<Field> candidateFields = findFieldsWithCandidate(currentRow, candidate);
 
-                // Specific logic for pairs: size == 2
+                // Spezifische Logik für Triples: Die Größe muss genau 2 betragen.
                 if (candidateFields.size() == 2) {
                     Field field1 = candidateFields.get(0);
                     Field field2 = candidateFields.get(1);
@@ -54,7 +53,7 @@ public class ClaimingPairRule extends AbstractClaimingRule {
                         Logger.debug("ClaimingPairRule: Found claiming pair for candidate " + candidate +
                                 " in row " + row + " within box " + box1);
                         Field[] targetBox = grid.getNineBox(box1);
-                        // Use the inherited helper method to remove
+                        // Verwenden Sie die geerbte Hilfsmethode zum Entfernen
                         totalChangesMade += removeCandidateFromBox(targetBox, candidate, row, -1);
                         if (totalChangesMade > 0){
                             counter.addRuleCount(applied);
@@ -65,15 +64,15 @@ public class ClaimingPairRule extends AbstractClaimingRule {
             }
         }
 
-        // Check Columns
+        // Spalten überprüfen
         for (int col = 0; col < 9; col++) {
             Field[] currentCol = grid.getColumn(col);
             for (int candidate = 1; candidate <= 9; candidate++) {
                 applied++;
-                // Use the inherited helper method
+                // Verwenden Sie die geerbte Hilfsmethode, um Felder mit dem Kandidaten zu finden
                 List<Field> candidateFields = findFieldsWithCandidate(currentCol, candidate);
 
-                // Specific logic for pairs: size == 2
+                // Spezifische Logik für Triples: Die Größe muss genau 2 betragen
                 if (candidateFields.size() == 2) {
                     Field field1 = candidateFields.get(0);
                     Field field2 = candidateFields.get(1);
@@ -85,7 +84,7 @@ public class ClaimingPairRule extends AbstractClaimingRule {
                         Logger.debug("ClaimingPairRule: Found claiming pair for candidate " + candidate +
                                 " in column " + col + " within box " + box1);
                         Field[] targetBox = grid.getNineBox(box1);
-                        // Use the inherited helper method to remove
+                        // Verwenden Sie die geerbte Hilfsmethode zum Entfernen
                         totalChangesMade += removeCandidateFromBox(targetBox, candidate, -1, col);
                         if (totalChangesMade > 0){
                             counter.addRuleCount(applied);

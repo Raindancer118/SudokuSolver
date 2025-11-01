@@ -8,7 +8,7 @@ import org.I23b_B5.model.Stats;
 import java.util.List;
 
 /**
- * Konkrete Umsetzung der Claiming Rule für Fälle,
+ * Konkrete Umsetzung der ClaimingTripleRule für Fälle,
  * in denen ein Kandidat genau dreimal in einer Zeile oder Spalte vorkommt.
  * <p>
  * Wenn drei Kandidatenpositionen für eine Zahl auf dasselbe 3x3-Feld innerhalb einer Zeile oder Spalte beschränkt sind,
@@ -17,7 +17,7 @@ import java.util.List;
  */
 public class ClaimingTripleRule extends AbstractClaimingRule {
     /**
-     * Wendet die Dreifach-Regel auf das gesamte Sudoku-Raster an.
+     * Wendet die ClaimingTripleRule auf das gesamte Sudoku-Raster an.
      * <p>
      * Diese Methode wird vom Solver aufgerufen,
      * wendet die Regel auf das gesamte Gitter an und muss die Gesamtzahl der vorgenommenen Änderungen zurückgeben.
