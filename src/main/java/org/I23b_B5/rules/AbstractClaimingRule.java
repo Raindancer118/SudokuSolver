@@ -10,32 +10,32 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Abstract base class for **Claiming Rules** (e.g., Pointing Pair, Pointing Triple).
- * This class implements IRule and provides
- * common helper methods required by claiming rule implementations.
+ * Abstrakte Klasse für Claiming Rules
+ * Diese Klasse implementiert IRule und stellt allgemeine Hilfsmethoden bereit,
+ * die für die Implementierung von Anspruchsregeln erforderlich sind.
  */
 public abstract class AbstractClaimingRule implements IRule {
 
     /**
-     * The concrete implementation (for Pairs or Triples)
-     * must provide the actual rule application logic.
+     * Die konkrete Implementierung (für Pairs oder Triples)
+     * muss die eigentliche Regelanwendungslogik bereitstellen.
      *
-     * @param grid The Sudoku grid to which the rule is applied.
-     * @param counter The stats object for tracking rule applications.
-     * @return The total number of changes made to the grid.
+     * @param grid Das Sudoku-Raster, auf das die Regel angewendet wird.
+     * @param counter Das Statistikobjekt zum Nachverfolgen von Regelanwendungen.
+     * @return Die Gesamtzahl der am Raster vorgenommenen Änderungen.
      */
     @Override
     public abstract int apply(Grid grid, Stats counter);
 
     /**
-     * Finds all unsolved fields within a given group (Row, Column, or Box)
-     * that contain a specific candidate.
+     * Findet alle ungelösten Felder innerhalb einer bestimmten Gruppe (Zeile, Spalte oder Kasten),
+     * die einen bestimmten Kandidaten enthalten.
      * <p>
-     * This method is {@code protected} so that inheriting classes can utilize it.
+     * Diese Methode ist {@code protected}, damit sie von abgeleiteten Klassen verwendet werden kann.
      *
-     * @param group An array of {@code Field} objects representing the group to search.
-     * @param candidate The candidate number to look for.
-     * @return A {@code List} of {@code Field} objects containing the specified candidate.
+     * @param group Ein Array von {@code Field}-Objekten, die die zu durchsuchende Gruppe darstellen.
+     * @param candidate Die zu suchende Kandidatennummer.
+     * @return Eine {@code Liste} von {@code Feld} Objekten, die den angegebenen Kandidaten enthalten.
      */
     protected List<Field> findFieldsWithCandidate(Field[] group, int candidate) {
         Logger.methodCall("------ AbstractClaimingRule: findFieldsWithCandidate() ------");
@@ -57,22 +57,22 @@ public abstract class AbstractClaimingRule implements IRule {
     }
 
     /**
-     * Removes a specific candidate from all fields within a box,
-     * **except** those fields that lie in the specified 'claiming' row or column.
+     Entfernt einen bestimmten Kandidaten aus allen Feldern innerhalb eines Kastens,
+     **except** der Felder, die in der angegebenen „Anspruchs“-Zeile oder -Spalte liegen.
      * <p>
-     * This method is {@code protected} so that inheriting classes can utilize it.
+     * Diese Methode ist {@code protected}, damit sie von abgeleiteten Klassen verwendet werden kann.
      *
-     * @param boxFields An array of {@code Field} objects representing the box.
-     * @param candidate The candidate number to eliminate.
-     * @param claimingRow The row index that must be skipped (-1 if no row is claiming).
-     * @param claimingCol The column index that must be skipped (-1 if no column is claiming).
-     * @return The total number of changes (candidate eliminations) made to the box.
+     * @param boxFields Ein Array von {@code Field}-Objekten, die die Box darstellen.
+     * @param candidate Die Nummer des Kandidaten, der ausscheidet.
+     * @param claimingRow Der Zeilenindex, der übersprungen werden muss (-1, wenn keine Zeile beansprucht wird).
+     * @param claimingCol Der Spaltenindex, der übersprungen werden muss (-1, wenn keine Spalte beansprucht wird).
+     * @return Die Gesamtzahl der Änderungen (Eliminierungen), die an der Box vorgenommen wurden.
      */
     protected int removeCandidateFromBox(Field[] boxFields, int candidate, int claimingRow, int claimingCol) {
         Logger.methodCall("------ AbstractClaimingRule: removeCandidateFromBox() ------");
         int changesMade = 0;
 
-        // Null-check for the input array
+        // Null-check für das input array
         if (boxFields == null) {
             return 0;
         }
@@ -81,7 +81,7 @@ public abstract class AbstractClaimingRule implements IRule {
             if (field == null) {
                 continue;
             }
-            // Determine if the field should be skipped because it is part of the claiming line
+            // Bestimmt, ob das Feld übersprungen werden soll, weil es Teil der Anspruchszeile ist.
             boolean skip = (claimingRow != -1 && field.getRow() == claimingRow) ||
                     (claimingCol != -1 && field.getColumn() == claimingCol);
 
