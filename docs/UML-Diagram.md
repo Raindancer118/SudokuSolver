@@ -4,7 +4,7 @@ classDiagram
     class App {
       +main(String[] args)
     }
-class Interacter {
+    class Interacter {
       -Formatter formatter
       -Stats stats
       -RulesLawyer rulesLawyer
@@ -99,27 +99,6 @@ class Interacter {
       +apply(Grid, Stats)  int
     }
 
-    class TwinPairRule {
-      +apply(Grid, Stats)  int
-      +findTwinPairsInGroup(java.util.List~Field~, Stats)  int
-    }
-
-    class HiddenSingleRule {
-      +apply(Grid, Stats)  int
-    }
-
-    class HiddenPairRule {
-      +apply(Grid, Stats)  int
-    }
-
-    class HiddenTripleRule {
-      +apply(Grid, Stats)  int
-    }
-
-    class NakedTripleRule {
-      +apply(Grid, Stats)  int
-    }
-
     class XWingRule {
       +apply(Grid, Stats)  int
     }
@@ -154,6 +133,12 @@ class Interacter {
       +apply(Grid, Stats)  int
     }
 
+    %% Note
+    note for IRule "Erweiterbarkeit durch das Strategy Pattern
+        Die Klassen BasicEliminationRule und XWingRule sind beispielhafte konkrete Implementierungen der IRule-Schnittstelle.
+        Abstrakte Basisklassen (AbstractClaimingRule, PointingRule) bündeln gemeinsame Funktionalität; konkrete Varianten werden davon abgeleitet.
+        Neue Regeln werden durch Implementierung von IRule hinzugefügt und bei Initialisierung zur Regel-Liste registriert."
+
     %% Beziehungen
     App --> Interacter : startet
     Interacter --> Formatter : nutzt
@@ -167,11 +152,6 @@ class Interacter {
 
     %% Implementierungsbeziehungen: Interface IRule
     IRule <|-- BasicEliminationRule
-    IRule <|-- TwinPairRule
-    IRule <|-- HiddenSingleRule
-    IRule <|-- HiddenPairRule
-    IRule <|-- HiddenTripleRule
-    IRule <|-- NakedTripleRule
     IRule <|-- XWingRule
 
     %% Abstrakte Klassen, die IRule implementieren
