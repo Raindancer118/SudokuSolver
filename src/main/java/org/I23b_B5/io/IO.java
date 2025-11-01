@@ -8,17 +8,29 @@ import java.util.ArrayList;
 import org.I23b_B5.cli.Logger;
 
 /**
- * The `IO` class provides utility methods for reading from and writing to files.
- * It uses the `Logger` class to log debug, info, and error messages.
+ * Hilfs-Klasse für einfache Datei-Ein-/Ausgabeoperationen.
+ *
+ * <p>Diese Klasse bietet Methoden zum Schreiben eines Strings in eine Datei und
+ * zum Einlesen aller Zeilen einer Datei. Fehler beim Lesen/Schreiben werden
+ * intern abgefangen und über {@link org.I23b_B5.cli.Logger} protokolliert;
+ * Ausnahmen werden nicht geworfen.</p>
  */
 public class IO {
 
     /**
-     * Writes the given data to the specified file path.
+     * Schreibt den übergebenen Text in die angegebene Datei.
      *
-     * @param data The string data to be written to the file.
-     * @param path The `Path` object representing the file location.
-     * @throws IOException If an I/O error occurs while writing to the file.
+     * <p>Die Methode protokolliert den Schreibversuch und das geschriebene
+     * Ergebnis mit {@link Logger}. Treten beim Schreiben I/O-Fehler auf, so
+     * werden diese gefangen und als Fehler geloggt; die Methode wirft keine
+     * Ausnahme weiter.</p>
+     *
+     * Nebenwirkungen:
+     * - Protokollausgaben via {@link Logger}
+     * - Schreibzugriff auf das Dateisystem
+     *
+     * @param data Der zu schreibende Text
+     * @param path Zielpfad als {@link Path}
      */
     public void writeFile(String data, Path path) {
         Logger.methodCall("------ IO: writeFile() ------");
@@ -33,11 +45,18 @@ public class IO {
     }
 
     /**
-     * Reads the content of the specified file and returns it as an `ArrayList` of strings.
+     * Liest alle Zeilen der angegebenen Datei und liefert sie als {@link ArrayList}.
      *
-     * @param path The `Path` object representing the file location.
-     * @return An `ArrayList` containing the lines of the file as strings.
-     * @throws IOException If an I/O error occurs while reading the file.
+     * <p>Bei Erfolg enthält die zurückgegebene Liste jede Zeile der Datei als
+     * eigenes String-Element. Führt ein Fehler beim Lesen zu einer Exception,
+     * so wird dieser Fehler geloggt und eine leere {@link ArrayList} zurückgegeben.</p>
+     *
+     * Nebenwirkungen:
+     * - Protokollausgaben via {@link Logger}
+     * - Lesezugriff auf das Dateisystem
+     *
+     * @param path Pfad zur einzulesenden Datei als {@link Path}
+     * @return Eine {@link ArrayList} mit den Zeilen der Datei; bei Fehlern eine leere Liste
      */
     public ArrayList<String> readFile(Path path) {
         Logger.methodCall("------ IO: readFile() ------");

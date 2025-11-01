@@ -19,6 +19,16 @@ import java.util.List;
  * In diesem Fall müssen diese beiden Kandidaten auf diese beiden Felder verteilt werden
  * und können somit aus allen anderen Feldern der Gruppe entfernt werden.
  *
+ * <p>Die Klasse wird über das {@link IRule}-Interface vom Regel-Controller {@code RulesLawyer}
+ * aufgerufen und arbeitet direkt auf dem {@link Grid} und dessen {@link Field}-Objekten.
+ * über das übergebene {@link Stats}-Objekt wird die Anzahl der Regelanwendungen an das Statistikmodul
+ * weitergegeben. Der {@link Logger} dokumentiert alle Regel- und Methodenaufrufe,
+ * um den Lösungsprozess nachvollziehbar zu machen.
+ *
+ * <p>Nach der ersten erfolgreichen Anwendung wird die Regel abgebrochen,
+ * sodass das Regelwerk erneut von oben beginnt. Dies sorgt dafür,
+ * dass das Gitter konsistent bleibt, bevor komplexere Regeln aktiv werden.
+ *
  * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
  * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
  * Alle zugehörigen Unit-Tests befinden sich in {@code TwinPairRuleTest}.
@@ -47,6 +57,7 @@ public class TwinPairRule implements IRule {
         // Prüfe alle 9 Zeilen
         for (int i = 0; i < 9; i++) {
             totalChangesMade += findTwinPairsInGroup(grid.getRow(i), counter);
+            // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
             if(totalChangesMade > 0) {
                 return totalChangesMade;
             }
@@ -55,6 +66,7 @@ public class TwinPairRule implements IRule {
         // Prüfe alle 9 Spalten
         for (int i = 0; i < 9; i++) {
             totalChangesMade += findTwinPairsInGroup(grid.getColumn(i), counter);
+            // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
             if(totalChangesMade > 0) {
                 return totalChangesMade;
             }
@@ -65,6 +77,7 @@ public class TwinPairRule implements IRule {
             for (int col = 0; col < 9; col += 3) {
                 int blockIndex = grid.calculateBox(row, col);
                 totalChangesMade += findTwinPairsInGroup(grid.getNineBox(blockIndex), counter);
+                // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
                 if(totalChangesMade > 0) {
                     return totalChangesMade;
                 }
@@ -76,7 +89,6 @@ public class TwinPairRule implements IRule {
 
     private int findTwinPairsInGroup(Field[] group, Stats counter) {
         Logger.methodCall("------ TwinPairRule: findTwinPairsInGroup() ------");
-
 
         /**
          * Sucht innerhalb einer gegebenen Gruppe (Zeile, Spalte oder Box)
@@ -121,11 +133,11 @@ public class TwinPairRule implements IRule {
                     // Ein Twin Pair gefunden.
                     List<Integer> pairValues = candidates1;
 
-                    // Eliminiere die Kandidaten des Paares aus allen anderen Feldern in der Gruppe.
+                    // Eliminieren der Kandidaten des Paares aus allen anderen Feldern in der Gruppe.
                     for (Field fieldToClean : group) {
                         // Die Felder des Paares selbst dürfen nicht verändert werden.
                         if (fieldToClean != null && fieldToClean != field1 && fieldToClean != field2) {
-                            // Versuche, beide Kandidaten des Paares aus diesem anderen Feld zu entfernen.
+                            // Versuchen, beide Kandidaten des Paares aus diesem anderen Feld zu entfernen.
                             for (int valueToRemove : pairValues) {
                                 if (fieldToClean.removeCandidate(valueToRemove)) {
                                     changesInGroup++; // Erhöhe den Zähler nur, wenn das Entfernen erfolgreich war.
@@ -133,6 +145,7 @@ public class TwinPairRule implements IRule {
                             }
                         }
                     }
+                    // Methode beenden bei erfolgreicher Prüfung und Entfernung von Kandidaten
                     if(changesInGroup > 0) {
                         counter.addRuleCount(applied);
                         return changesInGroup;
@@ -140,6 +153,7 @@ public class TwinPairRule implements IRule {
                 }
             }
         }
+        // Regelanwendungen addieren und Menge der entfernten Kandidaten zurückgeben bei nicht erfolgreicher Prüfung
         counter.addRuleCount(applied);
         return changesInGroup;
     }

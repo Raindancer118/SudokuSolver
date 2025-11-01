@@ -4,16 +4,36 @@ import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 import org.I23b_B5.model.Stats;
+import org.I23b_B5.solver.IRule;
 
 import java.util.List;
 
 /**
- * Konkrete Implementierung der Claiming-Regel für Tripel.
- * Erbt von AbstractClaimingRule.
+ * Konkrete Implementierung der Claiming Triple Rule.
+ *
+ * <p>Diese Regel ist eine Erweiterung der Claiming Pair Logik. Sie wird angewendet, wenn ein Kandidat
+ * auf genau drei Felder (ein Tripel) innerhalb einer Zeile oder einer Spalte beschränkt ist,
+ * und alle drei Felder innerhalb derselben 3x3-Box liegen. Diese Konfiguration zwingt den Kandidaten
+ * in eines dieser drei Felder, was seine Eliminierung aus allen anderen Feldern **innerhalb dieser 3x3-Box**
+ * ermöglicht.
+ *
+ * <p>Die Klasse erweitert {@link AbstractClaimingRule}, um die allgemeinen Hilfsprogramme zur Mustersuche
+ * und Kandidateneliminierung wiederzuverwenden. Die Kernlogik beinhaltet die Prüfung, ob die Liste der
+ * gefundenen Felder eine Größe von **genau 3** hat und ob alle drei Felder derselben Box angehören.
+ *
+ * <p>Als Teil des Regelsatzes arbeitet sie über das {@link IRule}-Interface auf dem {@link Grid} und
+ * meldet ihre Anwendungszählungen an das {@link Stats}-Objekt.
  */
 public class ClaimingTripleRule extends AbstractClaimingRule {
-    // wird vom Solver aufgerufen, wendet die Regel auf das gesamte Sudoku-Gitter (Grid) an
-    // und muss die Gesamtanzahl der vorgenommenen Änderungen zurückgeben
+    /**
+     * Wendet die ClaimingTripleRule auf das gesamte Sudoku-Raster an.
+     * <p>
+     * Diese Methode wird vom Solver aufgerufen,
+     * wendet die Regel auf das gesamte Gitter an und muss die Gesamtzahl der vorgenommenen Änderungen zurückgeben.
+     * @param grid Das Sudoku-Raster, auf das die Regel angewendet wird.
+     * @param counter Das Statistikobjekt zum Nachverfolgen von Regelanwendungen.
+     * @return Die Gesamtzahl der Kandidaten, die aus der Startaufstellung ausgeschieden sind.
+     */
     @Override
     public int apply(Grid grid, Stats counter) {
         Logger.ruleCall("------ ClaimingTripleRule: apply() ------");
@@ -21,21 +41,21 @@ public class ClaimingTripleRule extends AbstractClaimingRule {
         int totalChangesMade = 0;
         int applied = 0;
 
-        // Prüfe Zeilen
+        // Zeilen überprüfen
         for (int row = 0; row < 9; row++) {
             Field[] currentRow = grid.getRow(row);
             for (int candidate = 1; candidate <= 9; candidate++) {
                 applied++;
-                // Nutze die geerbte Hilfsmethode
+                // Verwenden Sie die geerbte Hilfsmethode, um Felder mit dem Kandidaten zu finden
                 List<Field> candidateFields = findFieldsWithCandidate(currentRow, candidate);
 
-                // Spezifische Logik für Tripel: size == 3
+                // Spezifische Logik für Triples: Die Größe muss genau 3 betragen.
                 if (candidateFields.size() == 3) {
                     Field field1 = candidateFields.get(0);
                     Field field2 = candidateFields.get(1);
                     Field field3 = candidateFields.get(2);
 
-                    // Prüfe, ob alle drei Felder in derselben Box liegen
+                    // Überprüfen Sie, ob alle drei Felder im selben Kästchen sind
                     int box1 = grid.calculateBox(field1.getRow(), field1.getColumn());
                     int box2 = grid.calculateBox(field2.getRow(), field2.getColumn());
                     int box3 = grid.calculateBox(field3.getRow(), field3.getColumn());
@@ -44,7 +64,7 @@ public class ClaimingTripleRule extends AbstractClaimingRule {
                         Logger.debug("ClaimingTripleRule: Found claiming triple for candidate " + candidate +
                                 " in row " + row + " within box " + box1);
                         Field[] targetBox = grid.getNineBox(box1);
-                        // Nutze die geerbte Hilfsmethode zum Entfernen
+                        // Verwenden Sie die geerbte Hilfsmethode zum Entfernen
                         totalChangesMade += removeCandidateFromBox(targetBox, candidate, row, -1);
                         if (totalChangesMade > 0){
                             counter.addRuleCount(applied);
@@ -55,20 +75,21 @@ public class ClaimingTripleRule extends AbstractClaimingRule {
             }
         }
 
-        // Prüfe Spalten
+        // Spalten überprüfen
         for (int col = 0; col < 9; col++) {
             Field[] currentCol = grid.getColumn(col);
             for (int candidate = 1; candidate <= 9; candidate++) {
                 applied++;
-                // Nutze die geerbte Hilfsmethode
+                // Verwenden Sie die geerbte Hilfsmethode, um Felder mit dem Kandidaten zu finden
                 List<Field> candidateFields = findFieldsWithCandidate(currentCol, candidate);
 
-                // Spezifische Logik für Tripel: size == 3
+                // Spezifische Logik für Triples: Die Größe muss genau 3 betragen
                 if (candidateFields.size() == 3) {
                     Field field1 = candidateFields.get(0);
                     Field field2 = candidateFields.get(1);
                     Field field3 = candidateFields.get(2);
 
+                    // Überprüfen Sie, ob alle drei Felder im selben Kästchen sind
                     int box1 = grid.calculateBox(field1.getRow(), field1.getColumn());
                     int box2 = grid.calculateBox(field2.getRow(), field2.getColumn());
                     int box3 = grid.calculateBox(field3.getRow(), field3.getColumn());
@@ -77,7 +98,7 @@ public class ClaimingTripleRule extends AbstractClaimingRule {
                         Logger.debug("ClaimingTripleRule: Found claiming triple for candidate " + candidate +
                                 " in column " + col + " within box " + box1);
                         Field[] targetBox = grid.getNineBox(box1);
-                        // Nutze die geerbte Hilfsmethode zum Entfernen
+                        // Verwenden Sie die geerbte Hilfsmethode zum Entfernen
                         totalChangesMade += removeCandidateFromBox(targetBox, candidate, -1, col);
                         if (totalChangesMade > 0){
                             counter.addRuleCount(applied);

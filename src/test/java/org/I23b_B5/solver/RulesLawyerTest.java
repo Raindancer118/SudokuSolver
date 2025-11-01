@@ -16,42 +16,50 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 
 /**
- * Unit tests for the `RulesLawyer` class, which applies rules to solve Sudoku puzzles.
+ * Unit-Tests für die Klasse {@link RulesLawyer}.
+ *
+ * <p>Die Tests prüfen verschiedene Szenarien der Löse-Logik:
+ * - Der Fall, dass keine Regel eine Änderung vornimmt und das Rätsel damit ungelöst bleibt.
+ * - Der Fall, dass das Gitter während der Verarbeitung inkonsistent/fehlerhaft wird.
+ * - Validierungsfälle der Methode {@code checkSolved()} (Duplikate in Zeilen, Spalten, Boxen,
+ *   sowie noch leere Felder).</p>
  */
 public class RulesLawyerTest {
 
     /**
-     * Mocked Sudoku grid used for testing.
+     * Ein vorkonfiguriertes, gemocktes Grid für gemeinsame Tests.
+     * Das Hilfs-Utility liefert ein Grid mit minimalem Verhalten für Prüfungen.
      */
     private final Grid mGrid = RulesLawyerTestUtil.mockGrid();
 
     /**
-     * Mocked statistics collector.
+     * Gemocktes Stats-Objekt zur Überprüfung von Status- und Speicheraufrufen.
      */
     @Mock private Stats mStats;
 
     /**
-     * Mocked rule implementation.
+     * Gemocktes Regel-Interface; wird in einigen Tests als einzige Regel eingesetzt.
      */
     @Mock private IRule mRule;
 
     /**
-     * Mocked field representing a single Sudoku cell.
+     * Gemocktes Field, das einzelne Zellenwerte liefert.
      */
     @Mock private Field mField;
 
     /**
-     * List of rules to be applied during testing.
+     * Liste der anzuwendenden Regeln für die {@link RulesLawyer}-Instanz.
      */
     private ArrayList<IRule> rules;
 
     /**
-     * Instance of `RulesLawyer` under test.
+     * Die zu testende {@link RulesLawyer}-Instanz.
      */
     private RulesLawyer mRulesLawyer;
 
     /**
-     * Sets up the test environment by initializing mocks and creating a `RulesLawyer` instance.
+     * Initialisiert Mockito-Mocks und erstellt eine {@link RulesLawyer}-Instanz
+     * mit einer Regelliste, dem gemockten Grid und dem gemockten Stats-Objekt.
      */
     @BeforeEach
     public void setUp() {
@@ -62,7 +70,17 @@ public class RulesLawyerTest {
     }
 
     /**
-     * Tests the behavior of the `solve` method when the puzzle cannot be solved and remains unsolved.
+     * Testet das Verhalten, wenn keine Regel Änderungen vornimmt und das Puzzle
+     * somit "feststeckt" und ungelöst bleibt.
+     * <p>
+     * Erwartetes Verhalten:
+     * - {@code setStatus(0)} auf dem Grid aufgerufen
+     * - {@code recordStatus("nicht gelöst")} auf Stats aufgerufen
+     * - {@code saveSudoku(...)} genau einmal aufgerufen (Grid wird gespeichert)
+     * <p>
+     * Hinweise zur Mock-Konfiguration:
+     * - Die einzelne Regel gibt 0 Änderungen zurück.
+     * - Grid liefert nur Felder mit Wert 0 (leere Felder) für Zeile/Spalte/Box.
      */
     @Test
     public void testSolving_StuckUnsolved() {
@@ -85,11 +103,21 @@ public class RulesLawyerTest {
 
         verify(stuckGrid).setStatus(0);
         verify(stuckStats).recordStatus("nicht gelöst");
-        verify(stuckStats, times(1)).saveSudoku(anyString()); // unsolved → not saved
+        verify(stuckStats, times(1)).saveSudoku(anyString());
     }
 
     /**
-     * Tests the behavior of the `solve` method when the puzzle becomes invalid during solving.
+     * Testet das Verhalten, wenn während des Lösungsprozesses ein inkonsistenter
+     * Zustand (z. B. Duplikat) erkannt wird und das Puzzle als fehlerhaft gilt.
+     * <p>
+     * Erwartetes Verhalten:
+     * - {@code setStatus(2)} auf dem Grid aufgerufen
+     * - {@code recordStatus("fehlerhaft")} auf Stats aufgerufen
+     * - {@code saveSudoku(...)} genau einmal aufgerufen
+     * <p>
+     * Hinweise zur Mock-Konfiguration:
+     * - Ein Field gibt den Wert 5 zurück und wird in einer Zeile zweimal verwendet,
+     *   was eine Duplikat-Erkennung auslösen soll.
      */
     @Test
     public void testSolving_FindsInvalidState() {
@@ -107,11 +135,15 @@ public class RulesLawyerTest {
 
         verify(invalidGrid).setStatus(2);
         verify(invalidStats).recordStatus("fehlerhaft");
-        verify(invalidStats, times(1)).saveSudoku(anyString()); // invalid → saved
+        verify(invalidStats, times(1)).saveSudoku(anyString());
     }
 
     /**
-     * Tests the `checkSolved` method for detecting an invalid row with duplicate values.
+     * Prüft {@link RulesLawyer#checkSolved()} auf Erkennung eines Duplikats in einer Zeile.
+     * <p>
+     * Testaufbau:
+     * - Zwei Felder mit dem gleichen Wert (5) in derselben Zeile.
+     * Erwartetes Resultat: Rückgabewert 2 (fehlerhaft).
      */
     @Test
     public void testCheckSolved_InvalidRow() {
@@ -124,7 +156,11 @@ public class RulesLawyerTest {
     }
 
     /**
-     * Tests the `checkSolved` method for detecting an invalid column with duplicate values.
+     * Prüft {@link RulesLawyer#checkSolved()} auf Erkennung eines Duplikats in einer Spalte.
+     * <p>
+     * Testaufbau:
+     * - Die Zeilen liefern gültige Werte, die Spalte 0 enthält zwei gleiche Werte (7).
+     * Erwartetes Resultat: Rückgabewert 2 (fehlerhaft).
      */
     @Test
     public void testCheckSolved_InvalidColumn() {
@@ -143,7 +179,11 @@ public class RulesLawyerTest {
     }
 
     /**
-     * Tests the `checkSolved` method for detecting an invalid 3x3 box with duplicate values.
+     * Prüft {@link RulesLawyer#checkSolved()} auf Erkennung eines Duplikats in einem 3x3-Block.
+     * <p>
+     * Testaufbau:
+     * - Zeilen und Spalten sind jeweils gültig; Box 0 enthält zwei gleiche Werte (3).
+     * Erwartetes Resultat: Rückgabewert 2 (fehlerhaft).
      */
     @Test
     public void testCheckSolved_InvalidBox() {
@@ -163,7 +203,12 @@ public class RulesLawyerTest {
     }
 
     /**
-     * Tests the `checkSolved` method for detecting an unsolved puzzle with empty fields.
+     * Prüft {@link RulesLawyer#checkSolved()} auf Erkennung eines unvollständigen (noch leere Felder)
+     * aber ansonsten konfliktfreien Gitters.
+     * <p>
+     * Testaufbau:
+     * - Ein Feld mit Wert 1 und ein leeres Feld (Wert 0) in den Zeilen/Spalten/Boxen.
+     * Erwartetes Resultat: Rückgabewert 0 (nicht gelöst, leere Felder vorhanden).
      */
     @Test
     public void testCheckSolved_Unsolved() {

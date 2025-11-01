@@ -18,9 +18,15 @@ import java.util.Set;
  * genau drei gemeinsame Kandidaten enthalten. Diese drei Kandidaten können dann aus allen anderen Feldern
  * der Gruppe entfernt werden, da sie sicher in diesen drei Feldern vorkommen müssen.
  *
- * <p>Beispiel: Wenn drei Felder innerhalb einer Zeile die Kandidaten {1, 5}, {5, 8} und {1, 8}
- * enthalten, ergibt ihre Vereinigungsmenge {1, 5, 8}. Diese Werte können aus den übrigen
- * Feldern der Zeile gelöscht werden.
+ * <p>Die Klasse wird über das {@link IRule}-Interface vom Regel-Controller {@code RulesLawyer}
+ * aufgerufen und arbeitet direkt auf dem {@link Grid} und dessen {@link Field}-Objekten.
+ * Über das übergebene {@link Stats}-Objekt wird die Anzahl der Regelanwendungen an das Statistikmodul
+ * weitergegeben. Der {@link Logger} dokumentiert alle Regel- und Methodenaufrufe,
+ * um den Lösungsprozess nachvollziehbar zu machen.
+ *
+ * <p>Nach der ersten erfolgreichen Anwendung wird die Regel abgebrochen,
+ * sodass das Regelwerk erneut von oben beginnt. Dies sorgt dafür,
+ * dass das Gitter konsistent bleibt, bevor komplexere Regeln aktiv werden.
  *
  * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
  * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
@@ -51,6 +57,7 @@ public class NakedTripleRule implements IRule {
         // Prüfe alle 9 Zeilen
         for (int i = 0; i < 9; i++) {
             totalChangesMade += findNakedTriplesInGroup(grid.getRow(i), counter);
+            // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
             if(totalChangesMade > 0) {
                 return totalChangesMade;
             }
@@ -59,6 +66,7 @@ public class NakedTripleRule implements IRule {
         // Prüfe alle 9 Spalten
         for (int i = 0; i < 9; i++) {
             totalChangesMade += findNakedTriplesInGroup(grid.getColumn(i), counter);
+            // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
             if(totalChangesMade > 0) {
                 return totalChangesMade;
             }
@@ -69,13 +77,16 @@ public class NakedTripleRule implements IRule {
             for (int col = 0; col < 9; col += 3) {
                 int blockIndex = grid.calculateBox(row, col);
                 totalChangesMade += findNakedTriplesInGroup(grid.getNineBox(blockIndex), counter);
+                // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
                 if(totalChangesMade > 0) {
                     return totalChangesMade;
                 }
             }
         }
 
-        return totalChangesMade; // Gib die Gesamtzahl der Änderungen zurück.
+        // Regel beenden bei nicht erfolgreicher Prüfung
+        counter.addRuleCount(0);
+        return totalChangesMade;
     }
 
     private int findNakedTriplesInGroup(Field[] group, Stats counter) {
@@ -116,7 +127,7 @@ public class NakedTripleRule implements IRule {
         for (int i = 0; i < potentialTripleFields.size(); i++) {
             for (int j = i + 1; j < potentialTripleFields.size(); j++) {
                 for (int k = j + 1; k < potentialTripleFields.size(); k++) {
-                    applied++;
+                    applied++; // Regel anwenden hochzählen
                     Field field1 = potentialTripleFields.get(i);
                     Field field2 = potentialTripleFields.get(j);
                     Field field3 = potentialTripleFields.get(k);
@@ -129,7 +140,7 @@ public class NakedTripleRule implements IRule {
                     // Prüfe, ob die Vereinigungsmenge exakt drei Kandidaten hat.
                     if (unionCandidates.size() == 3) {
                         // Ein Naked Triple gefunden.
-                        Set<Integer> tripleValues = unionCandidates; // Enthält die drei Kandidaten (z. B. {2, 5, 7})
+                        Set<Integer> tripleValues = unionCandidates; // Enthält die drei Kandidaten
 
                         // Eliminiere die Kandidaten des Triples aus allen anderen Feldern in der Gruppe.
                         for (Field fieldToClean : group) {
@@ -143,6 +154,7 @@ public class NakedTripleRule implements IRule {
                                 }
                             }
                         }
+                        // Methode beenden bei erfolgreicher Prüfung und Entfernung von Kandidaten
                         if (changesInGroup > 0) {
                             counter.addRuleCount(applied);
                             return changesInGroup;
@@ -151,7 +163,8 @@ public class NakedTripleRule implements IRule {
                 }
             }
         }
+        // Regelanwendungen addieren und Menge der entfernten Kandidaten zurückgeben bei nicht erfolgreicher Prüfung
         counter.addRuleCount(applied);
-        return changesInGroup; // Gib die Anzahl der Änderungen in dieser Gruppe zurück
+        return changesInGroup;
     }
 }

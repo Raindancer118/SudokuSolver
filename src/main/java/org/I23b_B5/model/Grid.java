@@ -138,8 +138,7 @@ public class Grid {
                 index++;
             }
         }
-
-        return outputNineBox;
+    return outputNineBox;
     }
 
     /**

@@ -77,12 +77,12 @@ public class InteracterTest {
         // Mocke das Verhalten für alle erwarteten Aufrufe
         when(statsMock.formatSummary()).thenReturn("Statistik-Zusammenfassung");
         List<Grid> gridList = List.of(gridMock1);
-        when(formatterMock.getInput(Paths.get("a.in"))).thenReturn(gridList); // Annahme: Formatter gibt List<Grid> zurück
+        when(formatterMock.getInput(Paths.get("a.in"), statsMock)).thenReturn(gridList); // Annahme: Formatter gibt List<Grid> zurück
 
         interacter.startInteractiveLoop();
         // Verifizierungen
         verify(statsMock, times(1)).formatSummary();
-        verify(formatterMock, times(1)).getInput(Paths.get("a.in"));
+        verify(formatterMock, times(1)).getInput(Paths.get("a.in"), statsMock);
 
         verify(statsMock, times(1)).saveSudoku(anyString()); // Wird vom echten RulesLawyer gerufen
         verify(formatterMock, times(1)).writeOutput("b.out", statsMock);
@@ -95,11 +95,11 @@ public class InteracterTest {
         final String inputPathStr = "sudoku.in";
         final String outputPathStr = "output.out";
         List<Grid> returnedGrids = List.of(gridMock1, gridMock2); // Zwei Grids
-        when(formatterMock.getInput(any(Path.class))).thenReturn(returnedGrids);
+        when(formatterMock.getInput(any(Path.class), eq(statsMock))).thenReturn(returnedGrids);
 
         interacter.handleCommand("solve " + inputPathStr + " " + outputPathStr);
         // Input gerufen?
-        verify(formatterMock, times(1)).getInput(any(Path.class));
+        verify(formatterMock, times(1)).getInput(any(Path.class), eq(statsMock));
         // Wurden die Ergebnisse gespeichert (von den echten RulesLawyern)?
         verify(statsMock, times(2)).saveSudoku(anyString());
         verify(statsMock, times(2)).recordStatus(anyString());
@@ -128,9 +128,9 @@ public class InteracterTest {
     public void testHandleCommand_Solve_EmptyFile() {
         final String inputPathStr = "empty.in";
         final String outputPathStr = "output.out";
-        when(formatterMock.getInput(any(Path.class))).thenReturn(new ArrayList<Grid>());
+        when(formatterMock.getInput(any(Path.class), eq(statsMock))).thenReturn(new ArrayList<Grid>());
         interacter.handleCommand("solve " + inputPathStr + " " + outputPathStr);
-        verify(formatterMock, times(1)).getInput(any(Path.class));
+        verify(formatterMock, times(1)).getInput(any(Path.class), eq(statsMock));
         // Da die Schleife leer ist, wird nie ein RulesLawyer erstellt oder solve gerufen.
 
         verify(statsMock, never()).saveSudoku(anyString());

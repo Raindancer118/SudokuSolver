@@ -10,14 +10,22 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Unit tests for the `IO` class, which provides methods for file input and output operations.
- * This test class verifies the functionality of the `writeFile` and `readFile` methods.
+ * Unittests für die Hilfsklasse `IO`.
+ *
+ * <p>Diese Tests überprüfen die grundlegenden Datei-Ein\/Ausgabe-Operationen:
+ * - `writeFile` erzeugt Dateien und schreibt Inhalte
+ * - `readFile` liest Dateien zeilenweise ein</p>
+ *
+ * Hinweise:
+ * - Tests benutzen reale temporäre Dateien im Projektverzeichnis; Dateien werden
+ *   von den Tests erzeugt und sollten nach Testlauf entfernt werden.
+ * - Logging erfolgt über {@link org.I23b_B5.cli.Logger} und dient der Fehlersuche.
  */
 public class IOTest {
 
     /**
-     * Sets up the test environment before each test method is executed.
-     * Currently, this method does not perform any setup operations.
+     * Vorbereitende Methode, ausgeführt vor jedem Test.
+     * Aktuell keine globale Initialisierung notwendig; Platzhalter für spätere Setups.
      */
     @BeforeEach
     public void setup() {
@@ -25,12 +33,18 @@ public class IOTest {
     }
 
     // ---------------------------------------------------
-    // Tests for Output Methods
+    // Tests: Ausgabe (writeFile)
     // ---------------------------------------------------
 
     /**
-     * Tests if the `writeFile` method creates a file at the specified path.
-     * Verifies that the file exists after the method is called.
+     * Prüft, ob `writeFile` eine Datei am angegebenen Pfad anlegt.
+     *
+     * Verhalten:
+     * - Erzeugt eine Datei `test.out` mit dem Inhalt "Test".
+     * - Erwartung: Die Datei existiert nach dem Aufruf.
+     *
+     * Nebenwirkungen:
+     * - Schreibzugriff auf das Dateisystem.
      */
     @Test
     public void testCreateFile() {
@@ -38,14 +52,20 @@ public class IOTest {
         IO io = new IO();
         Path path = Path.of("test.out");
         Logger.debug("Writing test file...");
-        io.writeFile("Test", path); // Writes data to file to create the file
+        io.writeFile("Test", path); // schreibt die Datei
         Logger.debug("Checking if test file exists...");
-        assertTrue(java.nio.file.Files.exists(path)); // Checks if file exists
+        assertTrue(java.nio.file.Files.exists(path)); // Datei muss existieren
     }
 
     /**
-     * Tests if the `writeFile` method writes the correct content to the file.
-     * Verifies that the content of the file matches the expected data.
+     * Prüft, ob `writeFile` den erwarteten Text korrekt in die Datei schreibt.
+     *
+     * Ablauf:
+     * - Schreibt `testData` in `test.out`.
+     * - Liest die Datei anschließend mit `Files.readString` und vergleicht Inhalte.
+     *
+     * Nebenwirkungen:
+     * - Schreib- und Lesezugriff auf das Dateisystem.
      */
     @Test
     public void testWrittenFileContent() {
@@ -71,8 +91,15 @@ public class IOTest {
     }
 
     /**
-     * Verifies that the `writeFile` method handles null data gracefully.
-     * Ensures that no file is created and an error is logged.
+     * Überprüft, dass `writeFile` im Falle von `null`-Daten nicht stillschweigend
+     * eine Datei mit Inhalt erstellt.
+     *
+     * Erwartung:
+     * - Nach Aufruf von `writeFile(null, path)` existiert `nullData.out` nicht.
+     *
+     * Hinweis:
+     * - Je nach Implementierung kann ein NPE auftreten; der Test fängt Exceptions
+     *   und prüft letztlich nur das Nichtvorhandensein der Datei.
      */
     @Test
     public void writeFileHandlesNullData() {
@@ -88,12 +115,15 @@ public class IOTest {
     }
 
     // ---------------------------------------------------
-    // Tests for Input Methods
+    // Tests: Eingabe (readFile)
     // ---------------------------------------------------
 
     /**
-     * Tests if the `readFile` method reads the content of a file correctly.
-     * Verifies that the data read from the file matches the expected data.
+     * Prüft, dass `readFile` den Inhalt einer Datei korrekt zeilenweise liefert.
+     *
+     * Ablauf:
+     * - Erstellt `test.in` mit einer einzigen Zeile.
+     * - Ruft `readFile` auf und vergleicht die erste gelesene Zeile mit der Erwartung.
      */
     @Test
     public void testReadFile() {
@@ -115,8 +145,10 @@ public class IOTest {
     }
 
     /**
-     * Verifies that the `readFile` method handles non-existent files gracefully.
-     * Ensures that an empty list is returned and an error is logged.
+     * Prüft das Fehlverhalten von `readFile` für nicht existierende Dateien.
+     *
+     * Erwartung:
+     * - `readFile` gibt eine leere Liste zurück und wirft keine Exception.
      */
     @Test
     public void readFileHandlesNonExistentFile() {
