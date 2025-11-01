@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 
 /**
- * Die Klasse PointingRule.
+ * Die abstrakte Klasse PointingRule.
  * Unterstützende Methoden für pointingTripleRule und pointingPairRule.
  */
 abstract public class PointingRule implements IRule {
