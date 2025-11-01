@@ -155,7 +155,7 @@ public class Formatter {
                 stats.recordFailedPuzzle();
             }
         }
-        Logger.info("Formatter: getInput: Read" + returnGrids.size() + " Sudokus from file.");
+        Logger.info("Formatter: getInput: Read " + returnGrids.size() + " Sudokus from file.");
         Logger.debug("");
         return returnGrids;
     }
