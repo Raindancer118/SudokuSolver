@@ -127,6 +127,7 @@ classDiagram
 
     Interacter --> Formatter : nutzt
     Interacter --> Stats : nutzt
+    Interacter --> RulesLawyer : nutzt
     Formatter --> IO : nutzt
     Formatter --> Grid : formatiert zu/von
     Formatter --> Stats : nutzt
@@ -135,8 +136,11 @@ classDiagram
     IRule <|-- BasicEliminationRule : implementiert
     IRule <|-- TwinPairRule : implementiert
     IRule <|-- PointingRule : implementiert
+    IRule <|-- AbstractClaimingRule : implementiert
     PointingRule <|-- PointingTriplesRule : erbt
     PointingRule <|-- PointingPairsRule : erbt
+    AbstractClaimingRule <|-- ClaimingTripleRule : erbt
+    AbstractClaimingRule <|-- ClaimingPairRule : erbt
     Grid "1" *-- "81" Field : besteht aus
     BasicEliminationRule ..> Grid : nutzt
     BasicEliminationRule ..> Field : nutzt
@@ -172,4 +176,7 @@ classDiagram
     style PointingRule fill:#6c3483, stroke:#000
     style PointingTriplesRule fill:#2c3e50, stroke:#000
     style PointingPairsRule fill:#2c3e50, stroke:#000    
+    style AbstractClaimingRule fill:#6c3483, stroke:#000
+    style ClaimingTripleRule fill:#2c3e50, stroke:#000 
+    style ClaimingPairRule fill:#2c3e50, stroke:#000 
     ```
