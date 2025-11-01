@@ -10,12 +10,18 @@ import org.I23b_B5.model.Stats;
  * implementiert dieses Interface, um eine bestimmte Logik zur Lösung oder Vereinfachung
  * eines Sudoku Rätsels vorzugeben.
  *
- * <p>Eine Regel durchsucht dabei das Sudoku-Gitter nach Mustern oder speziellen Situationen
- * und führt Änderungen an der Liste der Kandidaten der Felder durch, indem es ausgeschlossene Kandidaten
- * aus der Liste aller in einem Feld möglichen Kandidaten entfernt.
+ * <p>Eine Regel durchsucht dabei das {@link Grid}-Objekt nach Mustern oder speziellen Situationen
+ * und führt Änderungen an der Liste der Kandidaten der {@link org.I23b_B5.model.Field}-Objekte durch,
+ * indem sie ausgeschlossene Kandidaten entfernt.
  *
- * <p>Das Interface folgt dem Prinzip der **Abstraktion**, da es nur vorgibt,
- * <em>dass</em> eine Regel angewendet werden kann, aber nicht <em>wie</em> genau sie das tut.
+ * <p>Die Klasse wird über das {@link IRule}-Interface vom Regel-Controller {@code RulesLawyer}
+ * aufgerufen und arbeitet direkt auf dem {@link Grid} und dessen {@link org.I23b_B5.model.Field}-Objekten.
+ * Über das übergebene {@link Stats}-Objekt wird die Anzahl der Regelanwendungen an das Statistikmodul
+ * weitergegeben. Der {@link org.I23b_B5.cli.Logger} dokumentiert alle Regel- und Methodenaufrufe,
+ * um den Lösungsprozess nachvollziehbar zu machen.
+ *
+ * <p>Das Interface folgt dem Prinzip der Abstraktion, da es nur vorgibt,
+ * dass eine Regel angewendet werden kann, aber nicht wie genau sie das tut.
  * So können beliebig viele verschiedene Sudoku-Regeln auf die gleiche Weise eingebunden werden.
  */
 
@@ -28,6 +34,7 @@ public interface IRule {
      * und löscht die entsprechenden Kandidaten.
      *
      * @param grid das Sudoku-Gitter, auf das die Regel angewendet werden soll
+     * @param counter das Zählobjekt für die Regelanwendungen
      * @return die Anzahl der vorgenommenen Änderungen
      */
     int apply (Grid grid, Stats counter);
