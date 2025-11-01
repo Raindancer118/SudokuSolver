@@ -6,25 +6,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Collects statistics during the solving run.
- * This class stores rule applications, solving status, and
- * the final result strings for output.
+ * Sammelt Statistiken während des Lösungslaufs.
+ * Diese Klasse speichert Regelanwendungen, Lösungsstatus und die endgültigen Ergebniszeichenfolgen für die Ausgabe.
  */
 public class Stats {
-    /** The total count of rule applications across all solved puzzles. */
+    /** Die Gesamtzahl der Regelanwendungen für alle gelösten Rätsel. */
     private int rulesCount;
-    /** The number of puzzles that were successfully solved. */
+    /** Die Anzahl der erfolgreich gelösten Rätsel. */
     private int solvedPuzzles;
-    /** The number of puzzles that the solver could not solve. */
+    /** Die Anzahl der Rätsel, die der Löser nicht lösen konnte. */
     private int notSolvedPuzzles;
-    /** The number of puzzles that led to an error or an invalid state. */
+    /** Die Anzahl der Rätsel, die zu einem Fehler oder einem ungültigen Zustand geführt haben. */
     private int failedPuzzles;
-    /** A list to store the final output strings for each processed puzzle. */
+    /** Eine Liste zum Speichern der endgültigen Ausgabestrings für jedes verarbeitete Rätsel. */
     private List<String> solvedPuzzleStrings;
 
     /**
-     * Constructor for the Stats class. Initializes all counters to zero
-     * and prepares the list for storing results.
+     * Konstruktor für die Klasse „Stats“.
+     * Initialisiert alle Zähler auf Null und bereitet die Liste für die Speicherung der Ergebnisse vor.
      */
     public Stats() {
         Logger.methodCall("------ Stats-Constructor () ------");
@@ -33,15 +32,15 @@ public class Stats {
         this.notSolvedPuzzles = 0;
         this.failedPuzzles = 0;
 
-        // Initializes the list for storing puzzle result strings
+        // Initialisiert die Liste zum Speichern der Puzzle-Ergebniszeichenfolgen.
         this.solvedPuzzleStrings = new ArrayList<>();
     }
 
 
     /**
-     * Stores the string output of a processed Sudoku puzzle in the internal list.
+     * Speichert die Zeichenfolgenausgabe eines verarbeiteten Sudoku-Rätsels in der internen Liste.
      *
-     * @param resultLine The result line (including status and solution/input) to be stored.
+     * @param resultLine Die zu speichernde Ergebniszeile (einschließlich Status und Lösung/Eingabe).
      */
     public void saveSudoku(String resultLine) {
         Logger.methodCall("------ Stats: saveSudoku() ------");
@@ -49,9 +48,9 @@ public class Stats {
     }
 
     /**
-     * Adds the number of rule applications performed while processing a Sudoku puzzle.
+     * Fügt die Anzahl der Regelanwendungen hinzu, die während der Bearbeitung eines Sudoku-Rätsels durchgeführt wurden.
      *
-     * @param count The number of rule applications to add to the total count.
+     * @param count Die Anzahl der Regelanwendungen, die zur Gesamtzahl hinzugefügt werden sollen.
      */
     public void addRuleCount(int count) {
         Logger.frequentMethodCall("------ Stats: addRuleCount() ------");
@@ -59,7 +58,7 @@ public class Stats {
     }
 
     /**
-     * Increments the counter for successfully solved puzzles by one.
+     * Erhöht den Zähler für erfolgreich gelöste Rätsel um eins.
      */
     public void recordSolvedPuzzle() {
         Logger.methodCall("------ Stats: recordSolvedPuzzle() ------");
@@ -67,7 +66,7 @@ public class Stats {
     }
 
     /**
-     * Increments the counter for puzzles that the solver could not solve.
+     * Erhöht den Zähler für Rätsel, die der Löser nicht lösen konnte.
      */
     public void recordNotSolvedPuzzle() {
         Logger.methodCall("------ Stats: recordNotSolvedPuzzle() ------");
@@ -75,7 +74,7 @@ public class Stats {
     }
 
     /**
-     * Increments the counter for puzzles that led to an error or an invalid state.
+     * Erhöht den Zähler für Rätsel, die zu einem Fehler oder einem ungültigen Zustand geführt haben.
      */
     public void recordFailedPuzzle() {
         Logger.methodCall("------ Stats: recordFailedPuzzle() ------");
@@ -83,17 +82,18 @@ public class Stats {
     }
 
     /**
-     * Helper method. Takes a status string and calls the correct recording method based on it.
+     * Hilfsmethode.
+     * Nimmt eine Statuszeichenfolge entgegen und ruft basierend darauf die richtige Aufzeichnungsmethode auf.
      *
-     * @param statusString The status string (e.g., "gelöst", "nicht gelöst", "fehlerhaft") to record.
+     * @param statusString Der Statusstring (z. B. „gelöst“, „ungelöst“, „fehlerhaft“), der aufgezeichnet werden soll.
      */
     public void recordStatus(String statusString) {
         Logger.methodCall("------ Stats: recordStatus() ------");
-        // Ensures that the string is not null to avoid errors
+        // Stellt sicher, dass die Zeichenfolge nicht null ist, um Fehler zu vermeiden.
         if (statusString == null) {
             return;
         }
-        // Uses string comparison
+        // Verwendet string comparison
         switch (statusString) {
             case "gelöst":
                 recordSolvedPuzzle();
@@ -108,8 +108,8 @@ public class Stats {
     }
 
     /**
-     * Returns the list of stored Sudoku output strings.
-     * @return A {@code List<String>} containing the result lines of all processed Sudokus.
+     * Gibt die Liste der gespeicherten Sudoku-Ausgabestrings zurück.
+     * @return Ein {@code List<String>} der die Ergebniszeilen aller bearbeiteten Sudokus enthält.
      */
     public List<String> getSudokus() {
         Logger.methodCall("------ Stats: getSudokus() ------");
@@ -117,9 +117,9 @@ public class Stats {
     }
 
     /**
-     * Returns the total count of rule applications.
+     * Gibt die Gesamtzahl der Regelanwendungen zurück.
      *
-     * @return The value of {@code rulesCount}.
+     * @return Den Wert von {@code rulesCount}.
      */
     public int getRulesCount() {
         Logger.methodCall("------ Stats: getRulesCount() ------");
@@ -127,9 +127,9 @@ public class Stats {
     }
 
     /**
-     * Returns the count of successfully solved puzzles.
+     * Gibt die Anzahl der erfolgreich gelösten Rätsel zurück.
      *
-     * @return The value of {@code solvedPuzzles}.
+     * @return Den Wert von {@code solvedPuzzles}.
      */
     public int getSolvedPuzzles() {
         Logger.methodCall("------ Stats: getSolvedPuzzles() ------");
@@ -138,9 +138,9 @@ public class Stats {
 
 
     /**
-     * Returns the count of not solved puzzles.
+     * Gibt die Anzahl der ungelösten Rätsel zurück.
      *
-     * @return The number of puzzles the solver could not complete.
+     * @return Die Anzahl der Rätsel, die der Löser nicht lösen konnte.
      */
     public int getNotSolvedPuzzles() {
         Logger.methodCall("------ Stats: getNotSolvedPuzzles() ------");
@@ -149,9 +149,9 @@ public class Stats {
 
 
     /**
-     * Returns the count of failed puzzles.
+     * Gibt die Anzahl der fehlgeschlagenen Rätsel zurück.
      *
-     * @return The number of puzzles that failed or entered an invalid state.
+     * @return Die Anzahl der Puzzles, die fehlgeschlagen sind oder in einen ungültigen Zustand geraten sind.
      */
     public int getFailedPuzzles() {
         Logger.methodCall("------ Stats: getFailedPuzzles() ------");
@@ -160,9 +160,9 @@ public class Stats {
 
 
     /**
-     * Returns the total number of processed puzzles.
+     * Gibt die Gesamtzahl der bearbeiteten Rätsel zurück.
      *
-     * @return The total count of puzzles, based on the size of the result string list.
+     * @return Die Gesamtzahl der Rätsel, basierend auf der Größe der Ergebnis Liste.
      */
     public int getTotalPuzzles() {
         Logger.methodCall("------ Stats: getTotalPuzzles() ------");
@@ -170,13 +170,13 @@ public class Stats {
     }
 
     /**
-     * Formats the collected statistics into a summary string suitable for console output.
+     * Formatiert die gesammelten Statistiken zu einer für die Konsolenausgabe geeigneten Zusammenfassungszeichenfolge.
      *
-     * @return A multi-line string summarizing the solving results.
+     * @return Eine mehrzeilige Zeichenfolge, die die Lösungsergebnisse zusammenfasst.
      */
     public String formatSummary() {
         Logger.methodCall("------ Stats: formatSummary() ------");
-        // The total number of puzzles is based on the number of stored strings
+        // Die Gesamtzahl der Rätsel basiert auf der Anzahl der gespeicherten Zeichenfolgen.
         int totalPuzzles = this.solvedPuzzleStrings.size();
         return String.join("\n",
                 String.format("%d Sudokus", totalPuzzles),
