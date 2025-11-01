@@ -116,7 +116,7 @@ public class FormatterTest {
         String expectedSudoku = "030000000000195000008000060800060000400800001000020000060000280000419005000000070";
         String expectedNumber = "0001";
         when(mIO.readFile(testIn)).thenReturn(new ArrayList<>(List.of(testInText)));
-        mFormatter.getInput(this.testIn);
+        mFormatter.getInput(this.testIn, mStats);
         Logger.debug("FormatterTest: Comparing formatted output with expected output.");
         assertEquals(expectedSudoku, mFormatter.getSudoku());
         assertEquals(expectedNumber, mFormatter.getNumber());

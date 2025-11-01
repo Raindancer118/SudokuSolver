@@ -142,7 +142,7 @@ public class Interacter {
      */
     public void processSolveCommand(String inputPath, String outputPath) {
         // Input: Formatter analysiert die Datei
-        List<Grid> puzzles = formatter.getInput(Paths.get(inputPath)); //
+        List<Grid> puzzles = formatter.getInput(Paths.get(inputPath), stats); //
 
         // Loop: Durchläuft die Gitter
         for (Grid grid : puzzles) {

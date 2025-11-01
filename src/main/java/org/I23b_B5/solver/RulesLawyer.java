@@ -7,13 +7,25 @@ import org.I23b_B5.model.Stats;
 
 import java.util.ArrayList;
 
+/**
+ * Die Klasse `RulesLawyer` implementiert die Logik zur Lösung eines Sudoku-Rätsels
+ * unter Anwendung einer Liste von Regeln. Sie verwaltet den Zustand des Gitters,
+ * zeichnet Statistiken auf und überprüft, ob das Sudoku gelöst ist.
+ */
 public class RulesLawyer {
 
-    private final ArrayList<IRule> rules;
-    private final Grid grid;
-    private final Stats stats;
-    private int runs;
+    private final ArrayList<IRule> rules; // Liste der anzuwendenden Regeln
+    private final Grid grid; // Das Sudoku-Gitter
+    private final Stats stats; // Statistiken zur Lösung
+    private int runs; // Anzahl der Durchläufe
 
+    /**
+     * Konstruktor für die Klasse `RulesLawyer`.
+     *
+     * @param rules Die Liste der Regeln, die auf das Sudoku angewendet werden sollen.
+     * @param grid  Das Sudoku-Gitter, das gelöst werden soll.
+     * @param stats Ein Objekt zur Aufzeichnung von Statistiken.
+     */
     public RulesLawyer(ArrayList<IRule> rules, Grid grid, Stats stats) {
         Logger.methodCall("------ RulesLawyer-Constructor (ArrayList<IRule> rules, Grid grid, Stats stats) ------");
         this.rules = rules;
@@ -21,12 +33,16 @@ public class RulesLawyer {
         this.stats = stats;
     }
 
+    /**
+     * Führt den Lösungsprozess für das Sudoku aus. Wendet die Regeln iterativ an,
+     * bis das Sudoku gelöst, fehlerhaft oder keine weiteren Änderungen möglich sind.
+     */
     public void solve() {
         Logger.methodCall("------ RulesLawyer: solve() ------");
-        final int MAX_RUNS = 100; // Sicherheitsnetz
+        final int MAX_RUNS = 100; // Sicherheitsnetz für maximale Durchläufe
         int runs = 0;
 
-        if ( grid == null || grid.getStatus() == "fehlerhaft" ) {
+        if (grid == null || grid.getStatus() == "fehlerhaft") {
             stats.recordStatus("fehlerhaft");
             return;
         }
@@ -60,7 +76,7 @@ public class RulesLawyer {
                     Logger.debug("RulesLawyer: Sudoku is solved.");
                     grid.setStatus(1);
                     stats.recordStatus("gelöst");
-                } else if ( checkSolved() == 2 ) {
+                } else if (checkSolved() == 2) {
                     Logger.debug("RulesLawyer: Sudoku became invalid. Aborting.");
                     grid.setStatus(2);
                     stats.recordStatus("fehlerhaft");
@@ -75,6 +91,12 @@ public class RulesLawyer {
         }
     }
 
+    /**
+     * Überprüft, ob das Sudoku gelöst, fehlerhaft oder unvollständig ist.
+     *
+     * @return 1, wenn das Sudoku gelöst ist; 2, wenn es fehlerhaft ist;
+     *         0, wenn es unvollständig ist.
+     */
     public int checkSolved() {
         Logger.methodCall("------ RulesLawyer: checkSolved() ------");
 
@@ -89,7 +111,10 @@ public class RulesLawyer {
                 for (Field f : row) {
                     if (f == null) continue;
                     int v = f.getValue();
-                    if (v == 0) { hasEmpty = true; continue; }
+                    if (v == 0) {
+                        hasEmpty = true;
+                        continue;
+                    }
                     if (v < 0 || v > 9) {
                         Logger.debug("Invalid value detected in row " + i + ": " + v);
                         return 2;
@@ -107,7 +132,10 @@ public class RulesLawyer {
                 for (Field f : col) {
                     if (f == null) continue;
                     int v = f.getValue();
-                    if (v == 0) { hasEmpty = true; continue; }
+                    if (v == 0) {
+                        hasEmpty = true;
+                        continue;
+                    }
                     if (v < 0 || v > 9) {
                         Logger.debug("Invalid value detected in column " + i + ": " + v);
                         return 2;
@@ -129,7 +157,10 @@ public class RulesLawyer {
             for (Field f : nine) {
                 if (f == null) continue;
                 int v = f.getValue();
-                if (v == 0) { hasEmpty = true; continue; }
+                if (v == 0) {
+                    hasEmpty = true;
+                    continue;
+                }
                 if (v < 0 || v > 9) {
                     Logger.debug("Invalid value detected in box " + box + ": " + v);
                     return 2;
@@ -151,6 +182,11 @@ public class RulesLawyer {
         }
     }
 
+    /**
+     * Gibt die Liste der Regeln zurück, die auf das Sudoku angewendet werden.
+     *
+     * @return Die Liste der Regeln.
+     */
     public ArrayList<IRule> getRules() {
         return this.rules;
     }

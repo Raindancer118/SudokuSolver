@@ -137,8 +137,6 @@ public class Grid {
                 index++;
             }
         }
-
-
     return outputNineBox;
     }
 
@@ -187,8 +185,6 @@ public class Grid {
                 break;
 
         }
-
-
     }
 
 
