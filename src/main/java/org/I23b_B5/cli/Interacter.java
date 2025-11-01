@@ -82,8 +82,8 @@ public class Interacter {
     public void startInteractiveLoop() {
         Logger.methodCall("------ Interacter: startInteractiveLoop() ------");
         // Zeigt eine Willkommensmeldung und die verfügbaren Befehle an.
-        out.println("Interacter: Sudoku-Löser. Verfügbare Befehle: 'solve <in> <out>', 'stats', 'exit'.");
         while (this.running) {
+            out.println("Interacter: Sudoku-Löser. Verfügbare Befehle: 'solve <in> <out>', 'stats', 'exit'.");
             out.print(GREEN);
             // Überprüft, ob neue Einträge verfügbar sind
             if (scanner.hasNextLine()) {
