@@ -79,9 +79,10 @@ public class App
 
     // Konfiguriert die Logger-Optionen für Debugging und Regel-/Methodenaufrufe.
     private static void setLoggerValues() {
-        Logger.setDebugMode(true);
+        Logger.setDebugMode(false);
         Logger.setLogRuleCalls(true);
         Logger.setLogMethodCalls(true);
         Logger.setLogFrequentMethodCalls(false);
+        Logger.setDoPrintGrid(false);
     }
 }

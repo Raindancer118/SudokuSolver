@@ -43,6 +43,7 @@ public class LoggerTest {
         Logger.setLogRuleCalls(true);
         Logger.setLogMethodCalls(true);
         Logger.setLogFrequentMethodCalls(false);
+        Logger.setDoPrintGrid(true);
     }
 
     /**
@@ -119,17 +120,13 @@ public class LoggerTest {
      * Erwartung: System.out und System.err bleiben leer.
      */
     @Test
-    public void testDebugModeOffSuppressesOutputs() {
-        Logger.setDebugMode(false);
+    public void testPrintGridOffSuppressesOutputs() {
+        Logger.setDoPrintGrid(false);
 
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));
         ByteArrayOutputStream errContent = new ByteArrayOutputStream();
         System.setErr(new PrintStream(errContent));
-
-        Logger.log("L");
-        Logger.info("I");
-        Logger.debug("D");
         Logger.printGrid("000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"); // 81 zeros
 
         assertEquals("", outContent.toString());

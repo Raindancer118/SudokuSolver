@@ -15,25 +15,30 @@ public class Logger {
 
     /**
      * Globale Kontrolle für Debug/Info/Log-Ausgaben.
-     * Wenn {@code false}, werden Aufrufe von {@link #log}, {@link #info}, {@link #debug}
+     * Wenn {@code false}, werden Aufrufe von {@link #debug}
      * und {@link #printGrid} stillgelegt.
      */
-    private static boolean debugMode = true;
+    private static boolean debugMode = false;
 
     /**
      * Wenn {@code true}, werden Regelaufrufe in {@link #ruleCall(String)} geloggt.
      */
-    private static boolean logRuleCalls = true;
+    private static boolean logRuleCalls = false;
 
     /**
      * Wenn {@code true}, werden Methodenaufrufe in {@link #methodCall(String)} geloggt.
      */
-    private static boolean logMethodCalls = true;
+    private static boolean logMethodCalls = false;
 
     /**
      * Wenn {@code true}, werden häufige Methodenaufrufe in {@link #frequentMethodCall(String)} geloggt.
      */
     private static boolean logFrequentMethodCalls = false;
+
+    /**
+     * Wenn {@code true}, wird das Sudoku-Grid in {@link #printGrid(String)} ausgegeben.
+     */
+    private static boolean doPrintGrid = false;
 
     /**
      * ANSI-Farbcode für helle blaue Hervorhebung in der Konsole.
@@ -61,7 +66,6 @@ public class Logger {
      * @param message die auszugebende Nachricht
      */
     public static void log(String message) {
-        if (!debugMode) return;
         System.out.println("[LOG] " + message);
     }
 
@@ -80,7 +84,6 @@ public class Logger {
      * @param message die Informationsnachricht
      */
     public static void info(String message) {
-        if (!debugMode) return;
         System.out.println("[INFO] " + message);
     }
 
@@ -148,21 +151,28 @@ public class Logger {
      *
      * @param logRuleCalls true, um {@link #ruleCall(String)} Ausgaben zu erlauben
      */
-    public static void setLogRuleCalls(boolean logRuleCalls) {Logger.logRuleCalls = logRuleCalls;}
+    public static void setLogRuleCalls(boolean logRuleCalls) {if (debugMode) Logger.logRuleCalls = logRuleCalls;}
 
     /**
      * Aktiviert oder deaktiviert das Logging von Methodenaufrufen.
      *
      * @param logMethodCalls true, um {@link #methodCall(String)} Ausgaben zu erlauben
      */
-    public static void setLogMethodCalls(boolean logMethodCalls) {Logger.logMethodCalls = logMethodCalls;}
+    public static void setLogMethodCalls(boolean logMethodCalls) {if (debugMode) Logger.logMethodCalls = logMethodCalls;}
 
     /**
      * Aktiviert oder deaktiviert das Logging häufiger Methodenaufrufe.
      *
      * @param logFrequentMethodCalls true, um {@link #frequentMethodCall(String)} Ausgaben zu erlauben
      */
-    public static void setLogFrequentMethodCalls(boolean logFrequentMethodCalls) {Logger.logFrequentMethodCalls = logFrequentMethodCalls;}
+    public static void setLogFrequentMethodCalls(boolean logFrequentMethodCalls) {if (debugMode) Logger.logFrequentMethodCalls = logFrequentMethodCalls;}
+
+    /**
+     * Aktiviert oder deaktiviert die Ausgabe des Sudoku-Boards.
+     *
+     * @param doPrintGrid true, um {@link #printGrid(String)} Ausgaben zu erlauben
+     */
+    public static void setDoPrintGrid(boolean doPrintGrid) {if (debugMode) Logger.doPrintGrid = doPrintGrid;}
 
     /**
      * Hilfsmethode zum hübschen Ausgeben eines 9x9 Sudoku-Boards aus einem
@@ -172,7 +182,7 @@ public class Logger {
      * @param raw ein String mit 81 Ziffern (Leerzeichen werden entfernt)
      */
     public static void printGrid(String raw) {
-        if (!debugMode) return;
+        if (!doPrintGrid) return;
         PrintStream out = System.out;
         if (raw == null) {
             Logger.error("Input is null");
