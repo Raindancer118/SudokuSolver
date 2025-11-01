@@ -19,11 +19,11 @@ import java.util.List;
  * Wenn ein Kandidat genau zwei Felder in dieser Liste hat, wird geprüft, ob sie sich in derselben Zeile oder Spalte befinden.
  * Falls ja, wird der Kandidat aus allen anderen Feldern dieser Zeile oder Spalte entfernt.
  * </p>
- <p>Übersicht des Algorithmus:</p>
+ * <p>Übersicht des Algorithmus:</p>
  *- Iteriere über alle 3x3-Boxen.
  *- Gruppiere die Felder nach Kandidaten (Map: Kandidat → Liste von Feldern).
  *- Wenn ein Kandidat genau in zwei Feldern vorkommt, prüfe, ob sie dieselbe Zeile oder Spalte teilen.
- *Wenn ja, entferne diesen Kandidaten aus allen anderen Feldern dieser Zeile oder Spalte.
+ * Wenn ja, entferne diesen Kandidaten aus allen anderen Feldern dieser Zeile oder Spalte.
  * @author Tobias Pusch
  */
 

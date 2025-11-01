@@ -12,13 +12,20 @@ import java.util.List;
 
 /**
  * Die Klasse PointingTripleRule.
+ * <p>
  * Wird ausgelöst, wenn drei Felder innerhalb derselben 3x3-Box (NineBox) denselben Kandidaten haben und sich in derselben Zeile oder Spalte befinden.
  * Sortiert die Felder jeder 3x3-Box in einer Map, wobei der Kandidat der Schlüssel
  * und die Liste der Felder der Wert ist.
  * Wenn ein Kandidat genau drei Felder in der Liste hat, wird überprüft,
  * ob diese Felder in derselben Zeile oder Spalte liegen.
  * Falls ja, wird der Kandidat aus allen anderen Feldern dieser Zeile oder Spalte entfernt.
- * @author Tobias Pusch
+ * </p>
+ * <p>Übersicht des Algorithmus:</p>
+ *- Iteriere über alle 3x3-Boxen.
+ *- Gruppiere die Felder nach Kandidaten (Map: Kandidat → Liste von Feldern).
+ *- Wenn ein Kandidat genau in drei Feldern vorkommt, prüfe, ob sie dieselbe Zeile oder Spalte teilen.
+ *- Wenn ja, entferne diesen Kandidaten aus allen anderen Feldern dieser Zeile oder Spalte.
+ *@author Tobias Pusch
  */
 public class PointingTripleRule extends PointingRule {
 
