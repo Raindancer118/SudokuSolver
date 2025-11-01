@@ -10,9 +10,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Abstrakte Klasse für Claiming Rules
- * Diese Klasse implementiert IRule und stellt allgemeine Hilfsmethoden bereit,
- * die für die Implementierung von Anspruchsregeln erforderlich sind.
+ * Abstrakte Basisklasse für alle Claiming-Regeln.
+ *
+ * <p>Diese Klasse implementiert das {@link IRule}-Interface und etabliert einen gemeinsamen
+ * Rahmen sowie essenzielle Hilfsmethoden für Regeln, bei denen Kandidatenpositionen
+ * innerhalb einer Linie (Zeile/Spalte) von einer einzelnen 3x3-Box "beansprucht" werden.
+ * Dies verhindert die Duplizierung der Kernlogik zur Mustersuche und zur Kandidatenentfernung
+ * in den konkreten Subklassen.
+ *
+ * <p>Wichtige bereitgestellte Hilfsmethoden:
+ * <ul>
+ * <li>{@code findFieldsWithCandidate}: Lokalisiert alle ungelösten Felder in einer Gruppe
+ * (Zeile/Spalte), die einen bestimmten Kandidaten enthalten.</li>
+ * <li>{@code removeCandidateFromBox}: Entfernt einen Kandidaten sicher aus einer Zielbox,
+ * wobei die Felder der beanspruchenden Linie übersprungen werden (der eigentliche Reduktionsschritt).</li>
+ * </ul>
+ *
+ * <p>Konkrete Regeln, wie die {@code ClaimingPairRule}, müssen diese Klasse erweitern und die
+ * abstrakte {@code apply}-Methode implementieren, um die spezifische Größenbeschränkung
+ * (z. B. Größe == 2) der Regel zu definieren.
  */
 public abstract class AbstractClaimingRule implements IRule {
 

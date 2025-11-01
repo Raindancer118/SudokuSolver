@@ -6,8 +6,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Sammelt Statistiken während des Lösungslaufs.
- * Diese Klasse speichert Regelanwendungen, Lösungsstatus und die endgültigen Ergebniszeichenfolgen für die Ausgabe.
+ * Verwaltet und sammelt Laufzeit-Statistiken über den gesamten Sudoku-Lösungsprozess.
+ *
+ * <p>Diese Klasse dient als zentraler Datenspeicher für alle Metriken, einschließlich der Gesamtzahl
+ * der angewandten Regeln, des Status jedes verarbeiteten Rätsels (gelöst, nicht gelöst, fehlerhaft)
+ * und der finalen Ergebnis-Strings der gelösten Gitter.
+ *
+ * <p>Sie wird einmal instanziiert und zwischen der Kommandozeilen-Schnittstelle ({@code Interacter})
+ * und dem Lösungsmechanismus ({@code RulesLawyer}) übergeben. Sie stellt Methoden wie {@code addRuleCount}
+ * und {@code recordStatus} bereit, um den Fortschritt zu verfolgen. Dies gewährleistet, dass die
+ * Erfassung der Lösungsmetriken von der eigentlichen Lösungslogik entkoppelt ist.
+ *
+ * <p>Die abschließende Methode {@code formatSummary()} aggregiert alle gesammelten Daten zu einem
+ * Bericht für die Konsolen- oder Dateiausgabe.
  */
 public class Stats {
     /** Die Gesamtzahl der Regelanwendungen für alle gelösten Rätsel. */

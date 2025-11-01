@@ -4,17 +4,26 @@ import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 import org.I23b_B5.model.Stats;
+import org.I23b_B5.solver.IRule;
 
 import java.util.List;
 
 
 /**
- * Konkrete Umsetzung der Claiming Rule für Fälle,
- * in denen ein Kandidat genau dreimal in einer Zeile oder Spalte vorkommt.
- * <p>
- * Wenn zwei Kandidatenpositionen für eine Zahl auf dasselbe 3x3-Feld innerhalb einer Zeile oder Spalte beschränkt sind,
- * kann der Kandidat aus dem Rest dieses Feldes eliminiert werden.
- * Diese Klasse erbt allgemeine Hilfsmethoden von {@link AbstractClaimingRule}.
+ * Konkrete Implementierung der Claiming Pair Rule
+ *
+ * <p>Diese Regel wird angewendet, wenn ein Kandidat auf genau **zwei Felder** (ein Paar) innerhalb einer
+ * Zeile oder einer Spalte beschränkt ist, und beide Felder innerhalb derselben 3x3-Box liegen.
+ * Dieses Muster garantiert, dass der Kandidat in einem dieser beiden Felder platziert werden muss,
+ * wodurch der Kandidat sicher aus allen anderen Feldern innerhalb dieser 3x3-Box eliminiert werden kann.
+ *
+ * <p>Die Implementierung durchsucht zuerst Zeilen, dann Spalten. Sie nutzt die geerbten Hilfsmethoden
+ * von {@link AbstractClaimingRule}, insbesondere {@code findFieldsWithCandidate} (Prüfung auf Größe == 2)
+ * und {@code removeCandidateFromBox} für die Eliminierung.
+ *
+ * <p>Wie alle Regeln, die das {@link IRule}-Interface implementieren, wird die Regel vom
+ * {@code RulesLawyer} aufgerufen und kehrt sofort nach der ersten erfolgreichen Kandidateneliminierung
+ * zurück, um die Konsistenz des Gitters zu gewährleisten und den Lösungszyklus neu zu starten.
  */
 public class ClaimingPairRule extends AbstractClaimingRule {
     /**

@@ -14,10 +14,21 @@ import org.I23b_B5.solver.IRule;
 import org.I23b_B5.solver.RulesLawyer;
 
 /**
- * Der Interacter übernimmt die Rolle der Steuerungsebene der Anwendung
- * und ist die einzige Schnittstelle für die Benutzerinteraktion.
- * Seine Hauptaufgabe besteht darin, alle Benutzerinteraktionen über die Konsole zu verarbeiten
- * und den Geschäftsablauf (das Lösen eines Sudoku-Rätsels) zu koordinieren.
+ * Fungiert als Controller-Schicht (CLI) und die einzige Schnittstelle für die Benutzerinteraktion
+ * über die Kommandozeile.
+ *
+ * <p>Zu den Hauptaufgaben gehören:
+ * <ul>
+ * <li>Verwaltung der interaktiven Befehlsschleife (z. B. 'solve', 'stats', 'exit').</li>
+ * <li>Analysieren der Benutzereingaben und Delegieren der Ausführung.</li>
+ * <li>Koordination des Geschäftsablaufs: Laden von Rätseln über den {@link org.I23b_B5.io.Formatter},
+ * Starten des Solvers über den {@link RulesLawyer} und Ausgeben der Ergebnisse.</li>
+ * </ul>
+ *
+ * <p>Der {@code Interacter} verbindet den Benutzer mit der Kernlogik der Anwendung. Er hält Referenzen
+ * zu den notwendigen Komponenten ({@link Formatter}, {@link RulesLawyer}, {@link Stats}), um den
+ * gesamten Anwendungsprozess zu steuern. Das Design stellt eine klare Trennung zwischen der
+ * Präsentationsschicht (Konsolen-I/O) und der Geschäftslogik (Lösungsregeln) sicher.
  */
 public class Interacter {
     /** Der Formatter zur Verarbeitung von Eingabe- und Ausgabedateien. */

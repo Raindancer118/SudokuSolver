@@ -4,16 +4,25 @@ import org.I23b_B5.cli.Logger;
 import org.I23b_B5.model.Field;
 import org.I23b_B5.model.Grid;
 import org.I23b_B5.model.Stats;
+import org.I23b_B5.solver.IRule;
 
 import java.util.List;
 
 /**
- * Konkrete Umsetzung der ClaimingTripleRule für Fälle,
- * in denen ein Kandidat genau dreimal in einer Zeile oder Spalte vorkommt.
- * <p>
- * Wenn drei Kandidatenpositionen für eine Zahl auf dasselbe 3x3-Feld innerhalb einer Zeile oder Spalte beschränkt sind,
- * kann der Kandidat aus dem Rest dieses Feldes eliminiert werden.
- * Diese Klasse erbt allgemeine Hilfsmethoden von {@link AbstractClaimingRule}.
+ * Konkrete Implementierung der Claiming Triple Rule.
+ *
+ * <p>Diese Regel ist eine Erweiterung der Claiming Pair Logik. Sie wird angewendet, wenn ein Kandidat
+ * auf genau drei Felder (ein Tripel) innerhalb einer Zeile oder einer Spalte beschränkt ist,
+ * und alle drei Felder innerhalb derselben 3x3-Box liegen. Diese Konfiguration zwingt den Kandidaten
+ * in eines dieser drei Felder, was seine Eliminierung aus allen anderen Feldern **innerhalb dieser 3x3-Box**
+ * ermöglicht.
+ *
+ * <p>Die Klasse erweitert {@link AbstractClaimingRule}, um die allgemeinen Hilfsprogramme zur Mustersuche
+ * und Kandidateneliminierung wiederzuverwenden. Die Kernlogik beinhaltet die Prüfung, ob die Liste der
+ * gefundenen Felder eine Größe von **genau 3** hat und ob alle drei Felder derselben Box angehören.
+ *
+ * <p>Als Teil des Regelsatzes arbeitet sie über das {@link IRule}-Interface auf dem {@link Grid} und
+ * meldet ihre Anwendungszählungen an das {@link Stats}-Objekt.
  */
 public class ClaimingTripleRule extends AbstractClaimingRule {
     /**
