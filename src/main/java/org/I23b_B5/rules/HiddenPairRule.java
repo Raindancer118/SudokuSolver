@@ -59,6 +59,7 @@ public class HiddenPairRule implements IRule {
         // Reihen prüfen
         for (int i = 0; i < 9; i++) {
             totalChangesMade += findHiddenPairAndIsolateInGroup(grid.getRow(i), counter);
+            // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
             if(totalChangesMade > 0){
                 return totalChangesMade;
             }
@@ -66,6 +67,7 @@ public class HiddenPairRule implements IRule {
         // Spalten prüfen
         for (int i = 0; i < 9; i++) {
             totalChangesMade += findHiddenPairAndIsolateInGroup(grid.getColumn(i), counter);
+            // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
             if(totalChangesMade > 0){
                 return totalChangesMade;
             }
@@ -75,11 +77,13 @@ public class HiddenPairRule implements IRule {
             for (int col = 0; col < 9; col += 3) {
                 int blockIndex = grid.calculateBox(row, col);
                 totalChangesMade += findHiddenPairAndIsolateInGroup(grid.getNineBox(blockIndex), counter);
+                // Regel nach dem ersten erfolgreichen Prüfen und entfernen beenden
                 if(totalChangesMade > 0){
                     return totalChangesMade;
                 }
             }
         }
+        // Regel beenden bei nicht erfolgreicher Prüfung
         return totalChangesMade;
     }
 
@@ -147,7 +151,7 @@ public class HiddenPairRule implements IRule {
                         }
                     }
 
-                    // Regel beenden bei erfolgreicher Prüfung und Entfernung
+                    // Methode beenden bei erfolgreicher Prüfung und Entfernung von Kandidaten
                     if(changesInGroup > 0) {
                         counter.addRuleCount(applied);
                         return changesInGroup;
