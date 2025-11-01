@@ -176,4 +176,4 @@ classDiagram
     style IRule fill:#1e8449,stroke:#000
     style AbstractClaimingRule fill:#6c3483,stroke:#000
     style PointingRule fill:#6c3483,stroke:#000
-    style Stats fill:#1f618d,stroke:#000
+    style Stats fill:#2c3e50,stroke:#000
