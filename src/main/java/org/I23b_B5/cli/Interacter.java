@@ -45,6 +45,8 @@ public class Interacter {
     private final ArrayList<IRule> rulesList;
     /** ANSI-Farbcode für grüne Hervorhebung in der Konsole. */
     private static final String GREEN = "\u001B[32m";
+    /** ANSI-Farbcode für rote Hervorhebung in der Konsole.*/
+    private static final String RED = "\u001B[31m";
     /** ANSI-Code zum Zurücksetzen der Farbe.*/
     private static final String RESET = "\u001B[0m";
     /** Flag, das den Status der interaktiven Schleife steuert. */
@@ -83,7 +85,7 @@ public class Interacter {
         Logger.methodCall("------ Interacter: startInteractiveLoop() ------");
         // Zeigt eine Willkommensmeldung und die verfügbaren Befehle an.
         while (this.running) {
-            out.println("Interacter: Sudoku-Löser. Verfügbare Befehle: 'solve <in> <out>', 'stats', 'exit'.");
+            out.println(RED + "Interacter: Sudoku-Löser. Verfügbare Befehle: 'solve <in> <out>', 'stats', 'exit'.");
             out.print(GREEN);
             // Überprüft, ob neue Einträge verfügbar sind
             if (scanner.hasNextLine()) {

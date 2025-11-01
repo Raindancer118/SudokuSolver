@@ -37,8 +37,8 @@ public class IO {
         try {
             Logger.debug("Attempting to write to file: " + path.toString());
             Files.writeString(path, data);
-            Logger.info("Wrote data to file.");
-            Logger.info("Wrote: \n" + data);
+            Logger.info("Wrote data to file: " + path);
+            Logger.debug("Wrote: \n" + data);
         } catch (IOException e) {
             Logger.error("Failed to write to file: " + e.getMessage());
         }
