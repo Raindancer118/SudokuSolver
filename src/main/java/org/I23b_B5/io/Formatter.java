@@ -31,6 +31,7 @@ public class Formatter {
      * IO-Hilfsklasse zum Lesen und Schreiben von Dateien.
      * Dieses Feld wird über den Konstruktor gesetzt.
      */
+    @SuppressWarnings("FieldMayBeFinal")
     private IO io; // This warning is not a warning; IntelliJ does not get that this variable can be set via the constructor.
 
     /**
@@ -64,17 +65,17 @@ public class Formatter {
      */
     public void writeOutput (String filename, Stats stats) {
         Logger.methodCall("------ Formatter: writeOutput("+filename+", Grid grid, Stats stats) ------");
-        String sudokus = "";
+        StringBuilder sudokus = new StringBuilder();
         for (String sudokuString : stats.getSudokus()) {
             Logger.debug("Formatter: Sudoku from stats: " + sudokuString);
-            sudokus = sudokus + sudokuString + "\n";
+            sudokus.append(sudokuString).append("\n");
         }
         String solved = stats.getSolvedPuzzles() + " gelöst";
         String notSolved = stats.getNotSolvedPuzzles() + " nicht gelöst";
         String wrong = stats.getFailedPuzzles() + " fehlerhaft";
         int total = stats.getFailedPuzzles() + stats.getNotSolvedPuzzles() + stats.getSolvedPuzzles();
         String rules = stats.getRulesCount() + " Regelanwendungen";
-        String output = sudokus + total + " Sudokus\n" + solved + "\n" + notSolved + "\n" + wrong + "\n" + rules;
+        String output = sudokus.toString() + total + " Sudokus\n" + solved + "\n" + notSolved + "\n" + wrong + "\n" + rules;
         Logger.debug("Formatter: Writing the following to file:\n" + output);
         io.writeFile(output, Path.of(filename));
     }
@@ -95,16 +96,15 @@ public class Formatter {
         Logger.methodCall("------ Formatter: getInput(" + path.toString() + ") ------");
         ArrayList<String> input = io.readFile(path);
         List<Grid> returnGrids = new ArrayList<>();
-        for (int i = 0; i < input.size(); i++) {
+        for (String line : input) {
             boolean incorrect = false;
-            String line = input.get(i);
             Logger.debug("Formatter: Read line: " + line + " from file.");
             this.number = line.substring(0, 4);
             Logger.debug("Formatter: Number has been formatted to: " + this.number);
             this.sudoku = line.substring(4);
             Logger.debug("Formatter: Sudoku has been formatted to: " + this.sudoku);
             Logger.printGrid(this.sudoku);
-            Grid returnGrid = null;
+            Grid returnGrid;
             if (line.length() != 85) {
                 Logger.error("Formatter: Input length is incorrect. Expected 85 characters but got " + line.length());
                 incorrect = true;
@@ -116,8 +116,7 @@ public class Formatter {
             if (!incorrect) {
                 returnGrid = new Grid(this.number, this.sudoku);
                 returnGrids.add(returnGrid);
-            }
-            else {
+            } else {
                 stats.saveSudoku(line + " fehlerhaft");
                 stats.recordFailedPuzzle();
             }

@@ -6,6 +6,7 @@ import org.I23b_B5.model.Grid;
 import org.I23b_B5.model.Stats;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 /**
  * Die Klasse `RulesLawyer` implementiert die Logik zur Lösung eines Sudoku-Rätsels
@@ -17,7 +18,6 @@ public class RulesLawyer {
     private final ArrayList<IRule> rules; // Liste der anzuwendenden Regeln
     private final Grid grid; // Das Sudoku-Gitter
     private final Stats stats; // Statistiken zur Lösung
-    private int runs; // Anzahl der Durchläufe
 
     /**
      * Konstruktor für die Klasse `RulesLawyer`.
@@ -42,7 +42,7 @@ public class RulesLawyer {
         final int MAX_RUNS = 100; // Sicherheitsnetz für maximale Durchläufe
         int runs = 0;
 
-        if (grid == null || grid.getStatus() == "fehlerhaft") {
+        if (grid == null || Objects.equals(grid.getStatus(), "fehlerhaft")) {
             stats.recordStatus("fehlerhaft");
             return;
         }
@@ -65,7 +65,7 @@ public class RulesLawyer {
 
                 if (changes > 0) {
                     Logger.debug("RulesLawyer: Rule '" + rule.getClass().getSimpleName() + "' made " + changes + " changes.");
-                    Logger.debug("Grid state after " + rule.getClass().getSimpleName() + ": " + grid.toString());
+                    Logger.debug("Grid state after " + rule.getClass().getSimpleName() + ": " + grid);
                     changeMadeInThisPass = true;
                     break;
                 }
