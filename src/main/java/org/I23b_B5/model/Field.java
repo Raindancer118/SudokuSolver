@@ -11,6 +11,7 @@ import java.util.List;
 /**
  * Die Klasse Field.
  * Wird für die Felder des Sudoku-Rasters verwendet.
+ * @author Tobias Pusch
  */
 public class Field {
     /**

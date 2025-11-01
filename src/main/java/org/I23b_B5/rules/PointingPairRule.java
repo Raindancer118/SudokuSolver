@@ -24,6 +24,7 @@ import java.util.List;
  *- Gruppiere die Felder nach Kandidaten (Map: Kandidat → Liste von Feldern).
  *- Wenn ein Kandidat genau in zwei Feldern vorkommt, prüfe, ob sie dieselbe Zeile oder Spalte teilen.
  *Wenn ja, entferne diesen Kandidaten aus allen anderen Feldern dieser Zeile oder Spalte.
+ * @author Tobias Pusch
  */
 
 public class PointingPairRule extends PointingRule {

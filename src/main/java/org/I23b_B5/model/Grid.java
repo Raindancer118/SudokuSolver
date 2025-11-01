@@ -6,6 +6,7 @@ import org.I23b_B5.cli.Logger;
  * Die Klasse Grid.
  * Verwaltet das Sudoku-Gitter und die Interaktionen mit dem Gitter.
  * verwendet Field-Objekte für die einzelnen Felder.
+ * @author Tobias Pusch
  */
 public class Grid {
     /**

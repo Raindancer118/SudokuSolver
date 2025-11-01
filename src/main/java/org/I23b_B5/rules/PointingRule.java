@@ -13,6 +13,7 @@ import java.util.List;
 /**
  * Die abstrakte Klasse PointingRule.
  * Unterstützende Methoden für pointingTripleRule und pointingPairRule.
+ * @author Tobias Pusch
  */
 abstract public class PointingRule implements IRule {
 

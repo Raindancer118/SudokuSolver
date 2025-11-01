@@ -18,6 +18,7 @@ import java.util.List;
  * Wenn ein Kandidat genau drei Felder in der Liste hat, wird überprüft,
  * ob diese Felder in derselben Zeile oder Spalte liegen.
  * Falls ja, wird der Kandidat aus allen anderen Feldern dieser Zeile oder Spalte entfernt.
+ * @author Tobias Pusch
  */
 public class PointingTripleRule extends PointingRule {
 
