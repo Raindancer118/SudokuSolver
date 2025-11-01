@@ -16,11 +16,11 @@ import java.util.Set;
  * <p>Diese Regel durchläuft das gesamte Gitter. Für jedes gefundene gelöste Feld
  * werden die entsprechenden Werte aus allen Nachbarfeldern entfernt.
  *
- * <p>Die Klasse wird vom {@code RulesLawyer} über das {@link IRule}-Interface aufgerufen
- * und arbeitet unmittelbar auf der Datenstruktur des {@link Grid}. Über das übergebene
- * {@link Stats}-Objekt wird die Anzahl der Regelanwendungen an die {@link Stats}-Klasse
- * weitergereicht. Das Logging erfolgt über die {@link Logger}-Klasse,
- * die Regel- und Methodenaufrufe dokumentiert, um den Lösungsprozess nachvollziehbar zu halten.
+ * <p>Die Klasse wird über das {@link IRule}-Interface vom Regel-Controller {@code RulesLawyer}
+ * aufgerufen und arbeitet direkt auf dem {@link Grid} und dessen {@link Field}-Objekten.
+ * Über das übergebene {@link Stats}-Objekt wird die Anzahl der Regelanwendungen an das Statistikmodul
+ * weitergegeben. Der {@link Logger} dokumentiert alle Regel- und Methodenaufrufe,
+ * um den Lösungsprozess nachvollziehbar zu machen.
  *
  * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
  * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.

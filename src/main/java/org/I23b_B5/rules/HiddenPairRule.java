@@ -19,6 +19,16 @@ import java.util.List;
  * In diesem Fall können alle anderen Kandidaten aus diesen beiden Feldern
  * entfernt werden, da das Paar dort sicher platziert werden muss.
  *
+ * <p>Die Klasse wird über das {@link IRule}-Interface vom Regel-Controller {@code RulesLawyer}
+ *  * aufgerufen und arbeitet direkt auf dem {@link Grid} und dessen {@link Field}-Objekten.
+ *  * Über das übergebene {@link Stats}-Objekt wird die Anzahl der Regelanwendungen an das Statistikmodul
+ *  * weitergegeben. Der {@link Logger} dokumentiert alle Regel- und Methodenaufrufe,
+ *  * um den Lösungsprozess nachvollziehbar zu machen.
+ *
+ * <p>Nach der ersten erfolgreichen Anwendung wird die Regel abgebrochen,
+ * sodass das Regelwerk erneut von oben beginnt. Dadurch bleibt das Gitter konsistent
+ * und Zwischenzustände werden korrekt berücksichtigt, bevor komplexere Regeln aktiv werden.
+ *
  * <p>Die Implementierung folgt dem Prinzip der Single Responsibility (jede Regel
  *  * ist in einer eigenen Klasse gekapselt) und wurde im Rahmen des Test-First-Ansatzes entwickelt.
  *  * Alle zugehörigen Unit-Tests befinden sich in {@code HiddenPairRuleTest}.
@@ -31,7 +41,8 @@ public class HiddenPairRule implements IRule {
      *
      * <p>Es werden alle neun Zeilen, Spalten und Boxen überprüft.
      * Sobald ein Hidden Pair identifiziert wird, werden alle anderen Kandidaten
-     * aus den Feldern des Pairs entfernt. Nach dem ersten Fund eines Pairs wird abgebrochen.
+     * aus den Feldern des Pairs entfernt. Nach dem ersten Fund eines Pairs wird abgebrochen,
+     * um das Gitter konsistent zu halten und sofort wieder von der ersten Regel der Regelkette zu starten.
      *
      * @param grid das Sudoku-Grid, auf dem die Regel angewendet wird
      * @param counter Das Zählobjekt für die Regelanwendungen
@@ -42,7 +53,7 @@ public class HiddenPairRule implements IRule {
     public int apply(Grid grid, Stats counter) {
         Logger.ruleCall("------ HiddenPairRule: apply() ------");
         Logger.methodCall("------ HiddenPairRule: apply() ------");
-        int totalChangesMade = 0; //Zähler der Änderungen.
+        int totalChangesMade = 0; // Zähler der Änderungen
 
 
         // Reihen prüfen
@@ -79,23 +90,27 @@ public class HiddenPairRule implements IRule {
          * Durchsucht eine Gruppe (Zeile, Spalte oder Box) nach Hidden Pairs
          * und entfernt überflüssige Kandidaten aus den betroffenen Feldern.
          *
-         * @param group Das zu prüfende Feld-Array
-         * @param counter Das Zählobjekt für die Regelanwendungen
-         * @return Anzahl der vorgenommenen Änderungen, also der entfernten Kandidaten.
+         * <p>Findet die Methode ein gültiges Hidden Pair, werden alle anderen Kandidaten
+         * in diesen beiden Feldern gelöscht, die Regelanwendung gezählt und die Methode
+         * beendet, um eine sofortige Rückkehr in die Regelkette zu ermöglichen.
+         *
+         * @param group das zu prüfende Feld-Array
+         * @param counter das Zählobjekt für die Regelanwendungen
+         * @return die Anzahl der vorgenommenen Änderungen, also der entfernten Kandidaten.
          */
 
-        int changesInGroup = 0;
+        int changesInGroup = 0; // Zähler der Änderungen in der Gruppe
         int applied = 0; // Zähler der Regelanwendungen
 
         // Alle möglichen Kandidatenpaare durchlaufen (1–9)
         for (int candidate1 = 1; candidate1 <= 8; candidate1++) {
             for (int candidate2 = candidate1 + 1; candidate2 <= 9; candidate2++) {
-                applied++;
+                applied++; // Regel anwenden hochzählen
 
                 List<Field> locations1 = new ArrayList<>(); // Felder mit candidate1
                 List<Field> locations2 = new ArrayList<>(); // Felder mit candidate2
 
-                // Alle Felder der Gruppe prüfen
+                // Alle Felder der Gruppe prüfen, ob sie die Kandidaten enthalten
                 for (Field field : group) {
                     if (field != null && field.getValue() == 0) {
                         List<Integer> candidates = field.showCandidates();
@@ -131,6 +146,8 @@ public class HiddenPairRule implements IRule {
                             }
                         }
                     }
+
+                    // Regel beenden bei erfolgreicher Prüfung und Entfernung
                     if(changesInGroup > 0) {
                         counter.addRuleCount(applied);
                         return changesInGroup;
@@ -138,6 +155,8 @@ public class HiddenPairRule implements IRule {
                 }
             }
         }
+
+        // Regelanwendungen addieren und Menge der entfernten Kandidaten zurückgeben bei nicht erfolgreicher Prüfung
         counter.addRuleCount(applied);
         return changesInGroup;
     }
