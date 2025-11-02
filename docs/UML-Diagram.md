@@ -156,8 +156,8 @@ classDiagram
     RulesLawyer "1" o-- "0..*" IRule : wendet an
 
     %% Implementierungsbeziehungen: Interface IRule
-    IRule <|-- BasicEliminationRule
-    IRule <|-- XWingRule
+    IRule <|-- BasicEliminationRule: implementiert
+    IRule <|-- XWingRule: implementiert
 
     %% Abstrakte Klassen, die IRule implementieren
     IRule <|-- AbstractClaimingRule: implementiert
