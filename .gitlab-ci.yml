@@ -11,26 +11,29 @@ cache:
   policy: pull-push
 
 stages:
-  - build
   - test
-
-build_job:
-  stage: build
-  before_script:
-    - 'if [ -f mvnw ]; then chmod +x mvnw; fi'
-  script:
-    - 'echo "Build phase: compile code"'
-    - '[ -x ./mvnw ] && ./mvnw -B -U -DskipTests verify || mvn -B -U -DskipTests verify'
-  artifacts:
-    paths:
-      - target/
-    expire_in: 1 hour
+  - build
 
 test_job:
   stage: test
-  needs: ["build_job"]
   before_script:
+    - 'echo "Making mvnw executable (if it exists)..."'
     - 'if [ -f mvnw ]; then chmod +x mvnw; fi'
   script:
-    - 'echo "Test phase: run unit tests"'
+    - 'echo "Starting test phase: Compiling and running unit tests..."'
     - '[ -x ./mvnw ] && ./mvnw -B test || mvn -B test'
+    - 'echo "Test phase completed successfully."'
+
+build_job:
+  stage: build
+  needs: ["test_job"]
+  before_script:
+    - 'echo "Making mvnw executable (if it exists)..."'
+    - 'if [ -f mvnw ]; then chmod +x mvnw; fi'
+  script:
+    - 'echo "Starting build phase: Creating .jar file (skipping tests)..."'
+    - '[ -x ./mvnw ] && ./mvnw -B -DskipTests package || mvn -B -DskipTests package'
+    - 'echo "Build phase completed. Preparing artifacts..."'
+  artifacts:
+    paths:
+      - target/*.jar
