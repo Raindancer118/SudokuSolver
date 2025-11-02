@@ -9,33 +9,36 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * The type Field.
- * used for the Fields of the Sudoku Grid
+ * Die Klasse Field.
+ * Wird für die Felder des Sudoku-Rasters verwendet.
+ * @author Tobias Pusch
  */
 public class Field {
     /**
-     * The Row.
+     * Die Zeile.
      */
     private int row;
     /**
-     * The Column.
+     * Die Spalte.
      */
     private int column;
     /**
-     * The Value.
+     * Der Wert.
      */
     private int value;
     /**
-     * Stores a list of possible integer candidates for this field.
+     * Speichert eine Liste möglicher ganzzahliger werte, die dieses Feld haben könnte.
+     * Enthält immer mindestens einen wert (den aktuellen Wert, wenn gesetzt).
      */
     private ArrayList<Integer> candidates;
 
     /**
-     * Instantiates a new Field.
+     * Erstellt ein neues Feld (Konstruktor).
+     * wenn der Wert 0 ist, sind alle Zahlen von 1 bis 9 mögliche Kandidaten.
      *
-     * @param row    the row
-     * @param column the column
-     * @param value  the value
+     * @param row    die Zeile
+     * @param column die Spalte
+     * @param value  der Wert
      */
     public Field(int row, int column, int value) {
         Logger.methodCall("------ Field-Constructor (Row: " + row + ", Column: " + column + ", Value: " + value + " ------");
@@ -44,17 +47,19 @@ public class Field {
         this.value = value;
 
         if (value == 0) {
+            // Wenn der Wert 0 ist, sind alle Zahlen von 1 bis 9 mögliche Kandidaten.
             candidates = new ArrayList<Integer>(Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9));
         } else {
+            // Wenn das Feld bereits einen Wert hat, ist dieser der einzige Kandidat.
             candidates = new ArrayList<Integer>(Arrays.asList(value));
         }
 
     }
 
     /**
-     * Gets row.
+     * Gibt eine Zeile zurück.
      *
-     * @return the row
+     * @return die Zeilennummer
      */
     public int getRow() {
         Logger.frequentMethodCall("------ Field: getRow() ------");
@@ -62,9 +67,9 @@ public class Field {
     }
 
     /**
-     * Gets column.
+     * Gibt die Spalte zurück.
      *
-     * @return the column
+     * @return die Spaltennummer
      */
     public int getColumn() {
         Logger.frequentMethodCall("------ Field: getColumn() ------");
@@ -73,9 +78,9 @@ public class Field {
     }
 
     /**
-     * Gets value.
+     * Gibt den Wert des Feldes zurück.
      *
-     * @return the value
+     * @return der aktuelle Wert
      */
     public int getValue() {
         Logger.frequentMethodCall("------ Field: getValue() ------");
@@ -84,9 +89,9 @@ public class Field {
     }
 
     /**
-     * gets an unmodifiable view of the candidates.
-     *
-     * @return the list
+     * Gibt eine unveränderliche Ansicht der Kandidaten zurück.
+     * Zur veränderung der Kandidatenliste sollten die RemoveCandidate-Methode verwendet werden.
+     * @return die Liste der Kandidaten
      */
     public List<Integer> showCandidates() {
         Logger.frequentMethodCall("------ Field: showCandidates() ------");
@@ -96,10 +101,12 @@ public class Field {
     }
 
     /**
-     * Remove candidate, if one candidate is left, sets it as value.
+     * Entfernt einen Kandidaten aus der Kandidatenliste.
+     * Wenn danach nur noch ein Kandidat übrig bleibt, wird dieser als Wert gesetzt.
      *
-     * @param candidate the candidate
-     * @return the true for successful removal, false if candidate was not present
+     * @param candidate der zu entfernende Kandidat
+     * @return true, wenn der Kandidat erfolgreich entfernt wurde,
+     *         false, wenn der Kandidat nicht vorhanden war oder bereits der Wert ist
      */
     public boolean removeCandidate(int candidate) {
         Logger.frequentMethodCall("------ Field: removeCandidate(Candidate: " + candidate + ") ------");

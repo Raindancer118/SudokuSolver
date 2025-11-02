@@ -1,38 +1,41 @@
 package org.I23b_B5.model;
 
-
 import org.I23b_B5.cli.Logger;
 
 /**
- * The type Grid.
- * Manages Sudoku grid and interactions with the grid
+ * Die Klasse Grid.
+ * Verwaltet das Sudoku-Gitter und die Interaktionen mit dem Gitter.
+ * verwendet Field-Objekte für die einzelnen Felder.
+ * @author Tobias Pusch
  */
 public class Grid {
     /**
-     * The Sudoku felder.
+     * Die Sudoku-Felder.
      */
     private Field[][] sudokuFields;
     /**
-     * The Solved.
+     * Gibt an, ob das Sudoku gelöst ist.
      */
     private boolean solved;
     /**
-     * The Sudoku nr.
+     * Die Sudoku-Nummer.
      */
     private String sudokuNr;
     /**
-     * The Status.
+     * Der Status.
      */
     private String status;
 
     /**
-     * Instantiates a new Grid.
+     * Erstellt ein neues Grid.
+     * Übersetzt den String in ein 2D-Array von Field-Objekten.
+     * Wenn das Konvertieren eines Zeichens in eine Zahl fehlschlägt, wird der Status auf "fehlerhaft" gesetzt.
      *
-     * @param sudokuNr the sudoku nr
-     * @param sudoku   the sudoku
+     * @param sudokuNr die Sudoku-Nummer
+     * @param sudoku   das Sudoku
      */
     public Grid(String sudokuNr, String sudoku) {
-        Logger.methodCall("------ Grid-Constructor (SudokuNr: " + sudokuNr + ", Sudoku: " + sudoku + " ------");
+        Logger.methodCall("------ Grid-Konstruktor (SudokuNr: " + sudokuNr + ", Sudoku: " + sudoku + " ------");
         this.sudokuNr = sudokuNr;
         String sudokuString = sudoku;
         this.sudokuFields = new Field[9][9];
@@ -46,6 +49,8 @@ public class Grid {
                 int stringIndex = (i * 9) + j;
                 int currentValue = 0;
                 String currentNumber = sudokuString.substring(stringIndex, stringIndex + 1);
+                // versuch den String in eine Zahl umzuwandeln
+                // wenn dieser Fehlschlägt, wird der Status auf fehlerhaft
                 try {
                     currentValue = Integer.parseInt(currentNumber);
                 } catch (NumberFormatException e) {
@@ -56,16 +61,12 @@ public class Grid {
                 Logger.debug(stringIndex + " " + currentValue);
             }
         }
-
-
     }
 
-
-
     /**
-     * Get status string.
+     * Gibt den Status zurück.
      *
-     * @return the string
+     * @return der Status als String
      */
     public String getStatus(){
         Logger.methodCall("------ Grid: getStatus() ------");
@@ -73,11 +74,11 @@ public class Grid {
     }
 
     /**
-     * Gets field.
+     * Gibt ein Feld zurück.
      *
-     * @param row    the row
-     * @param column the column
-     * @return the field
+     * @param row    die Zeile
+     * @param column die Spalte
+     * @return das Feld
      */
     public Field getField(int row, int column) {
         Logger.frequentMethodCall("------ Grid: getField(Row: " + row + ", Column: " + column + ") ------");
@@ -85,10 +86,10 @@ public class Grid {
     }
 
     /**
-     * Get row Field Array.
+     * Gibt eine Zeile (als Field-Array) zurück.
      *
-     * @param row the row
-     * @return the field [ ]
+     * @param row die Zeile
+     * @return das Feld-Array
      */
     public Field[] getRow(int row) {
         Logger.frequentMethodCall("------ Grid: getRow(Row: " + row + ") ------");
@@ -100,10 +101,10 @@ public class Grid {
     }
 
     /**
-     * Get column Field Array.
+     * Gibt eine Spalte (als Field-Array) zurück.
      *
-     * @param column the column
-     * @return the field [ ]
+     * @param column die Spalte
+     * @return das Feld-Array
      */
     public Field[] getColumn(int column) {
         Logger.frequentMethodCall("------ Grid: getColumn(Row: " + column + ") ------");
@@ -115,10 +116,10 @@ public class Grid {
     }
 
     /**
-     * Get ninebox Field Array.
+     * Gibt ein 3x3-Quadrat (NineBox) als Field-Array zurück.
      *
-     * @param boxNumber the box number
-     * @return the field [ ]
+     * @param boxNumber die Box-Nummer
+     * @return das Feld-Array
      */
     public Field[] getNineBox(int boxNumber) {
         Logger.frequentMethodCall("------ Grid: getNineBox(BoxNumber: " + boxNumber + ") ------");
@@ -141,9 +142,11 @@ public class Grid {
     }
 
     /**
-     * Check solved boolean.
-     * checks if the sudoku for 0s and sets the status
-     * @return the boolean
+     * Prüft, ob das Sudoku gelöst ist.
+     * Überprüft, ob das Sudoku Nullen enthält, und setzt den Status entsprechend.
+     * prüft aber nicht auf Fehler.
+     *
+     * @return true, wenn gelöst; sonst false
      */
     public Boolean checkSolved() {
         Logger.methodCall("------ Grid: checkSolved() ------");
@@ -164,12 +167,13 @@ public class Grid {
     }
 
     /**
-     * Sets status.
+     * Setzt den Status.
+     * Statuscodes:
      * 0 = nicht gelöst
      * 1 = gelöst
      * 2 = fehlerhaft
      *
-     * @param statusCode the status code
+     * @param statusCode der Statuscode
      */
     public void setStatus(int statusCode) {
         Logger.methodCall("------ Grid: setStatus(Status: " + statusCode + ") ------");
@@ -183,33 +187,28 @@ public class Grid {
             case 2:
                 status = "fehlerhaft";
                 break;
-
         }
     }
 
-
     /**
-     * Calculate box int.
-     * Calculates the box number from row and column
-     * @param row    the row
-     * @param column the column
-     * @return the int
+     * Berechnet die Nummer der 3x3-Box (NineBox) anhand von Zeile und Spalte eines Fields.
+     *
+     * @param row    die Zeile
+     * @param column die Spalte
+     * @return die Box-Nummer
      */
-
     public int calculateBox(int row, int column) {
         Logger.methodCall("------ Grid: calculateBox(Row: " + row + ", Column: " + column + ") ------");
         int boxRow = row / 3;
         int boxColumn = column / 3;
-        int boxNumber = boxRow *3 + boxColumn;
+        int boxNumber = boxRow * 3 + boxColumn;
         return boxNumber;
-
-
     }
 
-
     /**
-     * get the Sudoku as a String.
-     * @return the string
+     * Gibt das Sudoku als String zurück.
+     *
+     * @return der String
      */
     @Override
     public String toString() {
