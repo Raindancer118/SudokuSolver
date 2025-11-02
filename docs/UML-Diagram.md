@@ -39,7 +39,6 @@ classDiagram
     class Grid {
       -int fieldCount
       -Field[][] fields
-      -boolean solved
       -String sudokuNr
       -int status
       +Grid(String)
@@ -57,7 +56,7 @@ classDiagram
       -int column
       -java.util.ArrayList~Integer~ candidates
       -int value
-      +Field(int, int, int)
+      +getField(int, int, int)
       +getRow() int
       +getColumn() int
       +getValue()  int
