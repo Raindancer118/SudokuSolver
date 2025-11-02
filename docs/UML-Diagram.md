@@ -160,14 +160,14 @@ classDiagram
     IRule <|-- XWingRule
 
     %% Abstrakte Klassen, die IRule implementieren
-    IRule <|-- AbstractClaimingRule
-    IRule <|-- PointingRule
+    IRule <|-- AbstractClaimingRule: implementiert
+    IRule <|-- PointingRule: implementiert
 
     %% Vererbungsbeziehungen von abstrakten Regeln
-    AbstractClaimingRule <|-- ClaimingPairRule
-    AbstractClaimingRule <|-- ClaimingTripleRule
-    PointingRule <|-- PointingPairRule
-    PointingRule <|-- PointingTripleRule
+    AbstractClaimingRule <|-- ClaimingPairRule: erweitert
+    AbstractClaimingRule <|-- ClaimingTripleRule: erweitert
+    PointingRule <|-- PointingPairRule: erweitert
+    PointingRule <|-- PointingTripleRule: erweitert
 
     Grid "1" *-- "81" Field : besteht aus
 
