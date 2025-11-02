@@ -14,10 +14,6 @@ public class Grid {
      */
     private Field[][] sudokuFields;
     /**
-     * Gibt an, ob das Sudoku gelöst ist.
-     */
-    private boolean solved;
-    /**
      * Die Sudoku-Nummer.
      */
     private String sudokuNr;
@@ -155,14 +151,12 @@ public class Grid {
             for (int j = 0; j < 9; j++) {
                 Field currentField = sudokuFields[i][j];
                 if (currentField.getValue() == 0) {
-                    solved = false;
                     status = "nicht gelöst";
                     return false;
                 }
             }
         }
         status = "gelöst";
-        solved = true;
         return true;
     }
 
