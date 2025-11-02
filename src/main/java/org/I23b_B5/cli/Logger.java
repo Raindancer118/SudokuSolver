@@ -3,20 +3,37 @@ package org.I23b_B5.cli;
 import java.io.PrintStream;
 
 /**
- * Einfache Konsolen-Logging-Hilfsklasse mit konfigurierbaren Flags für
- * unterschiedliche Log-Level und visuellen Hervorhebungen (ANSI-Farbcodes).
+ * Kleine, statische Konsolen-Logging-Hilfsklasse.
  *
- * <p>Die Klasse bietet statische Methoden zum Schreiben von Log-, Error-,
- * Info- und Debug-Ausgaben sowie spezielle Formate für Regel- und Methodenaufrufe.
- * Zusätzlich gibt es Setter, um das Verhalten zur Laufzeit zu steuern, und eine
- * Hilfsmethode zum Ausgeben eines 9x9 Sudoku-Layouts aus einem 81-stelligen String.</p>
+ * <p>Diese Klasse stellt einfache, statische Hilfsmethoden zum Schreiben
+ * von Log-, Info-, Error- und Debug-Ausgaben bereit sowie spezielle Formate
+ * für Regel- und Methodenaufrufe. Zusätzlich gibt es Konfigurationsflags
+ * (statische Felder) und Setter-Methoden, mit denen das Ausgabe\-Verhalten
+ * zur Laufzeit gesteuert werden kann.</p>
+ *
+ * Wichtige Hinweise:
+ * <ul>
+ *   <li>Ausgaben erfolgen standardmäßig auf {@link System#out} (Log/Info/Debug)
+ *       oder {@link System#err} (Error).</li>
+ *   <li>ANSI-Farbcodes werden verwendet, um bestimmte Blöcke hervorzuheben.
+ *       In Terminals ohne ANSI-Unterstützung erscheinen diese Sequenzen als
+ *       rohe Steuerzeichen.</li>
+ *   <li>Die Setter für spezielle Log-Kategorien (z.\u00A0B. {@code setLogRuleCalls})
+ *       schalten das jeweilige Logging nur, wenn {@link #debugMode} aktiviert ist.
+ *       {@link #setDebugMode(boolean)} ist die zentrale Steuerung für Debug/Info/Log/printGrid.</li>
+ *   <li>Die Klasse ist nicht synchronisiert. Wenn mehrere Threads gleichzeitig
+ *       Flags verändern, kann es zu Race\-Conditions kommen.</li>
+ *   <li>{@link #printGrid(String)} erwartet genau 81 Ziffern (0-9) nach Entfernen
+ *       von Whitespace und meldet Fehler über {@link #error(String)}.</li>
+ * </ul>
  */
 public class Logger {
 
     /**
      * Globale Kontrolle für Debug/Info/Log-Ausgaben.
-     * Wenn {@code false}, werden Aufrufe von {@link #debug}
-     * und {@link #printGrid} stillgelegt.
+     * Wenn {@code false}, werden Ausgaben aus {@link #debug} und {@link #printGrid}
+     * standardmäßig unterdrückt; die spezialisierten Log-Setter wirken nur, wenn
+     * dieses Flag gesetzt ist.
      */
     private static boolean debugMode = false;
 
@@ -61,7 +78,7 @@ public class Logger {
     private static final String RESET = "\u001B[0m";
 
     /**
-     * Allgemeines Log-Statement. Wird nur ausgegeben, wenn {@link #debugMode} gesetzt ist.
+     * Allgemeines Log-Statement.
      *
      * @param message die auszugebende Nachricht
      */
@@ -79,7 +96,7 @@ public class Logger {
     }
 
     /**
-     * Informative Ausgabe. Wird nur ausgegeben, wenn {@link #debugMode} gesetzt ist.
+     * Informative Ausgabe.
      *
      * @param message die Informationsnachricht
      */
@@ -98,8 +115,8 @@ public class Logger {
     }
 
     /**
-     * Formatierte Ausgabe für Regelaufrufe. Schreibt eine hervorgehobene
-     * Blockmeldung, wenn {@link #logRuleCalls} gesetzt ist.
+     * Formatierte Ausgabe für Regelaufrufe.
+     * Schreibt einen hervorgehobenen Block nur, wenn {@link #logRuleCalls} aktiv ist.
      *
      * @param message die Beschreibung des Regelaufrufs
      */
@@ -111,8 +128,8 @@ public class Logger {
     }
 
     /**
-     * Formatierte Ausgabe für einzelne Methodenaufrufe. Schreibt einen hervorgehobenen
-     * Block, wenn {@link #logMethodCalls} gesetzt ist.
+     * Formatierte Ausgabe für einzelne Methodenaufrufe.
+     * Ausgabe erfolgt nur, wenn {@link #logMethodCalls} gesetzt ist.
      *
      * @param message die Beschreibung des Methodenaufrufs
      */
@@ -137,8 +154,12 @@ public class Logger {
     }
 
     /**
-     * Setzt den globalen Debug-Modus. De-/aktiviert Ausgaben von {@link #log}, {@link #info},
-     * {@link #debug} und {@link #printGrid}.
+     * Setzt den globalen Debug-Modus.
+     *
+     * <p>Wenn {@code true}, werden Debug/Info/Log-Ausgaben sowie {@link #printGrid(String)}
+     * grundsätzlich erlaubt. Die spezialisierten Log-Flags können weiterhin einzeln
+     * aktiviert oder deaktiviert werden; die Setter dafür haben jedoch nur dann Wirkung,
+     * wenn {@link #debugMode} aktiviert ist.</p>
      *
      * @param debugMode true, um Debug/Info/Log-Ausgaben zu aktivieren
      */
@@ -148,6 +169,7 @@ public class Logger {
 
     /**
      * Aktiviert oder deaktiviert das Logging von Regelaufrufen.
+     * Dieser Setter wirkt nur, wenn {@link #debugMode} wahr ist.
      *
      * @param logRuleCalls true, um {@link #ruleCall(String)} Ausgaben zu erlauben
      */
@@ -155,6 +177,7 @@ public class Logger {
 
     /**
      * Aktiviert oder deaktiviert das Logging von Methodenaufrufen.
+     * Dieser Setter wirkt nur, wenn {@link #debugMode} wahr ist.
      *
      * @param logMethodCalls true, um {@link #methodCall(String)} Ausgaben zu erlauben
      */
@@ -162,6 +185,7 @@ public class Logger {
 
     /**
      * Aktiviert oder deaktiviert das Logging häufiger Methodenaufrufe.
+     * Dieser Setter wirkt nur, wenn {@link #debugMode} wahr ist.
      *
      * @param logFrequentMethodCalls true, um {@link #frequentMethodCall(String)} Ausgaben zu erlauben
      */
@@ -169,17 +193,24 @@ public class Logger {
 
     /**
      * Aktiviert oder deaktiviert die Ausgabe des Sudoku-Boards.
+     * Dieser Setter wirkt nur, wenn {@link #debugMode} wahr ist.
      *
      * @param doPrintGrid true, um {@link #printGrid(String)} Ausgaben zu erlauben
      */
     public static void setDoPrintGrid(boolean doPrintGrid) {if (debugMode) Logger.doPrintGrid = doPrintGrid;}
 
     /**
-     * Hilfsmethode zum hübschen Ausgeben eines 9x9 Sudoku-Boards aus einem
-     * 81-stelligen String (Ziffern 0-9). Führt Validierungen durch und meldet Fehler
-     * via {@link #error(String)} bei ungültiger Eingabe.
+     * Hilfsmethode zum Ausgabe eines 9x9 Sudoku-Boards aus einem 81-stelligen String.
      *
-     * @param raw ein String mit 81 Ziffern (Leerzeichen werden entfernt)
+     * <p>Validierungen:
+     * <ul>
+     *   <li>Null-Eingabe wird mit {@link #error(String)} gemeldet.</li>
+     *   <li>Whitespace wird entfernt; danach muss die Länge genau 81 betragen.</li>
+     *   <li>Nur Ziffern 0-9 sind erlaubt.</li>
+     * </ul>
+     * Bei Validierungsfehlern wird kein Grid ausgegeben und stattdessen {@link #error(String)} aufgerufen.</p>
+     *
+     * @param raw ein String mit 81 Ziffern (Whitespace wird entfernt)
      */
     public static void printGrid(String raw) {
         if (!doPrintGrid) return;
