@@ -134,9 +134,15 @@ classDiagram
 
     %% Note
     note for IRule "Erweiterbarkeit durch das Strategy Pattern
-        Die Klassen BasicEliminationRule und XWingRule sind beispielhafte konkrete Implementierungen der IRule-Schnittstelle.
-        Abstrakte Basisklassen (AbstractClaimingRule, PointingRule) bündeln gemeinsame Funktionalität; konkrete Varianten werden davon abgeleitet.
-        Neue Regeln werden durch Implementierung von IRule hinzugefügt und bei Initialisierung zur Regel-Liste registriert."
+        Die Klassen BasicEliminationRule,  TwinPairRule und PointingRule sind beispielhafte Implementierungen der IRule-Schnittstelle.
+        Diese Architektur folgt dem Strategy Pattern, welches die Kernanforderung an die Erweiterbarkeit des Systems sicherstellt.
+        Das Hinzufügen einer neuen Lösungsregel, beispielsweise einer HiddenSingleRule, erfolgt nach demselben einfachen Muster:
+        1. Eine neue Klasse (HiddenSingleRule) wird erstellt.
+        2. Diese Klasse implementiert das IRule-Interface.
+        3. Die apply(Grid grid, Stats counter)-Methode wird mit der spezifischen Logik der neuen Regel implementiert.
+        Durch diesen Aufbau kann eine neue Regel hinzugefügt werden, ohne dass bestehender Code in anderen Klassen 
+        (wie dem RuleLawyer oder dem Grid) geändert werden muss. Die neue Regel wird lediglich bei der Initialisierung des Programms 
+        zur Liste der aktiven Regeln hinzugefügt. Dies gewährleistet die geforderte hohe Wart- und Erweiterbarkeit der Software."
 
     %% Beziehungen
     App --> Interacter : startet
