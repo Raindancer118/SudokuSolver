@@ -55,7 +55,7 @@ public class Logger {
     /**
      * Wenn {@code true}, wird das Sudoku-Grid in {@link #printGrid(String)} ausgegeben.
      */
-    private static boolean doPrintGrid = false;
+    private static boolean doPrintGrid = true;
 
     /**
      * ANSI-Farbcode für helle blaue Hervorhebung in der Konsole.

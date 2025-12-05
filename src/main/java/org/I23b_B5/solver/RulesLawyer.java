@@ -55,6 +55,7 @@ public class RulesLawyer {
                 grid.setStatus(1);
                 stats.recordStatus("gelöst");
                 stats.saveSudoku(grid.toString());
+                Logger.printGrid(grid.toString().substring(4,85));
                 return;
             }
 
@@ -86,6 +87,7 @@ public class RulesLawyer {
                     stats.recordStatus("nicht gelöst");
                 }
                 stats.saveSudoku(grid.toString());
+                Logger.printGrid(grid.toString().substring(4));
                 return;
             }
         }

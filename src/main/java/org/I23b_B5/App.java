@@ -83,6 +83,6 @@ public class App
         Logger.setLogRuleCalls(true);
         Logger.setLogMethodCalls(true);
         Logger.setLogFrequentMethodCalls(false);
-        Logger.setDoPrintGrid(false);
+        Logger.setDoPrintGrid(true);
     }
 }
